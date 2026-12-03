@@ -1,0 +1,18 @@
+import type { Cell } from '../engine/map.ts';
+import type { LevelDef, Zone } from './types.ts';
+
+/** First zone containing the position, or null outside every zone. */
+export function zoneAt(level: LevelDef, x: number, y: number): Zone | null {
+  const cx = Math.floor(x);
+  const cy = Math.floor(y);
+  return (
+    level.zones?.find((zone) => cx >= zone.x0 && cx <= zone.x1 && cy >= zone.y0 && cy <= zone.y1) ??
+    null
+  );
+}
+
+/** What a kiosk cell opens in this level, or null for any other cell. */
+export function kioskTarget(level: LevelDef, cell: Cell): string | null {
+  if (cell.kind !== 'kiosk' || cell.kioskId === undefined) return null;
+  return level.kiosks?.[cell.kioskId] ?? null;
+}

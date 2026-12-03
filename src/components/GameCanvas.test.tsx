@@ -2,15 +2,27 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LevelDef } from '../lib/game/types.ts';
-import { GameCanvas } from './GameCanvas.tsx';
+import { mascotBus } from '../lib/mascot/bus.ts';
+import { GameCanvas, canvasWidthFor } from './GameCanvas.tsx';
 
 const LEVEL: LevelDef = {
   id: 'mini',
-  name: 'le mini niveau',
+  name: 'Le mini niveau',
   timeLimitMs: 60_000,
   rows: ['######', '#PaBE#', '######'],
   doors: { a: { id: 'a', roomId: 'espace', effect: { type: 'invertControls', durationMs: 50 } } },
   sequences: [],
+};
+
+const HALL: LevelDef = {
+  id: 'mini-hall',
+  name: 'Mini hall',
+  timeLimitMs: Number.POSITIVE_INFINITY,
+  rows: ['####', '#P1#', '####'],
+  doors: {},
+  sequences: [],
+  kiosks: { '1': 'casino' },
+  zones: [{ id: 'hall', name: 'Hall', x0: 0, y0: 0, x1: 3, y1: 2 }],
 };
 
 let frames: FrameRequestCallback[] = [];
@@ -42,10 +54,15 @@ describe('GameCanvas', () => {
 
   it('ouvre une porte, tire au scanner et atteint la sortie', () => {
     const onEnd = vi.fn();
-    const gamepad = { axes: [], buttons: [] };
-    vi.stubGlobal('navigator', { ...navigator, getGamepads: () => [null, gamepad] });
+    const easterEgg = vi.fn();
+    const unsubscribe = mascotBus.subscribe(easterEgg);
+    vi.stubGlobal('navigator', {
+      ...navigator,
+      getGamepads: () => [null, { axes: [], buttons: [] }],
+    });
     render(<GameCanvas level={LEVEL} onEnd={onEnd} />);
-    const canvas = screen.getByLabelText(/Labyrinthe/);
+    const canvas = screen.getByLabelText(/Le mini niveau/);
+    expect(canvas).toHaveFocus();
 
     fireEvent.keyDown(canvas, { code: 'Space' });
     step(16);
@@ -54,6 +71,7 @@ describe('GameCanvas', () => {
     step(250);
     fireEvent.keyUp(canvas, { code: 'KeyF' });
     expect(screen.getByText(/Mur pulvérisé/)).toBeInTheDocument();
+    expect(easterEgg).toHaveBeenCalledWith(expect.objectContaining({ type: 'easterEgg' }));
 
     fireEvent.keyDown(canvas, { code: 'Tab' });
     fireEvent.keyDown(canvas, { code: 'KeyW' });
@@ -61,11 +79,55 @@ describe('GameCanvas', () => {
     expect(onEnd).toHaveBeenCalledWith(expect.objectContaining({ status: 'won' }));
     expect(screen.getByText(/Sortie trouvée/)).toBeInTheDocument();
     fireEvent.blur(canvas);
+    unsubscribe();
+  });
+
+  it('gèle le monde et le chrono pendant une pause', () => {
+    const { rerender } = render(<GameCanvas level={LEVEL} paused />);
+    step(16);
+    step(5000);
+    expect(screen.getByText('60 s')).toBeInTheDocument();
+    rerender(<GameCanvas level={LEVEL} />);
+    step(16);
+    step(1000);
+    expect(screen.getByText('59 s')).toBeInTheDocument();
+  });
+
+  it('active une borne, signale la zone et suit les touches tactiles', () => {
+    const onKiosk = vi.fn();
+    const onZone = vi.fn();
+    const keys = new Set(['Space']);
+    render(<GameCanvas level={HALL} onKiosk={onKiosk} onZone={onZone} virtualKeys={keys} />);
+    step(16);
+    expect(onKiosk).toHaveBeenCalledWith('casino');
+    expect(onZone).toHaveBeenCalledWith(expect.objectContaining({ id: 'hall' }));
+    expect(onZone).toHaveBeenCalledTimes(1);
+    step(16);
+    expect(onKiosk).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText('Temps')).not.toBeInTheDocument();
+  });
+
+  it('adapte sa largeur à la forme de l’écran', () => {
+    const width = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(1000);
+    const height = vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(500);
+    render(<GameCanvas level={HALL} />);
+    expect(screen.getByLabelText(/Mini hall/)).toHaveAttribute('width', '720');
+    width.mockRestore();
+    height.mockRestore();
   });
 
   it('ne fait rien sans contexte 2D', () => {
     vi.mocked(HTMLCanvasElement.prototype.getContext).mockReturnValue(null);
     render(<GameCanvas level={LEVEL} />);
     expect(frames).toHaveLength(0);
+  });
+});
+
+describe('canvasWidthFor', () => {
+  it('garde la hauteur et suit le ratio, dans des bornes raisonnables', () => {
+    expect(canvasWidthFor(0, 0)).toBe(640);
+    expect(canvasWidthFor(1600, 900)).toBe(640);
+    expect(canvasWidthFor(400, 900)).toBe(240);
+    expect(canvasWidthFor(9000, 500)).toBe(1280);
   });
 });

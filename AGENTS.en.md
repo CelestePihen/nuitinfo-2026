@@ -34,13 +34,15 @@ Product vision: [PRODUCT.en.md](PRODUCT.en.md). Targeted challenges: [docs/DEFIS
 
 ```
 src/
-  app/          React pages (one route = one file in app/pages)
-  components/   reusable React components (Layout, Mascot, GameCanvas…)
+  app/          shell (App: hall + windows) and window content (one panel = one file in app/pages)
+  components/   reusable React components (GameCanvas, Hud, Panel, PitchIntro, Mascot…)
   lib/          PURE, tested business logic, shared by client and server
     engine/     pseudo-3D engine: map, raycaster, camera, input, renderer
     game/       maze rules: doors with effects, sequences, timer, levels, pathfinding
     casino/     "Past or Future?" (CGI challenge)
     mascot/     Mnémo brain, preferences and event bus (CESI challenge)
+    museum/     hall (map, kiosks, zones) and URL-driven windows
+    pitch/      pitch script (SI4P challenge), length, "Ne plus afficher" preference
     leaderboard/ score validation (shared by client and server)
   content/      museum texts and data (inventions.json, rooms), kept apart from code
   server/       Fastify API (routes/, SQLite store, Gemini client, config)
@@ -78,7 +80,7 @@ Add a dependency: `docker compose run --rm web npm install <package>` (the lockf
 - **Bilingual documentation**: every document exists in French (`X.md`) and English (`X.en.md`), in-house skills
   included (`SKILL.md` / `SKILL.en.md`). Every change goes **into both files**, in the same commit.
 - Accessibility: keyboard navigation, `aria-live` (`<output>`) for messages, `prefers-reduced-motion`, AA contrast,
-  an HTML alternative to every canvas experience (`/salles`).
+  an HTML alternative to every canvas experience (the museum map, `/plan`, M key).
 
 ## SonarCloud pitfalls ("Sonar way" Quality Gate: ≥ 80% coverage on new code)
 

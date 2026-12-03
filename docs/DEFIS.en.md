@@ -19,7 +19,7 @@ All 5 challenges revolve around the same website: no module "bolted on the side"
 
 ## 2. CGI — "All in on user experience"
 
-- **Integrated** casino feature: the **Time Casino** (`/casino`), "Past or Future?": bet play tokens on whether an
+- **Integrated** casino feature: the **Time Casino**, a room of the hall (pink kiosk, `/casino`), "Past or Future?": bet play tokens on whether an
   invention has already happened or is a memory from the future. Streak = multiplier.
 - Useful AI: the **dealer** (Gemini) gives a hint or **bluffs**, depending on the player's choice.
 - No real money. A slot machine alone is not enough.
@@ -29,7 +29,7 @@ All 5 challenges revolve around the same website: no module "bolted on the side"
 
 ## 3. Lasergame Evolution — "Dédale"
 
-- Pseudo-3D maze (`/visite`) = the museum storerooms. Doors with effects (points, inverted controls, inverted
+- Pseudo-3D maze (`/dedale`, green "Réserves" door south of the hall) = the museum storerooms. Doors with effects (points, inverted controls, inverted
   points, speed, teleport), timed effects, **secret sequences**, walls destroyed with the scanner (F).
 - Timer (3 min), nickname, server leaderboard (`/api/scores`).
 - Bonus: multiplayer (socket.io), bots (`findPath` ready), spectator view, game modes.
@@ -40,7 +40,7 @@ All 5 challenges revolve around the same website: no module "bolted on the side"
 
 - **Mnémo**, a holographic guide from 2046 (original creation, no copyrighted character).
 - ≥ 3 reactions: key page, error, success, inactivity (30 s), gamepad easter egg.
-- Concrete help: game controls, pointer to the accessible visit, nickname errors explained.
+- Concrete help: game controls, pointer to the museum map (M key), nickname errors explained.
 - Control: minimize, turn off, bring back, "quiet ↔ chatty" slider, Clippy mode, choice remembered (localStorage).
 - Accessibility: keyboard, understandable without sound, `prefers-reduced-motion`.
 - Jury scenario: do a task, trigger an error, stay idle for 30 s, turn off and adjust, reload, bring back.
@@ -51,4 +51,6 @@ All 5 challenges revolve around the same website: no module "bolted on the side"
 - Between **170 and 180 seconds** exactly, on the national theme. Punchy opening.
 - Free format (video, song, sketch, talking comic, audio poem) — **no slideshow**.
 - Deliverable: "pitch" folder on the Nuit de l'Info website + link on Discord, "Défi-PITCH" channel.
+- Our format: **talking comic** (SVG panels + voice-over + WebVTT captions), played as the site intro, skippable,
+  "Ne plus afficher". Draft version in place: `src/content/pitch.ts` and `public/pitch/`.
 - See the `defis` skill (references/pitch.en.md).

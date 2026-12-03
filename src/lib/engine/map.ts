@@ -3,12 +3,14 @@
  * ASCII legend:
  *   #  wall         B  breakable wall       E  exit
  *   .  empty        P  player start         a-z  door (id = the letter)
+ *   1-9  kiosk: solid booth the player faces and activates (id = the digit)
  */
-export type CellKind = 'empty' | 'wall' | 'breakable' | 'door' | 'exit';
+export type CellKind = 'empty' | 'wall' | 'breakable' | 'door' | 'exit' | 'kiosk';
 
 export interface Cell {
   readonly kind: CellKind;
   readonly doorId?: string;
+  readonly kioskId?: string;
 }
 
 export interface GridMap {
@@ -38,6 +40,7 @@ function parseCell(char: string): Cell {
   if (char === 'E') return EXIT;
   if (char === '.' || char === 'P') return EMPTY;
   if (/^[a-z]$/.test(char)) return { kind: 'door', doorId: char };
+  if (/^[1-9]$/.test(char)) return { kind: 'kiosk', kioskId: char };
   throw new Error(`Caractère de carte inconnu : « ${char} »`);
 }
 
@@ -83,7 +86,7 @@ export function clearCell(map: GridMap, x: number, y: number): GridMap {
 
 /** A door on the map is closed: once opened, its cell becomes empty. */
 export function isSolid(cell: Cell): boolean {
-  return cell.kind === 'wall' || cell.kind === 'breakable' || cell.kind === 'door';
+  return cell.kind !== 'empty' && cell.kind !== 'exit';
 }
 
 export function findCells(map: GridMap, kind: CellKind): Point[] {

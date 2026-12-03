@@ -2,9 +2,9 @@
 
 > 🇫🇷 Français · [🇬🇧 English](README.en.md)
 
-Projet de l'équipe **Unzip Me** pour la Nuit de l'Info 2026. Vous revenez de 2046, vos souvenirs du futur
-s'effacent : visitez (et sauvez) le musée des réussites de l'Humanité, au clavier, à la souris, à la manette… ou en
-visite accessible.
+Projet de l'équipe **Unzip Me** pour la Nuit de l'Info 2026. Tu reviens de 2046, tes souvenirs du futur s'effacent :
+visite (et sauve) le musée des réussites de l'Humanité, au clavier, à la souris, au tactile, à la manette… ou par le
+plan du musée.
 
 - 🌐 **Site** : [À COMPLÉTER : URL de production]
 - 🧑‍💻 **Dépôt** : https://github.com/CelestePihen/nuitinfo-2026
@@ -21,53 +21,71 @@ Tests, lint, build : voir [AGENTS.md](AGENTS.md#commandes-toutes-via-docker) ou 
 
 ## Le musée (sujet national)
 
-- **Visites guidées** (`/visites`) : trois parcours commentés par Mnémo (« Les incontournables », « Vingt ans
-  accomplis », « Souvenirs du futur ») et une visite par salle. Chaque étape a sa propre adresse
-  (`/visites/incontournables?etape=3`) : on peut partager ou reprendre une visite.
-- **Expositions** : une exposition permanente par salle (`/salles/espace`…) et une **exposition éphémère**
-  (`/expo-ephemere`) qui change chaque jour.
-- **Visite accessible** (`/salles`) : tout le contenu en HTML, au clavier et au lecteur d'écran.
+Tout le site est le jeu : on arrive sur le **pitch** (BD parlante, passable avec Échap, « Ne plus afficher »), puis
+directement dans le **hall** du musée en faux 3D. Chaque salle s'ouvre en approchant de sa borne lumineuse et en
+appuyant sur Espace ; son contenu s'affiche dans une fenêtre par-dessus le hall, avec sa propre adresse.
+
+| Borne        | Salle           | Adresse                   | Contenu                                    |
+| ------------ | --------------- | ------------------------- | ------------------------------------------ |
+| Jaune (nord) | Accueil         | `/accueil`, `/classement` | Le concept, le classement, revoir le pitch |
+| Rose (est)   | Casino du Temps | `/casino`                 | « Vrai ou Futur ? » (défi CGI)             |
+| Verte (sud)  | Réserves        | `/dedale`, `/visite`      | Le labyrinthe chronométré (défi Lasergame) |
+| — (ouest)    | Galerie         | —                         | En travaux : les salles thématiques        |
+
+- **Plan du musée** (`/plan`, touche M) : toutes les salles en HTML, sans marcher. C'est l'alternative accessible au
+  canvas (clavier, lecteur d'écran).
+- **Mentions légales** (`/mentions-legales`) et **confidentialité** (`/confidentialite`), liées depuis le pied de page.
 
 ## Défi Lasergame — « Dédale »
 
-- **Lien du jeu** : [À COMPLÉTER]/visite
-- **Aide** : affichée au-dessus du jeu, et rappelée par Mnémo.
+- **Lien du jeu** : [À COMPLÉTER]/dedale (ou la porte verte « Réserves », au sud du hall)
+- **Aide** : HUD transparent (touche H), plan (touche M), rappels de Mnémo. Sur mobile : pavé tactile à l'écran.
 
-| Action                                   | Clavier (AZERTY / QWERTY)  | Manette      |
-| ---------------------------------------- | -------------------------- | ------------ |
-| Avancer / reculer                        | Z / S ou W / S, ↑ / ↓      | stick gauche |
-| Pas de côté                              | Q / D ou A / D             | stick gauche |
-| Tourner                                  | ← / → (ou A / E en AZERTY) | stick droit  |
-| Ouvrir une porte                         | Espace ou Entrée           | A            |
-| Scanner (détruit un mur fissuré, −5 pts) | F                          | RT / RB      |
+| Action                                   | Clavier (AZERTY / QWERTY)  | Manette      | Tactile |
+| ---------------------------------------- | -------------------------- | ------------ | ------- |
+| Avancer / reculer                        | Z / S ou W / S, ↑ / ↓      | stick gauche | ▲ / ▼   |
+| Pas de côté                              | Q / D ou A / D             | stick gauche | —       |
+| Tourner                                  | ← / → (ou A / E en AZERTY) | stick droit  | ◀ / ▶   |
+| Ouvrir une porte, utiliser une borne     | Espace ou Entrée           | A            | A       |
+| Scanner (détruit un mur fissuré, −5 pts) | F                          | RT / RB      | F       |
+| Plan / aide / fermer une fenêtre         | M / H / Échap              | —            | —       |
 
 **Portes et effets** (niveau « les réserves du musée ») : +points, commandes inversées (cachée), points inversés
 (cachée), accélération, téléportation au départ (cachée).
 
-**Séquences cachées** : ouvrir _Espace → IA → Climat_ dans cet ordre (portes a, b, c) = +150 points.
+**Séquences cachées** : ouvrir _Espace → IA → Climat_ dans cet ordre (portes a, b, c) = « Souvenir du futur
+retrouvé : +150 points ».
 **Easter egg** : brancher une manette active le « mode borne d'arcade 2046 ».
 
-Classement serveur : pseudo + score + temps + portes, conservé 30 jours.
+Classement serveur : pseudo + score + temps + portes, conservé 30 jours, affiché à l'accueil.
 
 ## Défi CESI — Mascotte
 
-**Mnémo**, guide holographique venu de 2046 (création originale de l'équipe).
+**Mnémo**, guide holographique venu de 2046 (création originale de l'équipe, sprite SVG pixel art).
 
-- **Réactions au contexte** : arrivée sur chaque page clé (y compris chaque visite guidée et chaque salle), erreur de saisie (pseudo invalide, envoi impossible),
-  réussite (score enregistré, mise gagnée), inactivité de 30 s, manette détectée.
-- **Aide concrète** : rappelle les commandes du jeu, explique les erreurs de pseudo, oriente vers la visite accessible.
-- **Contrôle** : boutons « Réduire » et « Couper Mnémo » (puis « Rappeler Mnémo »), curseur « discrète ↔ bavarde »,
-  mode « trombone insistant » (mode Clippy). Choix mémorisés dans le `localStorage` (rien n'est envoyé au serveur).
+- **Réactions au contexte** : entrée dans chaque salle du hall et ouverture de chaque fenêtre, erreur de saisie
+  (pseudo invalide, envoi impossible), réussite (score enregistré, mise gagnée), inactivité de 30 s, manette
+  détectée.
+- **Aide concrète** : indique quoi faire dans chaque salle, rappelle les commandes, explique les erreurs de pseudo,
+  propose le plan (touche M) après 30 s d'inactivité.
+- **Contrôle** : boutons « Réduire » et « Couper Mnémo » (puis « Rappeler Mnémo »), curseur « discret ↔ bavard »,
+  « Mode trombone » (mode Clippy). Choix mémorisés dans le `localStorage` (rien n'est envoyé au serveur).
 - **Accessibilité** : tout au clavier, messages textuels en zone `aria-live` (aucun son nécessaire), animation
   désactivée avec `prefers-reduced-motion`.
-- **Scénario jury** : jouer une partie, saisir un pseudo de 2 lettres (erreur), attendre 30 s (bavardage
-  « bavarde »), couper Mnémo, recharger, cliquer « Rappeler Mnémo ».
+- **Scénario jury** : passer le pitch, entrer dans les réserves (porte verte), finir la partie, saisir un pseudo de
+  2 lettres (erreur), attendre 30 s (curseur sur « bavard »), couper Mnémo, recharger, cliquer « Rappeler Mnémo ».
 
 ## Défi CGI — Casino du Temps
 
-« Vrai ou Futur ? » : misez des jetons (fictifs) sur une invention du musée. Déjà accomplie, ou souvenir du futur ?
-Le **croupier IA** (Gemini) vous donne un indice… ou bluffe, à vous de choisir. Série gagnante = gains multipliés.
-Easter egg : la page 404 « Rien ne va plus ».
+Salle du hall (borne rose, `/casino`). « Vrai ou Futur ? » : mise des jetons (fictifs) sur une invention du musée.
+Déjà accomplie, ou souvenir du futur ? Le **croupier IA** (Gemini) te donne un indice… ou bluffe, à toi de choisir.
+Série gagnante = gains multipliés. Easter egg : l'adresse inconnue « Rien ne va plus » (404).
+
+## Défi SI4P — Pitch
+
+Le pitch (170-180 s) est l'intro du site : une **BD parlante** (cases SVG + voix off + sous-titres WebVTT), toujours
+sous-titrée, en pause ou passable à tout moment. Une version provisoire est en place
+(`src/content/pitch.ts`, `public/pitch/`) en attendant l'officielle.
 
 ## Défi Toyota — qualité
 
@@ -76,4 +94,7 @@ couverture LCOV, oxlint, typecheck, Trivy, SonarCloud. CI de l'équipe : `.githu
 
 ## Licences
 
-Code sous licence [MIT](LICENSE). Ressources tierces (sons, images) : listées ici avec leur licence.
+Code sous licence [MIT](LICENSE). Ressources tierces :
+
+- Police **VT323** (Peter Hull), licence SIL Open Font License 1.1, via le paquet npm `@fontsource/vt323`
+  (auto-hébergée, aucun appel externe).

@@ -1,4 +1,8 @@
 /** Mnémo mascot settings (CESI challenge), persisted in localStorage. */
+import { readJson, writeJson, type KeyValueStorage } from '../storage.ts';
+
+export { browserStorage, type KeyValueStorage } from '../storage.ts';
+
 export type Verbosity = 0 | 1 | 2;
 
 export interface MascotPreferences {
@@ -9,11 +13,6 @@ export interface MascotPreferences {
   readonly verbosity: Verbosity;
   /** Deliberately pushy "Clippy" mode, for comparison. */
   readonly clippyMode: boolean;
-}
-
-export interface KeyValueStorage {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
 }
 
 export const STORAGE_KEY = 'musee2046.mascot.v1';
@@ -29,26 +28,20 @@ function isVerbosity(value: unknown): value is Verbosity {
   return value === 0 || value === 1 || value === 2;
 }
 
+function booleanOr(value: unknown, fallback: boolean): boolean {
+  return typeof value === 'boolean' ? value : fallback;
+}
+
 /** Reads and validates settings; any corrupted value falls back to its default. */
 export function loadPreferences(storage: KeyValueStorage | null): MascotPreferences {
-  if (!storage) return DEFAULT_PREFERENCES;
-  try {
-    const raw = storage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_PREFERENCES;
-    const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null) return DEFAULT_PREFERENCES;
-    const value = parsed as Record<string, unknown>;
-    return {
-      enabled: typeof value.enabled === 'boolean' ? value.enabled : DEFAULT_PREFERENCES.enabled,
-      minimized:
-        typeof value.minimized === 'boolean' ? value.minimized : DEFAULT_PREFERENCES.minimized,
-      verbosity: isVerbosity(value.verbosity) ? value.verbosity : DEFAULT_PREFERENCES.verbosity,
-      clippyMode:
-        typeof value.clippyMode === 'boolean' ? value.clippyMode : DEFAULT_PREFERENCES.clippyMode,
-    };
-  } catch {
-    return DEFAULT_PREFERENCES;
-  }
+  const value = readJson(storage, STORAGE_KEY);
+  if (!value) return DEFAULT_PREFERENCES;
+  return {
+    enabled: booleanOr(value.enabled, DEFAULT_PREFERENCES.enabled),
+    minimized: booleanOr(value.minimized, DEFAULT_PREFERENCES.minimized),
+    verbosity: isVerbosity(value.verbosity) ? value.verbosity : DEFAULT_PREFERENCES.verbosity,
+    clippyMode: booleanOr(value.clippyMode, DEFAULT_PREFERENCES.clippyMode),
+  };
 }
 
 /** Returns false when storage is unavailable (private browsing, quota…). */
@@ -56,20 +49,5 @@ export function savePreferences(
   storage: KeyValueStorage | null,
   preferences: MascotPreferences,
 ): boolean {
-  if (!storage) return false;
-  try {
-    storage.setItem(STORAGE_KEY, JSON.stringify(preferences));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/** localStorage may throw (blocked cookies): wrap the access. */
-export function browserStorage(): KeyValueStorage | null {
-  try {
-    return globalThis.localStorage ?? null;
-  } catch {
-    return null;
-  }
+  return writeJson(storage, STORAGE_KEY, preferences);
 }
