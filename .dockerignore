@@ -1,0 +1,15 @@
+.git
+.github
+.agents
+.claude
+node_modules
+dist
+coverage
+data
+docs
+tests
+tools
+*.md
+.env
+.env.*
+!.env.example

@@ -1,0 +1,63 @@
+# 100% Docker dev environment: nothing to install on your machine.
+# Start: docker compose up   → http://localhost:5173
+x-node: &node
+  build:
+    context: .
+    target: dev
+  working_dir: /app
+  volumes:
+    - .:/app
+    - node_modules:/app/node_modules
+  env_file:
+    - path: .env
+      required: false
+
+services:
+  # Installs/refreshes node_modules in the volume (runs automatically before web/api).
+  install:
+    <<: *node
+    user: root
+    command: sh -c "npm ci --ignore-scripts && chown -R node:node /app/node_modules"
+
+  web:
+    <<: *node
+    command: npm run dev:web
+    ports:
+      - '5173:5173'
+    environment:
+      API_PROXY_TARGET: http://api:3000
+    depends_on:
+      install:
+        condition: service_completed_successfully
+      api:
+        condition: service_started
+
+  api:
+    <<: *node
+    command: npm run dev:api
+    ports:
+      - '3000:3000'
+    environment:
+      DATA_DIR: /app/data
+    depends_on:
+      install:
+        condition: service_completed_successfully
+
+  # Production image, to test the deployed container locally:
+  #   docker compose --profile prod up --build prod   → http://localhost:8080
+  prod:
+    profiles: [prod]
+    build:
+      context: .
+      target: runtime
+    ports:
+      - '8080:3000'
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - prod_data:/data
+
+volumes:
+  node_modules:
+  prod_data:

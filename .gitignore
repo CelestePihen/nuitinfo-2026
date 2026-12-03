@@ -155,3 +155,28 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# --- Nuit de l'Info 2026 project ---
+# Local data (leaderboard SQLite)
+data/
+*.sqlite
+*.db
+# Reports
+coverage-artifacts/
+playwright-report/
+test-results/
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+# Third-party skills: reinstalled from `skills-lock.json` (not committed so Sonar does not scan them)
+.agents/skills/*
+!.agents/skills/legal-fr/
+!.agents/skills/defis/
+.claude/skills/*
+!.claude/skills/legal-fr
+!.claude/skills/defis
+# Local Claude Code settings
+.claude/settings.local.json
+lighthouse/
