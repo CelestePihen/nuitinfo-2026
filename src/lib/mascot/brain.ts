@@ -18,12 +18,31 @@ const PAGE_LINES: Readonly<Record<string, string>> = {
   '/salles': 'Visite accessible : toutes les salles, au clavier et au lecteur d’écran.',
   '/casino': 'Vrai ou Futur ? Misez vos jetons : cette invention a-t-elle déjà eu lieu ?',
   '/classement': 'Le classement des meilleurs explorateurs du temps.',
+  '/visites': 'Visites guidées : choisissez un parcours, je vous accompagne œuvre après œuvre.',
+  '/expo-ephemere':
+    'L’exposition éphémère change chaque jour : trois réussites passées, trois souvenirs du futur.',
 };
+
+/** Lines for dynamic pages, matched by path prefix. */
+const PAGE_PREFIX_LINES: readonly (readonly [string, string])[] = [
+  [
+    '/visites/',
+    'Avancez avec « Suivant » et « Précédent » : chaque étape a sa propre adresse, reprenez quand vous voulez.',
+  ],
+  [
+    '/salles/',
+    'Exposition permanente : lancez la visite guidée de la salle si vous voulez mes commentaires.',
+  ],
+];
+
+function pageLine(page: string): string | undefined {
+  return PAGE_LINES[page] ?? PAGE_PREFIX_LINES.find(([prefix]) => page.startsWith(prefix))?.[1];
+}
 
 function lineFor(event: MascotEvent): { text: string; priority: Priority } | null {
   switch (event.type) {
     case 'page': {
-      const text = PAGE_LINES[event.page];
+      const text = pageLine(event.page);
       return text ? { text, priority: 1 } : null;
     }
     case 'error':
