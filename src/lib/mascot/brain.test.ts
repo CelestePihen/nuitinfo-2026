@@ -10,6 +10,11 @@ describe('Mnémo réagit au contexte', () => {
   it('présente les pages clés', () => {
     expect(reactTo({ type: 'page', page: '/visite' }, normal)).toContain('ZQSD');
     expect(reactTo({ type: 'page', page: '/inconnue' }, normal)).toBeNull();
+    expect(reactTo({ type: 'page', page: '/visites' }, normal)).toContain('parcours');
+    expect(reactTo({ type: 'page', page: '/visites/incontournables' }, normal)).toContain(
+      'Suivant',
+    );
+    expect(reactTo({ type: 'page', page: '/salles/espace' }, normal)).toContain('permanente');
   });
 
   it('signale les erreurs même en mode discret', () => {

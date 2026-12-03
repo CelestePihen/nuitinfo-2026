@@ -16,15 +16,17 @@ de l'Humanité (2006 → 2046)** pour transmettre ce que vous avez vu : un musé
 
 ## Expérience (MVP)
 
-| Espace                     | Route                                   | Ce qu'on y fait                                                        | Défi      |
-| -------------------------- | --------------------------------------- | ---------------------------------------------------------------------- | --------- |
-| Accueil                    | `/`                                     | Comprendre le concept, choisir sa visite                               | National  |
-| Visite immersive           | `/visite`                               | Labyrinthe faux 3D des réserves : portes à effets, chrono, pseudo      | Lasergame |
-| Visite accessible          | `/salles`                               | Toutes les salles et collections en HTML structuré                     | National  |
-| Casino du Temps            | `/casino`                               | « Vrai ou Futur ? » : miser des jetons, croupier IA qui aide ou bluffe | CGI       |
-| Classement                 | `/classement`                           | Meilleurs scores (30 jours)                                            | Lasergame |
-| Mnémo (partout)            | —                                       | Mascotte guide, réglable, mémorisée                                    | CESI      |
-| Mentions / confidentialité | `/mentions-legales`, `/confidentialite` | Obligations LCEN / RGPD                                                | RGPD      |
+| Espace                     | Route                                   | Ce qu'on y fait                                                                                                        | Défi      |
+| -------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------- |
+| Accueil                    | `/`                                     | Comprendre le concept, choisir sa visite                                                                               | National  |
+| Visites guidées            | `/visites`, `/visites/:id`              | Parcours commentés par Mnémo, étape par étape (incontournables, 2006 → 2026, souvenirs du futur, une visite par salle) | National  |
+| Expositions                | `/salles/:id`, `/expo-ephemere`         | Exposition permanente de chaque salle ; exposition éphémère renouvelée chaque jour                                     | National  |
+| Visite immersive           | `/visite`                               | Labyrinthe faux 3D des réserves : portes à effets, chrono, pseudo                                                      | Lasergame |
+| Visite accessible          | `/salles`                               | Toutes les salles et collections en HTML structuré                                                                     | National  |
+| Casino du Temps            | `/casino`                               | « Vrai ou Futur ? » : miser des jetons, croupier IA qui aide ou bluffe                                                 | CGI       |
+| Classement                 | `/classement`                           | Meilleurs scores (30 jours)                                                                                            | Lasergame |
+| Mnémo (partout)            | —                                       | Mascotte guide, réglable, mémorisée                                                                                    | CESI      |
+| Mentions / confidentialité | `/mentions-legales`, `/confidentialite` | Obligations LCEN / RGPD                                                                                                | RGPD      |
 
 ## Salles thématiques
 
