@@ -1,0 +1,54 @@
+# Défis choisis et critères
+
+> 🇫🇷 Français · [🇬🇧 English](DEFIS.en.md)
+
+Les 5 défis tournent autour du même site : aucun module « posé à côté ».
+
+## 1. Toyota — « Développez façon TPS » (qualité continue)
+
+- Inscription faite : issue Haingue/nuitdelinfo2026#77, équipe **Unzip Me**, org SonarCloud `celestepihen`.
+- Fichier d'appel : `.github/workflows/appeler-tps-challenge.yml` — **ne jamais le modifier** (hash vérifié).
+- L'usine (Node 22.23, `npm ci`, `npm test -- --coverage --coverage.reporter=lcov …`) lance aussi Trivy
+  (vulnérabilités HIGH/CRITICAL **et secrets**) et SonarCloud (`sonar.sources=.`, pas d'exclusion possible).
+- Barème (100 pts) : Quality Gate verte (20), maintenabilité A (15), sécurité A (10), couverture ≥ 60 % (10),
+  0 CVE haute/critique (5), progression (20), gates rouges remises au vert (10), commits réguliers sur 8 h (10).
+- Bonus/malus : +5 si jamais rouge > 30 min, +3 si régression corrigée au scan suivant ; −5 si le dernier scan
+  régresse, −10 si gate rouge à la fin, −50 si hors sujet.
+- À faire par le propriétaire du dépôt : désactiver l'« Automatic Analysis » SonarCloud, protéger `main`.
+- Leaderboard : https://haingue.github.io/nuitdelinfo2026/ (toutes les 15 min).
+
+## 2. CGI — « All in sur l'expérience utilisateur »
+
+- Fonctionnalité casino **intégrée** : le **Casino du Temps** (`/casino`), « Vrai ou Futur ? » : on mise des jetons
+  fictifs sur le fait qu'une invention est déjà accomplie ou un souvenir du futur. Série = multiplicateur.
+- IA utile : le **croupier** (Gemini) donne un indice ou **bluffe** selon le choix du joueur.
+- Aucun argent réel. Une machine à sous seule ne suffit pas.
+- Bonus : +1 par easter egg casino (404 « Rien ne va plus » faite ; idées : sons de jetons, avatar croupier, mode
+  aléatoire), +1 si en ligne.
+- Critères : pertinence, intégration, mécanique casino, IA utile, qualité UX, qualité technique.
+
+## 3. Lasergame Evolution — « Dédale »
+
+- Labyrinthe faux 3D (`/visite`) = les réserves du musée. Portes à effets (points, commandes inversées, points
+  inversés, vitesse, téléportation), effets temporisés, **séquences secrètes**, murs destructibles au scanner (F).
+- Chrono (3 min), pseudo, classement serveur (`/api/scores`).
+- Bonus : multijoueur (socket.io), bots (`findPath` prêt), vue visiteur, modes de jeu.
+- Critères : fun, rejouabilité, originalité, esthétique, son **libre de droits**, règles simples.
+- À rendre dans le README : lien du jeu, aide, **liste des actions et séquences cachées**, lien Git.
+
+## 4. CESI Arras — mascotte d'interface
+
+- **Mnémo**, guide holographique venu de 2046 (création originale, aucun personnage sous droits).
+- ≥ 3 réactions : page clé, erreur, succès, inactivité (30 s), easter egg manette.
+- Aide concrète : commandes du jeu, pointeur vers la visite accessible, erreurs de pseudo expliquées.
+- Contrôle : réduire, couper, rappeler, curseur « discrète ↔ bavarde », mode Clippy, choix mémorisé (localStorage).
+- Accessibilité : clavier, compréhensible sans son, `prefers-reduced-motion`.
+- Scénario du jury : faire une tâche, provoquer une erreur, rester inactif 30 s, couper et régler, recharger,
+  rappeler. À rendre : URL publique, section README « Défi CESI — Mascotte », vidéo optionnelle.
+
+## 5. SI4P — Pitch
+
+- Entre **170 et 180 secondes** exactement, sur le thème national. Ouverture choc.
+- Format libre (vidéo, chanson, sketch, BD parlante, poème audio) — **pas de diaporama**.
+- Livrable : dossier « pitch » sur le site de la Nuit + lien sur Discord, salon « Défi-PITCH ».
+- Voir le skill `defis` (references/pitch.md).
