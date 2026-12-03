@@ -19,6 +19,15 @@ docker compose up           # http://localhost:5173
 
 Tests, lint, build : voir [AGENTS.md](AGENTS.md#commandes-toutes-via-docker) ou `./tools/check.sh`.
 
+## Le musée (sujet national)
+
+- **Visites guidées** (`/visites`) : trois parcours commentés par Mnémo (« Les incontournables », « Vingt ans
+  accomplis », « Souvenirs du futur ») et une visite par salle. Chaque étape a sa propre adresse
+  (`/visites/incontournables?etape=3`) : on peut partager ou reprendre une visite.
+- **Expositions** : une exposition permanente par salle (`/salles/espace`…) et une **exposition éphémère**
+  (`/expo-ephemere`) qui change chaque jour.
+- **Visite accessible** (`/salles`) : tout le contenu en HTML, au clavier et au lecteur d'écran.
+
 ## Défi Lasergame — « Dédale »
 
 - **Lien du jeu** : [À COMPLÉTER]/visite
@@ -44,7 +53,7 @@ Classement serveur : pseudo + score + temps + portes, conservé 30 jours.
 
 **Mnémo**, guide holographique venu de 2046 (création originale de l'équipe).
 
-- **Réactions au contexte** : arrivée sur chaque page clé, erreur de saisie (pseudo invalide, envoi impossible),
+- **Réactions au contexte** : arrivée sur chaque page clé (y compris chaque visite guidée et chaque salle), erreur de saisie (pseudo invalide, envoi impossible),
   réussite (score enregistré, mise gagnée), inactivité de 30 s, manette détectée.
 - **Aide concrète** : rappelle les commandes du jeu, explique les erreurs de pseudo, oriente vers la visite accessible.
 - **Contrôle** : boutons « Réduire » et « Couper Mnémo » (puis « Rappeler Mnémo »), curseur « discrète ↔ bavarde »,

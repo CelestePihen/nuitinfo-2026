@@ -20,6 +20,15 @@ docker compose up           # http://localhost:5173
 
 Tests, lint, build: see [AGENTS.en.md](AGENTS.en.md#commands-all-through-docker) or `./tools/check.sh`.
 
+## The museum (national subject)
+
+- **Guided tours** (`/visites`): three tours narrated by Mnémo ("Les incontournables", "Vingt ans accomplis",
+  "Souvenirs du futur") and one tour per room. Each step has its own URL (`/visites/incontournables?etape=3`): a tour
+  can be shared or resumed.
+- **Exhibitions**: one permanent exhibition per room (`/salles/espace`…) and a **temporary exhibition**
+  (`/expo-ephemere`) that changes every day.
+- **Accessible visit** (`/salles`): all the content as HTML, keyboard and screen-reader friendly.
+
 ## Lasergame challenge — "Dédale"
 
 - **Game link**: [TO COMPLETE]/visite
@@ -45,7 +54,7 @@ Server leaderboard: nickname + score + time + doors, kept for 30 days.
 
 **Mnémo**, a holographic guide from 2046 (original creation by the team).
 
-- **Context reactions**: arriving on each key page, input error (invalid nickname, failed submission), success (score
+- **Context reactions**: arriving on each key page (including every guided tour and room), input error (invalid nickname, failed submission), success (score
   saved, winning bet), 30 s of inactivity, gamepad detected.
 - **Concrete help**: reminds the game controls, explains nickname errors, points to the accessible visit.
 - **Control**: "Réduire" (minimize) and "Couper Mnémo" (turn off) buttons, then "Rappeler Mnémo" (bring back), a

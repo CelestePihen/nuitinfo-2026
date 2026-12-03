@@ -17,15 +17,17 @@ Humanity's achievements (2006 → 2046)** to pass on what you saw: a museum **op
 
 ## Experience (MVP)
 
-| Area                   | Route                                   | What you do there                                                     | Challenge |
-| ---------------------- | --------------------------------------- | --------------------------------------------------------------------- | --------- |
-| Home                   | `/`                                     | Understand the concept, pick a visit                                  | National  |
-| Immersive visit        | `/visite`                               | Pseudo-3D maze of the storerooms: doors with effects, timer, nickname | Lasergame |
-| Accessible visit       | `/salles`                               | Every room and collection as structured HTML                          | National  |
-| Time Casino            | `/casino`                               | "Past or Future?": bet tokens, an AI dealer that helps or bluffs      | CGI       |
-| Leaderboard            | `/classement`                           | Best scores (30 days)                                                 | Lasergame |
-| Mnémo (everywhere)     | —                                       | Guide mascot, adjustable, remembered                                  | CESI      |
-| Legal notice / privacy | `/mentions-legales`, `/confidentialite` | French LCEN / GDPR obligations                                        | GDPR      |
+| Area                   | Route                                   | What you do there                                                                                         | Challenge |
+| ---------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------- |
+| Home                   | `/`                                     | Understand the concept, pick a visit                                                                      | National  |
+| Guided tours           | `/visites`, `/visites/:id`              | Tours narrated by Mnémo, step by step (must-sees, 2006 → 2026, memories of the future, one tour per room) | National  |
+| Exhibitions            | `/salles/:id`, `/expo-ephemere`         | Permanent exhibition of each room; temporary exhibition renewed every day                                 | National  |
+| Immersive visit        | `/visite`                               | Pseudo-3D maze of the storerooms: doors with effects, timer, nickname                                     | Lasergame |
+| Accessible visit       | `/salles`                               | Every room and collection as structured HTML                                                              | National  |
+| Time Casino            | `/casino`                               | "Past or Future?": bet tokens, an AI dealer that helps or bluffs                                          | CGI       |
+| Leaderboard            | `/classement`                           | Best scores (30 days)                                                                                     | Lasergame |
+| Mnémo (everywhere)     | —                                       | Guide mascot, adjustable, remembered                                                                      | CESI      |
+| Legal notice / privacy | `/mentions-legales`, `/confidentialite` | French LCEN / GDPR obligations                                                                            | GDPR      |
 
 ## Themed rooms
 
