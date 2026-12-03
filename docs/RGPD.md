@@ -1,0 +1,35 @@
+# RGPD — registre simplifié et checklist
+
+> 🇫🇷 Français · [🇬🇧 English](RGPD.en.md)
+
+Responsable de traitement : équipe Unzip Me (contact : [À COMPLÉTER]). Hébergement : [À COMPLÉTER, UE].
+
+## Registre des traitements
+
+| Traitement           | Données                                                              | Finalité                            | Base légale                                                                          | Durée                                         | Destinataires                    |
+| -------------------- | -------------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------- | -------------------------------- |
+| Classement du jeu    | pseudo, score, durée, nb de portes, date                             | Afficher le classement              | Consentement (envoi volontaire du formulaire)                                        | 30 jours (purge auto, `SCORE_RETENTION_DAYS`) | Public (pseudo + score)          |
+| Préférences de Mnémo | réglages (bavardage, réduit, coupé)                                  | Mémoriser le choix de l'utilisateur | Exemptée de consentement (préférence demandée par l'utilisateur, stockée localement) | Jusqu'à effacement par l'utilisateur          | Aucun (reste dans le navigateur) |
+| Limitation de débit  | adresse IP                                                           | Sécurité (anti-abus)                | Intérêt légitime                                                                     | Quelques minutes, en mémoire                  | Aucun                            |
+| Croupier IA          | **aucune donnée personnelle** (texte des cartes du musée uniquement) | Indices du jeu                      | —                                                                                    | —                                             | Google (API Gemini)              |
+
+## Checklist (à respecter par tout le monde, humains et agents)
+
+- [x] Aucun cookie, aucun traceur, aucune mesure d'audience → pas de bandeau de consentement nécessaire.
+- [x] Aucune ressource tierce chargée par le navigateur (polices système, pas de CDN, pas d'embed YouTube/Google).
+- [x] CSP stricte (`default-src 'self'`) : bloque tout appel tiers oublié.
+- [x] Logs serveur sans IP ni en-têtes.
+- [x] Pseudo validé (3-16 caractères), invitation à ne pas utiliser son vrai nom.
+- [x] Purge automatique des scores (30 jours) + effacement d'un pseudo possible (`deleteByPseudo`).
+- [x] Clé IA uniquement côté serveur ; prompts construits sans saisie libre.
+- [x] Pages « Mentions légales » (LCEN) et « Politique de confidentialité » (art. 13 RGPD).
+- [ ] Compléter hébergeur + contact dans les deux pages et ici.
+- [ ] Hébergement dans l'UE (à confirmer avec l'hébergeur choisi).
+- [ ] Vérifier les conditions de l'API Gemini utilisées (offre payante ou gratuite : usage des données par Google)
+      et le mentionner dans la politique de confidentialité si besoin.
+- [ ] Vidéo du pitch : auto-hébergée ou lien simple (pas d'iframe tierce sans consentement).
+
+## Avant d'ajouter quoi que ce soit
+
+Nouvelle donnée collectée, nouveau service tiers, nouveau stockage navigateur, nouvelle police distante ?
+→ mettre à jour ce fichier (dans les deux langues), la page `/confidentialite`, et demander à l'équipe.

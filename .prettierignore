@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+package-lock.json
+.agents/skills
+.claude/skills
+# File imposed by the Toyota challenge: NEVER reformat it
+.github/workflows/appeler-tps-challenge.yml

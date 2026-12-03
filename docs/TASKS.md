@@ -1,0 +1,22 @@
+# Tâches (qui fait quoi)
+
+> 🇫🇷 Français · [🇬🇧 English](TASKS.en.md)
+
+Statuts : 🔲 à faire · 🔄 en cours · ✅ fait
+
+| Tâche                                                                         | Défi              | Qui                   | Statut |
+| ----------------------------------------------------------------------------- | ----------------- | --------------------- | ------ |
+| Base du projet, Docker, CI, docs                                              | Toyota            |                       | ✅     |
+| Coller le fichier d'appel Toyota + désactiver l'Automatic Analysis SonarCloud | Toyota            | propriétaire du dépôt | 🔲     |
+| Ruleset sur `main` (PR + checks obligatoires)                                 | Toyota            | propriétaire du dépôt | 🔲     |
+| Choisir les inventions retenues (colonne « Retenu ? » du tableau)             | National          |                       | 🔲     |
+| Textures / sprites des salles dans le moteur                                  | Lasergame         |                       | 🔲     |
+| Nouveaux niveaux, effets, séquences cachées                                   | Lasergame         |                       | 🔲     |
+| Sons libres de droits (portes, scanner, jetons)                               | Lasergame / CGI   |                       | 🔲     |
+| Bots (pathfinding prêt) / vue visiteur / multijoueur                          | Lasergame (bonus) |                       | 🔲     |
+| Visuel de Mnémo + aide concrète supplémentaire (touche H)                     | CESI              |                       | 🔲     |
+| Easter eggs casino (sons, avatar croupier, mode aléatoire)                    | CGI               |                       | 🔲     |
+| Compléter mentions légales (hébergeur, contact)                               | RGPD              |                       | 🔲     |
+| Hébergement + secrets de déploiement                                          | —                 |                       | 🔲     |
+| Pitch 170-180 s                                                               | SI4P              |                       | 🔲     |
+| README : sections défis (lien du jeu, actions cachées, CESI)                  | Lasergame / CESI  |                       | 🔲     |
