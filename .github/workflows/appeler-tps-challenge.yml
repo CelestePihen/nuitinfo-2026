@@ -1,0 +1,17 @@
+name: "TPS Challenge — Appel de l'usine qualité"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  tps-challenge:
+    uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
+    with:
+      team-name: "Unzip Me"
+      identity-hash: "3145320d0ad06be8b0b75f6bc53ed7a0ca2071d78a952e29ee88751fbb4e274f"
+      sonar-org: "celestepihen"
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
