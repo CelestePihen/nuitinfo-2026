@@ -7,6 +7,7 @@ import type { LevelDef } from './types.ts';
 export const RESERVES_LEVEL: LevelDef = {
   id: 'reserves',
   name: 'les réserves du musée',
+  intro: 'Réserves. Trouve la sortie avant la fin du chrono.',
   timeLimitMs: 3 * 60 * 1000,
   rows: [
     '################',
@@ -45,9 +46,10 @@ export const RESERVES_LEVEL: LevelDef = {
       id: 'voyage-temporel',
       doors: ['a', 'b', 'c'],
       effect: { type: 'points', amount: 150 },
-      message: 'Espace → IA → Climat : vous vous souvenez du futur ! +150 points',
+      message: 'Espace, IA, Climat. Souvenir du futur retrouvé : +150 points',
     },
   ],
 };
 
+/** Timed maze levels (the hall, untimed, lives in src/lib/museum/hall.ts). */
 export const LEVELS: readonly LevelDef[] = [RESERVES_LEVEL];
