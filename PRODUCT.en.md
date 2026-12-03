@@ -17,17 +17,20 @@ Humanity's achievements (2006 → 2046)** to pass on what you saw: a museum **op
 
 ## Experience (MVP)
 
-| Area                   | Route                                   | What you do there                                                                                         | Challenge |
-| ---------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------- |
-| Home                   | `/`                                     | Understand the concept, pick a visit                                                                      | National  |
-| Guided tours           | `/visites`, `/visites/:id`              | Tours narrated by Mnémo, step by step (must-sees, 2006 → 2026, memories of the future, one tour per room) | National  |
-| Exhibitions            | `/salles/:id`, `/expo-ephemere`         | Permanent exhibition of each room; temporary exhibition renewed every day                                 | National  |
-| Immersive visit        | `/visite`                               | Pseudo-3D maze of the storerooms: doors with effects, timer, nickname                                     | Lasergame |
-| Accessible visit       | `/salles`                               | Every room and collection as structured HTML                                                              | National  |
-| Time Casino            | `/casino`                               | "Past or Future?": bet tokens, an AI dealer that helps or bluffs                                          | CGI       |
-| Leaderboard            | `/classement`                           | Best scores (30 days)                                                                                     | Lasergame |
-| Mnémo (everywhere)     | —                                       | Guide mascot, adjustable, remembered                                                                      | CESI      |
-| Legal notice / privacy | `/mentions-legales`, `/confidentialite` | French LCEN / GDPR obligations                                                                            | GDPR      |
+The whole website is the game: an intro pitch, then a pseudo-3D hall where each kiosk opens a room in a window (one
+URL per window).
+
+| Area                   | Route                                   | What you do there                                                        | Challenge |
+| ---------------------- | --------------------------------------- | ------------------------------------------------------------------------ | --------- |
+| Pitch                  | `/` (first visit)                       | 170-180 s talking comic, captioned, skippable, "Ne plus afficher"        | SI4P      |
+| Hall                   | `/`                                     | Walk around, go up to a glowing kiosk, press Space                       | National  |
+| Welcome desk           | `/accueil`, `/classement`               | Understand the concept, see the leaderboard (30 days), replay the pitch  | National  |
+| Storerooms (Dédale)    | `/dedale`, `/visite`                    | Timed maze: doors with effects, hidden sequences, nickname               | Lasergame |
+| Time Casino            | `/casino`                               | "Past or Future?": bet tokens, an AI dealer that helps or bluffs         | CGI       |
+| Gallery                | —                                       | Under construction: the themed rooms will come back here                 | National  |
+| Museum map             | `/plan` (M key)                         | Every room as HTML, no walking: the accessible alternative to the canvas | National  |
+| Mnémo (everywhere)     | —                                       | Guide mascot, adjustable, remembered                                     | CESI      |
+| Legal notice / privacy | `/mentions-legales`, `/confidentialite` | French LCEN / GDPR obligations                                           | GDPR      |
 
 ## Themed rooms
 

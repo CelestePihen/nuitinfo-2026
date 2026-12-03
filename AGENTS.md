@@ -34,13 +34,15 @@ Vision produit : [PRODUCT.md](PRODUCT.md). Défis visés : [docs/DEFIS.md](docs/
 
 ```
 src/
-  app/          pages React (une route = un fichier dans app/pages)
-  components/   composants React réutilisables (Layout, Mascot, GameCanvas…)
+  app/          coquille (App : hall + fenêtres) et contenu des fenêtres (un panneau = un fichier dans app/pages)
+  components/   composants React réutilisables (GameCanvas, Hud, Panel, PitchIntro, Mascot…)
   lib/          logique métier PURE et testée, partagée client/serveur
     engine/     moteur faux 3D : carte, raycaster, caméra, entrées, rendu
     game/       règles du labyrinthe : portes à effets, séquences, chrono, niveaux, pathfinding
     casino/     « Vrai ou Futur ? » (défi CGI)
     mascot/     cerveau, préférences et bus de Mnémo (défi CESI)
+    museum/     hall (carte, bornes, zones) et fenêtres pilotées par l'URL
+    pitch/      script du pitch (défi SI4P), durée, préférence « Ne plus afficher »
     leaderboard/ validation des scores (partagée client/serveur)
   content/      textes et données du musée (inventions.json, salles), séparés du code
   server/       API Fastify (routes/, store SQLite, client Gemini, config)
@@ -80,7 +82,7 @@ Ajouter une dépendance : `docker compose run --rm web npm install <paquet>` (le
   skills maison (`SKILL.md` / `SKILL.en.md`). Toute modification se fait **dans les deux fichiers**, dans le même
   commit.
 - Accessibilité : navigation clavier, `aria-live` (`<output>`) pour les messages, `prefers-reduced-motion`,
-  contraste AA, une alternative HTML à toute expérience canvas (`/salles`).
+  contraste AA, une alternative HTML à toute expérience canvas (le plan du musée, `/plan`, touche M).
 
 ## Pièges SonarCloud (Quality Gate « Sonar way » : ≥ 80 % de couverture sur le nouveau code)
 
