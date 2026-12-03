@@ -11,6 +11,14 @@ export function HomePage() {
       </p>
       <ul className="card-grid">
         <li className="card">
+          <h2>Visites guidées</h2>
+          <p>
+            Suivez Mnémo œuvre après œuvre : les incontournables, vingt ans accomplis, souvenirs du
+            futur…
+          </p>
+          <Link to="/visites">Choisir une visite</Link>
+        </li>
+        <li className="card">
           <h2>Visite immersive</h2>
           <p>Parcourez les réserves du musée en vue subjective, contre la montre.</p>
           <Link to="/visite">Entrer dans le labyrinthe</Link>
@@ -30,7 +38,9 @@ export function HomePage() {
       <ul className="card-grid">
         {ROOMS.map((room) => (
           <li key={room.id} className="card" style={{ ['--room-color' as string]: room.color }}>
-            <h3>{room.name}</h3>
+            <h3>
+              <Link to={`/salles/${room.id}`}>{room.name}</Link>
+            </h3>
             <p>{room.tagline}</p>
           </li>
         ))}

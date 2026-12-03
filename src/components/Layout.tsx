@@ -3,6 +3,7 @@ import { Mascot } from './Mascot.tsx';
 
 const NAV = [
   { to: '/', label: 'Accueil' },
+  { to: '/visites', label: 'Visites guidées' },
   { to: '/visite', label: 'Visite immersive' },
   { to: '/salles', label: 'Visite accessible' },
   { to: '/casino', label: 'Casino du Temps' },
