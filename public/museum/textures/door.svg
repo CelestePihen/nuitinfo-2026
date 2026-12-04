@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#3a3350"/><stop offset="1" stop-color="#241e36"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="1">
+      <stop stop-color="#0b6b55"/><stop offset=".5" stop-color="#11a37f"/><stop offset="1" stop-color="#0a5a48"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h192v192H0z"/>
+  <path d="M0 0h192v34H0z" fill="#2a2440"/>
+  <rect x="50" y="6" width="92" height="24" rx="3" fill="#151923" stroke="#d9a520" stroke-width="3"/>
+  <path d="M34 38h124v147H34z" fill="#1b1628"/>
+  <path d="M34 38h124v147h-8V46H42v139h-8z" fill="#7a6f96"/>
+  <path d="M34 38h124" stroke="#01cdfe" stroke-width="3"/>
+  <path d="M44 48h104v137H44z" fill="url(#leaf)"/>
+  <g fill="none" stroke="#063d31" stroke-width="3">
+    <rect x="56" y="58" width="80" height="50" rx="3"/>
+    <rect x="56" y="120" width="80" height="54" rx="3"/>
+  </g>
+  <g fill="none" stroke="#5be0bd" stroke-width="1.5" opacity=".6">
+    <path d="M58 60h76M58 122h76"/>
+  </g>
+  <circle cx="132" cy="116" r="6" fill="#ffd166" stroke="#8a6d1f" stroke-width="2"/>
+  <path d="M132 116h-12" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <path d="M44 185h104" stroke="#05ffa1" stroke-width="3" opacity=".7"/>
+  <path d="M0 185h192v7H0z" fill="#120e1e"/>
+</svg>

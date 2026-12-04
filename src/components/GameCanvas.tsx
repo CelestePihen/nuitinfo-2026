@@ -112,6 +112,7 @@ export function GameCanvas(props: GameCanvasProps) {
       scene.filter(({ text }) => !text).map(({ src }) => src),
       [...Object.values(WALL_TEXTURES), ...skinSources(wallSkins)],
       scene.filter(({ text }) => text),
+      level.decor?.labels,
     );
     /** Null until the first frame: the fog starts at the spawn's tint, without a fade. */
     let fog: string | null = null;

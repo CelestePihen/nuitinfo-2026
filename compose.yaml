@@ -14,10 +14,15 @@ x-node: &node
 
 services:
   # Installs/refreshes node_modules in the volume (runs automatically before web/api).
+  # Skipped when the lockfile has not changed since the last install: `npm ci` empties the
+  # shared volume, which would break the running dev servers (every `docker compose run` starts it).
   install:
     <<: *node
     user: root
-    command: sh -c "npm ci --ignore-scripts && chown -R node:node /app/node_modules"
+    command: >-
+      sh -c "cmp -s package-lock.json node_modules/.installed-lock
+      || (npm ci --ignore-scripts && cp package-lock.json node_modules/.installed-lock
+      && chown -R node:node /app/node_modules)"
 
   web:
     <<: *node

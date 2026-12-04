@@ -5,6 +5,7 @@ import {
   faceCell,
   floorDecalRows,
   skinSources,
+  textureU,
   wallSkinAt,
   type WallSkin,
 } from './decor.ts';
@@ -104,5 +105,19 @@ describe('areaColorAt', () => {
     expect(areaColorAt(areas, 1.9, 0.2, '#000000')).toBe('#111111');
     expect(areaColorAt(areas, 5, 5, '#000000')).toBe('#222222');
     expect(areaColorAt(areas, 12, 5, '#000000')).toBe('#000000');
+  });
+});
+
+describe('textureU', () => {
+  const hit = { distance: 1, cellX: 3, cellY: 2, wallX: 0.25, cell: { kind: 'wall' } } as const;
+
+  it('lit chaque face de gauche à droite, quel que soit le côté d’où on la regarde', () => {
+    // Looking east (from the west) or north (from the south): the world axis runs left to right.
+    expect(textureU({ ...hit, side: 0 }, { x: 1.5, y: 2.5, angle: 0 })).toBe(0.25);
+    expect(textureU({ ...hit, side: 1 }, { x: 3.5, y: 4.5, angle: 0 })).toBe(0.25);
+    // Looking west or south: mirrored.
+    expect(textureU({ ...hit, side: 0 }, { x: 5.5, y: 2.5, angle: 0 })).toBe(0.75);
+    expect(textureU({ ...hit, side: 1 }, { x: 3.5, y: 0.5, angle: 0 })).toBe(0.75);
+    expect(textureU({ ...hit, side: 0 })).toBe(0.25);
   });
 });

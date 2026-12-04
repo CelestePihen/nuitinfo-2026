@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev:web": "vite --host 0.0.0.0",
-    "dev:api": "node --watch src/server/index.ts",
+    "dev:api": "node --watch-path=src src/server/index.ts",
     "build": "vite build",
     "start": "node src/server/index.ts",
     "typecheck": "tsc --noEmit",

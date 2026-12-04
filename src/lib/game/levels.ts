@@ -1,4 +1,62 @@
-import type { LevelDef } from './types.ts';
+import { mazeDecor } from './dressing.ts';
+import type { DoorDef, LevelDef } from './types.ts';
+
+const RESERVES_ROWS = [
+  '################',
+  '#P..#....a.....#',
+  '#.#.#.##.#####.#',
+  '#.#...#..b...#.#',
+  '#.####B.##.#.#.#',
+  '#......#...#c..#',
+  '##d###.#.###.#.#',
+  '#...#..e...#.#.#',
+  '#.#.####.#.#.B.#',
+  '#.#....#.#.f...#',
+  '#...##...#...#E#',
+  '################',
+];
+
+const RESERVES_DOORS: Readonly<Record<string, DoorDef>> = {
+  a: {
+    id: 'a',
+    year: 2006,
+    memory: 'Vaccin contre le HPV',
+    effect: { type: 'points', amount: 20 },
+  },
+  b: {
+    id: 'b',
+    year: 2012,
+    memory: 'Boson de Higgs (LHC)',
+    effect: { type: 'invertControls', durationMs: 8000 },
+    hidden: true,
+  },
+  c: {
+    id: 'c',
+    year: 2019,
+    memory: "Image d'un trou noir",
+    effect: { type: 'points', amount: 15 },
+  },
+  d: {
+    id: 'd',
+    year: 2026,
+    memory: 'Artemis II',
+    effect: { type: 'speed', factor: 1.6, durationMs: 6000 },
+  },
+  e: {
+    id: 'e',
+    year: 2035,
+    memory: 'Base lunaire permanente',
+    effect: { type: 'invertPoints', durationMs: 7000 },
+    hidden: true,
+  },
+  f: {
+    id: 'f',
+    year: 2040,
+    memory: 'Premiers humains sur Mars',
+    effect: { type: 'teleport', x: 1, y: 1 },
+    hidden: true,
+  },
+};
 
 /**
  * Demo level: the museum storerooms ("Dédale").
@@ -10,61 +68,10 @@ export const RESERVES_LEVEL: LevelDef = {
   name: 'les réserves du musée',
   intro: 'Réserves. Chaque porte est une époque. Atteins 2046 avant la fin du chrono.',
   timeLimitMs: 3 * 60 * 1000,
-  rows: [
-    '################',
-    '#P..#....a.....#',
-    '#.#.#.##.#####.#',
-    '#.#...#..b...#.#',
-    '#.####B.##.#.#.#',
-    '#......#...#c..#',
-    '##d###.#.###.#.#',
-    '#...#..e...#.#.#',
-    '#.#.####.#.#.B.#',
-    '#.#....#.#.f...#',
-    '#...##...#...#E#',
-    '################',
-  ],
-  doors: {
-    a: {
-      id: 'a',
-      year: 2006,
-      memory: 'Vaccin contre le HPV',
-      effect: { type: 'points', amount: 20 },
-    },
-    b: {
-      id: 'b',
-      year: 2012,
-      memory: 'Boson de Higgs (LHC)',
-      effect: { type: 'invertControls', durationMs: 8000 },
-      hidden: true,
-    },
-    c: {
-      id: 'c',
-      year: 2019,
-      memory: "Image d'un trou noir",
-      effect: { type: 'points', amount: 15 },
-    },
-    d: {
-      id: 'd',
-      year: 2026,
-      memory: 'Artemis II',
-      effect: { type: 'speed', factor: 1.6, durationMs: 6000 },
-    },
-    e: {
-      id: 'e',
-      year: 2035,
-      memory: 'Base lunaire permanente',
-      effect: { type: 'invertPoints', durationMs: 7000 },
-      hidden: true,
-    },
-    f: {
-      id: 'f',
-      year: 2040,
-      memory: 'Premiers humains sur Mars',
-      effect: { type: 'teleport', x: 1, y: 1 },
-      hidden: true,
-    },
-  },
+  rows: RESERVES_ROWS,
+  doors: RESERVES_DOORS,
+  // Shelving walls, real doors with their year, safety stripes, stored objects, exit portal.
+  decor: mazeDecor(RESERVES_ROWS, RESERVES_DOORS),
   sequences: [
     {
       id: 'voyage-temporel',
