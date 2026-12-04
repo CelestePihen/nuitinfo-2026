@@ -342,6 +342,24 @@ output {
   display: none;
 }
 
+.game__vr {
+  position: absolute;
+  z-index: 6;
+  bottom: calc(var(--gap) + 4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  width: min(24rem, calc(100% - 2 * var(--gap)));
+  text-align: center;
+  pointer-events: none;
+}
+
+.game__vr button {
+  pointer-events: auto;
+}
+
 .hud {
   position: absolute;
   z-index: 6;
@@ -590,6 +608,37 @@ output {
 
 .casino-card .actions + .actions {
   margin-top: 0.5rem;
+}
+
+/* ---------- Themed rooms of the gallery ---------- */
+.room__tagline {
+  margin-top: 0;
+  color: var(--room-color, var(--muted));
+}
+
+.exhibits {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.exhibit {
+  margin-bottom: 0.75rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--room-color, var(--pink));
+}
+
+.exhibit h3 {
+  margin: 0;
+  color: var(--yellow);
+}
+
+.exhibit p {
+  margin: 0.2rem 0 0;
+}
+
+.exhibit__meta {
+  color: var(--room-color, var(--muted));
 }
 
 /* ---------- Mnémo ---------- */

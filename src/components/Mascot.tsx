@@ -31,10 +31,12 @@ export function Mascot() {
 
   const handle = useCallback(
     (event: MascotEvent) => {
-      const text = reactTo(event, preferences);
+      const summoned = event.type === 'summon';
+      if (summoned) update({ enabled: true, minimized: false });
+      const text = reactTo(event, summoned ? { ...preferences, enabled: true } : preferences);
       if (text) setMessage(text);
     },
-    [preferences],
+    [preferences, update],
   );
 
   useEffect(() => mascotBus.subscribe(handle), [handle]);

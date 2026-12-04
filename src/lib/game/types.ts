@@ -11,8 +11,10 @@ export type DoorEffect =
 
 export interface DoorDef {
   readonly id: string;
-  /** Museum themed room behind the door (see src/content/rooms.ts). */
-  readonly roomId: string;
+  /** Era behind the door: every door of the storerooms is a year, the exit is 2046. */
+  readonly year: number;
+  /** Museum exhibit from that year, recalled when the door opens (see src/content). */
+  readonly memory: string;
   readonly effect: DoorEffect;
   /** Hidden effect: not announced before opening. */
   readonly hidden?: boolean;

@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
+import { NEUTRAL_INPUT } from '../engine/input.ts';
 import { getCell } from '../engine/map.ts';
 import {
   BREAK_WALL_COST,
+  END_YEAR,
   EXIT_BONUS,
+  START_YEAR,
   addPoints,
   applyEffect,
   breakWall,
   createGame,
+  currentEra,
   describeEffect,
   elapsedMs,
   finalScore,
@@ -16,6 +20,7 @@ import {
   remainingSeconds,
   shiftTime,
   speedFactor,
+  stepGame,
   tick,
 } from './game.ts';
 import type { LevelDef } from './types.ts';
@@ -26,8 +31,13 @@ const LEVEL: LevelDef = {
   timeLimitMs: 60_000,
   rows: ['#######', '#PabB.#', '#c...E#', '#######'],
   doors: {
-    a: { id: 'a', roomId: 'espace', effect: { type: 'points', amount: 10 } },
-    b: { id: 'b', roomId: 'ia', effect: { type: 'invertPoints', durationMs: 1000 } },
+    a: { id: 'a', year: 2012, memory: 'Higgs', effect: { type: 'points', amount: 10 } },
+    b: {
+      id: 'b',
+      year: 2030,
+      memory: 'Cancer',
+      effect: { type: 'invertPoints', durationMs: 1000 },
+    },
   },
   sequences: [
     { id: 'ab', doors: ['a', 'b'], effect: { type: 'points', amount: 50 }, message: 'bravo' },
@@ -68,6 +78,30 @@ describe('chrono', () => {
     expect(shifted.startedAt).toBe(500);
     expect(shifted.activeEffects[0]?.until).toBe(1500);
     expect(shiftTime(game, 0)).toBe(game);
+  });
+});
+
+describe('stepGame with an independently oriented view', () => {
+  const view = { lookOffset: Math.PI / 2, turnStep: Math.PI / 6, moveScale: 0.5 };
+  const frame = { now: 50, dt: 0.05, previousInput: NEUTRAL_INPUT, view };
+
+  it('uses the head direction for moving and opening a door without storing it as body yaw', () => {
+    const state = createGame(LEVEL, 0);
+    const { state: next } = stepGame(state, LEVEL, {
+      ...frame,
+      input: { ...NEUTRAL_INPUT, forward: 1, action: true },
+    });
+    expect(next.camera).toEqual({ x: 1.5, y: 1.575, angle: 0 });
+    expect(next.doorsOpened).toEqual(['c']);
+  });
+
+  it('inverts the snap turn when the inverted-controls effect is active', () => {
+    const state = applyEffect(createGame(LEVEL, 0), { type: 'invertControls', durationMs: 100 }, 0);
+    const { state: next } = stepGame(state, LEVEL, {
+      ...frame,
+      input: { ...NEUTRAL_INPUT, turn: 1 },
+    });
+    expect(next.camera.angle).toBeCloseTo(2 * Math.PI - view.turnStep);
   });
 });
 
@@ -115,8 +149,11 @@ describe('effets', () => {
 describe('portes et séquences', () => {
   it('ouvre une porte, applique son effet et la séquence secrète', () => {
     let game = createGame(LEVEL, 0);
+    expect(currentEra(game, LEVEL)).toBe(START_YEAR);
     game = openDoor(game, LEVEL, 2, 1, 0);
     expect(game.score).toBe(10);
+    expect(game.lastEvent).toBe('Porte 2012, Higgs. +10 points');
+    expect(currentEra(game, LEVEL)).toBe(2012);
     expect(getCell(game.map, 2, 1).kind).toBe('empty');
     game = openDoor(game, LEVEL, 3, 1, 0);
     expect(game.doorsOpened).toEqual(['a', 'b']);
@@ -129,6 +166,7 @@ describe('portes et séquences', () => {
   it('ouvre une porte sans définition', () => {
     const game = openDoor(createGame(LEVEL, 0), LEVEL, 1, 2, 0);
     expect(game.lastEvent).toBe('Porte ouverte.');
+    expect(currentEra(game, LEVEL)).toBe(START_YEAR);
   });
 
   it('ignore ce qui n’est pas une porte et les parties terminées', () => {
@@ -160,6 +198,8 @@ describe('fin de partie', () => {
     const game = { ...createGame(LEVEL, 0), camera: { x: 5.5, y: 2.5, angle: 0 } };
     const won = tick(game, LEVEL, 10_000);
     expect(won.status).toBe('won');
+    expect(won.lastEvent).toContain('2046');
+    expect(currentEra(won, LEVEL)).toBe(END_YEAR);
     expect(won.score).toBe(EXIT_BONUS);
     expect(finalScore(won, LEVEL)).toBe(EXIT_BONUS + 50);
     expect(elapsedMs(won, 99_999)).toBe(10_000);

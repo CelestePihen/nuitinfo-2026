@@ -8,7 +8,7 @@ import {
 import { parseLevel } from './map.ts';
 
 const SRC = '/museum/objects/webb.svg';
-const action = { label: 'Télescope', path: '/salles/espace#webb' };
+const action = { label: 'Télescope', path: '/salles/cosmos#webb' };
 const object: Billboard = { x: 2.5, y: 1.5, src: SRC, height: 1, action };
 const { map } = parseLevel(['######', '#P...#', '######']);
 const view = { x: 1.5, y: 1.5, angle: 0 };

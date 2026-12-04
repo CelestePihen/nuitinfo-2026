@@ -14,7 +14,7 @@ describe('Mascot', () => {
     render(<Mascot />);
     expect(screen.getByText('Je reste discret.')).toBeInTheDocument();
     act(() => mascotBus.emit({ type: 'place', place: 'casino' }));
-    expect(screen.getByText(/Passé ou futur/)).toBeInTheDocument();
+    expect(screen.getByText(/Réel ou futur/)).toBeInTheDocument();
   });
 
   it('se réduit, se coupe et se rappelle, en mémorisant le choix', async () => {
@@ -32,6 +32,18 @@ describe('Mascot', () => {
     render(<Mascot />);
     await user.click(screen.getByRole('button', { name: 'Rappeler Mnémo' }));
     expect(screen.getByLabelText(/Bavardage/)).toBeInTheDocument();
+  });
+
+  it('revient quand on le salue depuis l’accueil, même coupé', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ enabled: false, minimized: true }));
+    render(<Mascot />);
+    expect(screen.getByRole('button', { name: /Rappeler Mnémo/ })).toBeInTheDocument();
+    act(() => mascotBus.emit({ type: 'summon' }));
+    expect(screen.getByText(/Me revoilà/)).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')).toMatchObject({
+      enabled: true,
+      minimized: false,
+    });
   });
 
   it('règle le bavardage et le mode trombone', async () => {

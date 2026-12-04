@@ -40,7 +40,7 @@ export const PITCH: PitchScript = {
       start: 110,
       panel: '/pitch/case-5.svg',
       alt: 'Case 5 : le casino, les réserves et Mnémo.',
-      text: 'Parie au Casino du Temps, file dans les réserves avant la fin du chrono. Mnémo te guide.',
+      text: 'Parie au Grand Casino du Temps, file dans les réserves avant la fin du chrono. Mnémo te guide.',
     },
     {
       start: 150,

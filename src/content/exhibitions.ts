@@ -12,29 +12,23 @@ function featured(id: string, artwork: string): FeaturedWork {
   return { invention, src: `/museum/objects/${artwork}.svg` };
 }
 
+/** Works shown on a plinth in each gallery of the hall (local SVG artwork, see public/museum/objects). */
 export const EXHIBITIONS = {
-  espace: [
-    featured('2021-lancement-du-telescope-james-webb', 'webb'),
-    featured('2012-curiosity-se-pose-sur-mars', 'rover'),
+  cosmos: [
+    featured('2021-telescope-james-webb', 'webb'),
+    featured('2019-image-d-un-trou-noir', 'black-hole'),
   ],
-  ia: [
-    featured('2016-alphago-bat-lee-sedol', 'goban'),
-    featured('2024-puce-quantique-willow-google', 'quantum'),
-  ],
-  sante: [
+  vivant: [
     featured('2020-vaccins-a-arn-messager', 'vaccine'),
     featured('2040-organes-imprimes-en-3d', 'heart'),
   ],
-  science: [
-    featured('2008-mise-en-service-du-lhc-cern', 'collider'),
-    featured('2019-premiere-image-d-un-trou-noir', 'black-hole'),
+  intelligences: [
+    featured('2016-alphago-bat-lee-sedol', 'goban'),
+    featured('2019-calcul-quantique', 'quantum'),
   ],
-  climat: [
-    featured('2020-solaire-electricite-la-moins-chere-de-l-histoire', 'solar'),
-    featured('2035-fusion-nucleaire-a-l-echelle-pilote', 'fusion'),
+  planete: [
+    featured('2020-solaire-record', 'solar'),
+    featured('2035-fusion-a-l-echelle-pilote', 'fusion'),
   ],
-  societe: [
-    featured('2015-accord-de-paris-sur-le-climat', 'accord'),
-    featured('2023-traite-de-la-haute-mer-bbnj', 'ocean'),
-  ],
+  agora: [featured('2015-objectifs-de-developpement-durable', 'accord')],
 } satisfies Readonly<Record<RoomId, readonly FeaturedWork[]>>;

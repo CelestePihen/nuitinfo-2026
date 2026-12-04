@@ -1,3 +1,4 @@
+import { getRoom } from '../../content/rooms.ts';
 import type { MascotPreferences } from './preferences.ts';
 
 /** Contexts Mnémo reacts to (the CESI challenge requires at least 3). */
@@ -6,7 +7,9 @@ export type MascotEvent =
   | { readonly type: 'error'; readonly message: string }
   | { readonly type: 'success'; readonly message: string }
   | { readonly type: 'idle'; readonly seconds: number }
-  | { readonly type: 'easterEgg'; readonly message: string };
+  | { readonly type: 'easterEgg'; readonly message: string }
+  /** The visitor asks to meet Mnémo (welcome desk): turns the guide back on. */
+  | { readonly type: 'summon' };
 
 /** 2 = essential (always said), 1 = useful, 0 = chit-chat. */
 type Priority = 0 | 1 | 2;
@@ -15,20 +18,32 @@ type Priority = 0 | 1 | 2;
 const PLACE_LINES: Readonly<Record<string, string>> = {
   hall: 'Salut, moi c’est Mnémo. Les galeries sont à l’ouest. Approche un objet et appuie sur Espace.',
   accueil: 'Le classement est ici. Pour y figurer, passe par les réserves, au sud.',
-  casino: 'Passé ou futur ? Mise tes jetons. Le croupier peut bluffer.',
+  casino: 'Réel ou futur ? Mise tes jetons. Le croupier peut bluffer.',
   reserves: 'Borne verte : 3 minutes pour traverser les réserves.',
-  dedale: 'ZQSD pour bouger, Espace pour les portes, F pour scanner un mur fissuré.',
+  dedale:
+    'Chaque porte est une époque, la sortie est en 2046. ZQSD pour bouger, Espace pour les portes, F pour scanner.',
   'passage-galeries':
     'Approche-toi du panneau Galeries et appuie sur Espace pour entrer. Sur le pavé tactile, touche A.',
-  galerie: 'Entre dans une salle, vise une pièce sur son socle et appuie sur Espace.',
+  galerie: 'Cinq salles et un auditorium. Vise une pièce sur son socle et appuie sur Espace.',
+  auditorium: 'Le pitch en BD parlante, sous-titré. Vise l’écran et appuie sur Espace.',
   plan: 'Tout le musée est ici, sans avoir à marcher.',
-  introuvable: 'Cette salle n’existe pas. Pas encore.',
+  introuvable: 'Salle perdue. Souvenir effacé, faites vos jeux.',
 };
+
+export const SUMMON_LINE =
+  'Me revoilà ! Je suis Mnémo, guide venu de 2046. Mes souvenirs s’effacent : aide-moi à les exposer. Règle mon bavardage ici, ou coupe-moi.';
+
+/** Fixed places first, then the themed rooms of the gallery. */
+function placeLine(place: string): string | undefined {
+  if (Object.hasOwn(PLACE_LINES, place)) return PLACE_LINES[place];
+  const room = getRoom(place);
+  return room ? `${room.name} : ${room.tagline.toLowerCase()}. Année après année.` : undefined;
+}
 
 function lineFor(event: MascotEvent): { text: string; priority: Priority } | null {
   switch (event.type) {
     case 'place': {
-      const text = Object.hasOwn(PLACE_LINES, event.place) ? PLACE_LINES[event.place] : undefined;
+      const text = placeLine(event.place);
       return text ? { text, priority: 1 } : null;
     }
     case 'error':
@@ -39,6 +54,8 @@ function lineFor(event: MascotEvent): { text: string; priority: Priority } | nul
       return { text: 'Toujours là ? Appuie sur M pour ouvrir le plan du musée.', priority: 0 };
     case 'easterEgg':
       return { text: event.message, priority: 2 };
+    case 'summon':
+      return { text: SUMMON_LINE, priority: 2 };
   }
 }
 

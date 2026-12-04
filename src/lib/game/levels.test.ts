@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { ROOMS } from '../../content/rooms.ts';
+import { INVENTIONS } from '../../content/inventions.ts';
 import { findCells, parseLevel } from '../engine/map.ts';
+import { END_YEAR, START_YEAR } from './game.ts';
 import { LEVELS } from './levels.ts';
 import { findPath } from './pathfinding.ts';
 
@@ -13,18 +14,30 @@ describe.each(LEVELS)('niveau $id', (level) => {
     expect(findPath(map, start, exit ?? start, { throughBreakables: true })).not.toBeNull();
   });
 
-  it('définit chaque porte avec une salle existante', () => {
-    for (const door of findCells(map, 'door')) {
+  it('fait de chaque porte une époque distincte, rappelée par une œuvre du musée', () => {
+    const doors = findCells(map, 'door');
+    const years = new Set<number>();
+    for (const door of doors) {
       const id = level.rows[door.y]?.[door.x] ?? '';
       const def = level.doors[id];
       expect(def, `porte ${id}`).toBeDefined();
-      expect(ROOMS.some((room) => room.id === def?.roomId)).toBe(true);
+      if (!def) continue;
+      expect(def.year).toBeGreaterThanOrEqual(START_YEAR);
+      expect(def.year).toBeLessThan(END_YEAR);
+      years.add(def.year);
+      expect(
+        INVENTIONS.some((item) => item.year === def.year && item.title === def.memory),
+        `${def.year} : ${def.memory}`,
+      ).toBe(true);
     }
+    expect(years.size).toBe(doors.length);
   });
 
-  it('a des séquences composées de portes connues', () => {
+  it('a des séquences composées de portes connues, dans l’ordre chronologique', () => {
     for (const sequence of level.sequences) {
-      for (const id of sequence.doors) expect(level.doors[id]).toBeDefined();
+      const years = sequence.doors.map((id) => level.doors[id]?.year ?? 0);
+      expect(years.every((year) => year > 0)).toBe(true);
+      expect(years).toEqual(years.toSorted((a, b) => a - b));
     }
   });
 });

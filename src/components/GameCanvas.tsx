@@ -1,27 +1,28 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { inspectableBillboard, loadSceneImages, type Billboard } from '../lib/engine/billboards.ts';
-import { DEFAULT_SPEEDS, stepCamera, type Camera } from '../lib/engine/camera.ts';
+import { moveCamera, type Camera } from '../lib/engine/camera.ts';
 import {
   GAME_KEYS,
-  invertControls,
   mergeInputs,
+  NEUTRAL_INPUT,
   readGamepad,
   readKeyboard,
+  type InputState,
 } from '../lib/engine/input.ts';
-import { castColumns, facingCell } from '../lib/engine/raycaster.ts';
+import type { Point } from '../lib/engine/map.ts';
+import { castColumns } from '../lib/engine/raycaster.ts';
 import { renderFrame, WALL_TEXTURES, type Palette } from '../lib/engine/renderer.ts';
+import type { createVrView } from '../lib/engine/vrView.ts';
 import {
-  breakWall,
   createGame,
-  isEffectActive,
+  currentEra,
   isTimed,
-  openDoor,
   remainingSeconds,
   shiftTime,
-  speedFactor,
-  tick,
+  stepGame,
+  type PlayerView,
 } from '../lib/game/game.ts';
-import { kioskTarget, zoneAt } from '../lib/game/places.ts';
+import { zoneAt } from '../lib/game/places.ts';
 import type { GameState, LevelDef, Zone } from '../lib/game/types.ts';
 import { mascotBus } from '../lib/mascot/bus.ts';
 import { MiniMap } from './MiniMap.tsx';
@@ -30,9 +31,8 @@ import { MiniMap } from './MiniMap.tsx';
 const HEIGHT = 360;
 const DEFAULT_WIDTH = 640;
 const FOV = Math.PI / 3;
-const REACH = 1.2;
-const SCANNER_RANGE = 3;
 const HUD_REFRESH_MS = 200;
+type VrStatus = 'unavailable' | 'ready' | 'starting' | 'active' | 'error';
 
 export interface GameCanvasProps {
   readonly level: LevelDef;
@@ -41,6 +41,7 @@ export interface GameCanvasProps {
   readonly spawn?: Camera | undefined;
   /** A panel is open: the world freezes and the timer stops. */
   readonly paused?: boolean;
+  readonly vrEnabled?: boolean;
   /** Keys held on the touch pad (key codes, same as the keyboard). */
   readonly virtualKeys?: ReadonlySet<string>;
   readonly onEnd?: (state: GameState) => void;
@@ -56,11 +57,13 @@ export function canvasWidthFor(clientWidth: number, clientHeight: number): numbe
   return Math.max(240, Math.min(1280, width));
 }
 
-/** Game loop: reads input, advances state, draws in pseudo-3D. */
+/** Shares one run between the desktop canvas and the immersive WebXR view. */
 export function GameCanvas(props: GameCanvasProps) {
-  const { level, spawn } = props;
+  const { level, spawn, vrEnabled } = props;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const latest = useRef(props);
+  const enterVr = useRef<(() => Promise<void>) | null>(null);
+  const [vrStatus, setVrStatus] = useState<VrStatus>('unavailable');
   const [width, setWidth] = useState(DEFAULT_WIDTH);
   const [inspection, setInspection] = useState<Billboard['action']>();
   const [hud, setHud] = useState(() => {
@@ -109,12 +112,16 @@ export function GameCanvas(props: GameCanvasProps) {
     let state = createGame(level, performance.now(), spawn);
     let last = performance.now();
     let pausedAt: number | null = null;
-    let previousAction = false;
-    let previousShoot = false;
+    let previousInput = NEUTRAL_INPUT;
     let gamepadAnnounced = false;
     let zoneId: string | null = null;
     let lastHud = 0;
     let frame = 0;
+    let desktopRunning = true;
+    let disposed = false;
+    let starting = false;
+    let session: XRSession | null = null;
+    let vrView: Awaited<ReturnType<typeof createVrView>> | null = null;
     const pressed = new Set<string>();
 
     let actionPressed = false;
@@ -133,30 +140,7 @@ export function GameCanvas(props: GameCanvasProps) {
     canvas.addEventListener('keyup', onKeyUp);
     canvas.addEventListener('blur', onBlur);
 
-    const act = (now: number, action: boolean, shoot: boolean) => {
-      if (actionPressed || (action && !previousAction)) {
-        if (targetObject && 'destination' in targetObject) {
-          state = { ...state, camera: targetObject.destination };
-          targetObject = undefined;
-          setInspection(undefined);
-        } else if (targetObject) latest.current.onInspect?.(targetObject.path);
-        else {
-          const target = facingCell(state.map, state.camera, REACH);
-          const kiosk = target ? kioskTarget(level, target.cell) : null;
-          if (kiosk) latest.current.onKiosk?.(kiosk);
-          else if (target) state = openDoor(state, level, target.cellX, target.cellY, now);
-        }
-      }
-      if (shoot && !previousShoot) {
-        const target = facingCell(state.map, state.camera, SCANNER_RANGE);
-        if (target) state = breakWall(state, target.cellX, target.cellY, now);
-      }
-      actionPressed = false;
-      previousAction = action;
-      previousShoot = shoot;
-    };
-
-    const step = (now: number, dt: number) => {
+    const readDesktopInput = () => {
       const pad = navigator.getGamepads?.().find((candidate) => candidate !== null) ?? null;
       if (pad && !gamepadAnnounced) {
         gamepadAnnounced = true;
@@ -166,18 +150,56 @@ export function GameCanvas(props: GameCanvasProps) {
         });
       }
       const keys = new Set([...pressed, ...(latest.current.virtualKeys ?? [])]);
-      let input = mergeInputs(readKeyboard(keys), readGamepad(pad));
-      if (isEffectActive(state, 'invertControls', now)) input = invertControls(input);
-      const speeds = { ...DEFAULT_SPEEDS, move: DEFAULT_SPEEDS.move * speedFactor(state, now) };
-      state = { ...state, camera: stepCamera(state.map, state.camera, input, dt, speeds, objects) };
+      return mergeInputs(readKeyboard(keys), readGamepad(pad));
+    };
+
+    /** Uses the aimed object (enter a gallery, inspect a work). False when nothing is aimed at. */
+    const activateTarget = () => {
+      if (!targetObject) return false;
+      if ('destination' in targetObject) {
+        state = { ...state, camera: targetObject.destination };
+        targetObject = undefined;
+        setInspection(undefined);
+      } else latest.current.onInspect?.(targetObject.path);
+      return true;
+    };
+
+    const step = (
+      now: number,
+      dt: number,
+      input: InputState,
+      view?: PlayerView,
+      tracked?: Point,
+    ) => {
+      if (tracked && (tracked.x || tracked.y)) {
+        state = {
+          ...state,
+          camera: moveCamera(state.map, state.camera, tracked.x, tracked.y, objects),
+        };
+      }
+      // A key tap shorter than a frame still counts (latched on keydown).
+      const tapped = actionPressed || (input.action && !previousInput.action);
+      actionPressed = false;
+      const action = tapped && !activateTarget();
+      const next = stepGame(state, level, {
+        now,
+        dt,
+        input: { ...input, action },
+        previousInput: { ...previousInput, action: false },
+        ...(view && { view }),
+      });
+      state = next.state;
+      previousInput = input;
       const nextTarget = inspectableBillboard(state.map, state.camera, objects);
       if (nextTarget !== targetObject) {
         targetObject = nextTarget;
         setInspection(nextTarget);
       }
-      act(now, input.action, input.shoot);
-      state = tick(state, level, now);
-      if (state.status !== 'playing') latest.current.onEnd?.(state);
+      if (next.kiosk) latest.current.onKiosk?.(next.kiosk);
+      if (state.status !== 'playing') {
+        latest.current.onEnd?.(state);
+        void session?.end().catch(() => undefined);
+      }
       const zone = zoneAt(level, state.camera.x, state.camera.y);
       if (zone && zone.id !== zoneId) {
         zoneId = zone.id;
@@ -185,7 +207,7 @@ export function GameCanvas(props: GameCanvasProps) {
       }
     };
 
-    const loop = (now: number) => {
+    const advance = (now: number, input?: InputState, view?: PlayerView, tracked?: Point) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (latest.current.paused) pausedAt ??= now;
@@ -193,8 +215,20 @@ export function GameCanvas(props: GameCanvasProps) {
         state = shiftTime(state, now - pausedAt);
         pausedAt = null;
       }
-      if (pausedAt === null && state.status === 'playing') step(now, dt);
+      if (pausedAt === null && state.status === 'playing') {
+        step(now, dt, input ?? readDesktopInput(), view, tracked);
+      }
+      const display = { state, remaining: remainingSeconds(state, level, pausedAt ?? now) };
+      // The React HUD refreshes 5 times per second, not on every frame.
+      if (now - lastHud > HUD_REFRESH_MS || state.status !== 'playing') {
+        lastHud = now;
+        setHud(display);
+      }
+      return display;
+    };
 
+    const loop = (now: number) => {
+      advance(now);
       const { camera, map } = state;
       const palette = latest.current.palette;
       if (
@@ -207,32 +241,114 @@ export function GameCanvas(props: GameCanvasProps) {
         lastScene.imageCount !== images.size ||
         lastScene.palette !== palette
       ) {
-        const columns = castColumns(state.map, state.camera, FOV, Math.round(canvas.width / 2));
+        const columns = castColumns(map, camera, FOV, Math.round(canvas.width / 2));
         renderFrame(ctx, canvas.width, canvas.height, columns, {
-          view: state.camera,
+          view: camera,
           fov: FOV,
           images,
           objects,
-          ...(latest.current.palette ? { palette: latest.current.palette } : {}),
+          ...(palette ? { palette } : {}),
         });
         lastScene = { camera, map, width: canvas.width, imageCount: images.size, palette };
-      }
-      // The React HUD refreshes 5 times per second, not on every frame.
-      if (now - lastHud > HUD_REFRESH_MS || state.status !== 'playing') {
-        lastHud = now;
-        setHud({ state, remaining: remainingSeconds(state, level, pausedAt ?? now) });
       }
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);
 
+    const resumeDesktop = () => {
+      if (desktopRunning || disposed) return;
+      desktopRunning = true;
+      last = performance.now();
+      previousInput = NEUTRAL_INPUT;
+      if (!latest.current.paused && state.status === 'playing') canvas.focus();
+      frame = requestAnimationFrame(loop);
+    };
+
+    const releaseVr = () => {
+      const activeSession = session;
+      session = null;
+      vrView?.dispose();
+      vrView = null;
+      return activeSession;
+    };
+
+    const canEnterVr = () => !disposed && !latest.current.paused && state.status === 'playing';
+    const xr = vrEnabled ? navigator.xr : undefined;
+    if (xr) {
+      void xr.isSessionSupported('immersive-vr').then(
+        (supported) => {
+          if (supported && !disposed) setVrStatus('ready');
+        },
+        () => undefined,
+      );
+
+      enterVr.current = async () => {
+        if (starting || session || !canEnterVr()) return;
+        starting = true;
+        setVrStatus('starting');
+        try {
+          // Request the immersive session within the button's activation, before importing Three.js.
+          const requested = await xr.requestSession('immersive-vr', {
+            requiredFeatures: ['local-floor'],
+          });
+          if (!canEnterVr()) {
+            await requested.end();
+            if (!disposed) setVrStatus('ready');
+            return;
+          }
+          session = requested;
+          requested.addEventListener(
+            'end',
+            () => {
+              if (session !== requested) return;
+              releaseVr();
+              resumeDesktop();
+              setVrStatus('ready');
+            },
+            { once: true },
+          );
+          const { createVrView: connect } = await import('../lib/engine/vrView.ts');
+          if (session !== requested) return;
+          const view = await connect(requested, state.map, latest.current.palette);
+          if (session !== requested || !canEnterVr()) {
+            view.dispose();
+            if (session === requested) await requested.end();
+            return;
+          }
+          vrView = view;
+          cancelAnimationFrame(frame);
+          desktopRunning = false;
+          pressed.clear();
+          previousInput = NEUTRAL_INPUT;
+          last = performance.now();
+          view.start(state, advance);
+          setVrStatus('active');
+        } catch {
+          await releaseVr()
+            ?.end()
+            .catch(() => undefined);
+          if (!disposed) {
+            resumeDesktop();
+            setVrStatus('error');
+          }
+        } finally {
+          starting = false;
+        }
+      };
+    }
+
     return () => {
+      disposed = true;
+      enterVr.current = null;
+      void releaseVr()
+        ?.end()
+        .catch(() => undefined);
       cancelAnimationFrame(frame);
       canvas.removeEventListener('keydown', onKeyDown);
       canvas.removeEventListener('keyup', onKeyUp);
       canvas.removeEventListener('blur', onBlur);
     };
-  }, [level, spawn]);
+  }, [level, spawn, vrEnabled]);
 
   return (
     <div className="game">
@@ -260,6 +376,10 @@ export function GameCanvas(props: GameCanvasProps) {
             <dd>{hud.state.score}</dd>
           </div>
           <div>
+            <dt>Époque</dt>
+            <dd>{currentEra(hud.state, level)}</dd>
+          </div>
+          <div>
             <dt>Portes</dt>
             <dd>{hud.state.doorsOpened.length}</dd>
           </div>
@@ -270,6 +390,28 @@ export function GameCanvas(props: GameCanvasProps) {
           ? `${inspection.label} · Espace pour ${'destination' in inspection ? 'entrer' : 'examiner'}`
           : hud.state.lastEvent}
       </output>
+      {vrEnabled &&
+        vrStatus !== 'unavailable' &&
+        !props.paused &&
+        hud.state.status === 'playing' && (
+          <div className="game__vr">
+            <button
+              type="button"
+              disabled={vrStatus === 'starting' || vrStatus === 'active'}
+              onClick={() => void enterVr.current?.()}
+              aria-describedby="aide-vr"
+            >
+              {vrStatus === 'starting' ? 'Ouverture de la VR…' : 'Jouer en VR'}
+            </button>
+            <small id="aide-vr" className="hud-box">
+              Vise du regard. Stick gauche pour te déplacer, stick droit pour tourner par crans.
+              Gâchette gauche pour ouvrir, droite pour scanner.
+            </small>
+            {vrStatus === 'error' && (
+              <output className="hud-box">La VR n’a pas pu démarrer. Tu peux réessayer.</output>
+            )}
+          </div>
+        )}
     </div>
   );
 }

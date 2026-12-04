@@ -26,7 +26,7 @@ describe('visites guidées', () => {
 
   it('proposent une visite par salle', () => {
     expect(ROOM_TOURS.map((tour) => tour.roomId)).toEqual(ROOMS.map((room) => room.id));
-    expect(getTour('salle-espace')?.intro).toContain('salle de l’Espace');
+    expect(getTour('salle-cosmos')?.intro).toContain('Bienvenue dans la salle Cosmos');
   });
 
   it('ont des textes du guide', () => {

@@ -1,32 +1,34 @@
-import type { RoomId } from '../../content/rooms.ts';
+import { ROOMS, type RoomId } from '../../content/rooms.ts';
 
 /**
  * The whole site is the museum: every URL opens a panel over the 3D hall.
  * The URL is the single source of truth (deep links, back button, shareable).
  */
 export type PanelId =
-  | RoomId
   | 'accueil'
   | 'casino'
   | 'dedale'
+  | 'auditorium'
   | 'plan'
   | 'mentions'
   | 'confidentialite'
-  | 'introuvable';
+  | 'introuvable'
+  | RoomId;
+
+/** The five themed rooms of the gallery, one panel each (/salles/<id>). */
+const ROOM_PATHS = Object.fromEntries(
+  ROOMS.map((room) => [room.id, `/salles/${room.id}`]),
+) as Record<RoomId, string>;
 
 export const PANEL_PATHS: Readonly<Record<Exclude<PanelId, 'introuvable'>, string>> = {
   accueil: '/accueil',
   casino: '/casino',
   dedale: '/dedale',
+  auditorium: '/auditorium',
   plan: '/plan',
   mentions: '/mentions-legales',
   confidentialite: '/confidentialite',
-  espace: '/salles/espace',
-  ia: '/salles/ia',
-  sante: '/salles/sante',
-  science: '/salles/science',
-  climat: '/salles/climat',
-  societe: '/salles/societe',
+  ...ROOM_PATHS,
 };
 
 /** Older or friendlier URLs that open an existing panel. */
@@ -54,4 +56,9 @@ export function panelForPath(pathname: string): PanelId | null {
 /** Kiosk targets of the hall are panel ids; anything else is ignored. */
 export function isPanelId(value: string): value is Exclude<PanelId, 'introuvable'> {
   return Object.hasOwn(PANEL_PATHS, value);
+}
+
+/** Room panels show a themed room of the gallery. */
+export function isRoomPanel(panel: PanelId): panel is RoomId {
+  return ROOMS.some((room) => room.id === panel);
 }

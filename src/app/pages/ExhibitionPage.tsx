@@ -6,7 +6,6 @@ import { PANEL_PATHS } from '../../lib/museum/panels.ts';
 
 const STATUS_LABELS: Readonly<Record<InventionStatus, string>> = {
   real: 'Réalisé',
-  'real-to-check': 'À vérifier',
   projection: 'Projection',
 };
 

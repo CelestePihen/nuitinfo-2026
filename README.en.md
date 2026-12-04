@@ -26,13 +26,18 @@ The whole website is the game: you land on the **pitch** (a talking comic, skipp
 to hide it next time), then straight into the pseudo-3D museum **hall**. A west passage leads to six walk-through
 galleries. Walk up to an exhibit, face it, and press Space to open its description.
 
-| Kiosk          | Room        | URL                       | Content                                        |
-| -------------- | ----------- | ------------------------- | ---------------------------------------------- |
-| Yellow (north) | Welcome     | `/accueil`, `/classement` | The concept, the leaderboard, replay the pitch |
-| Pink (east)    | Time Casino | `/casino`                 | "Past or Future?" (CGI challenge)              |
-| Green (south)  | Storerooms  | `/dedale`, `/visite`      | The timed maze (Lasergame challenge)           |
-| Passage (west) | Galleries   | `/salles/:roomId`         | Two illustrated exhibits per room              |
+| Kiosk                       | Room                                                          | URL                       | Content                                                                                                                       |
+| --------------------------- | ------------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Yellow (north)              | Welcome                                                       | `/accueil`, `/classement` | The concept, the leaderboard, replay the pitch                                                                                |
+| Pink (east)                 | Grand Time Casino                                             | `/casino`                 | "Réel ou futur ?" (CGI challenge)                                                                                             |
+| Green (south)               | Storerooms                                                    | `/dedale`, `/visite`      | The timed maze (Lasergame challenge)                                                                                          |
+| Passage (west)              | Galleries: Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | The 5 rooms of the spreadsheet: pedestal exhibits to examine, 53 achievements from 2006 to 2046 + the Nuit de l'Info archives |
+| Screen (south-east gallery) | Auditorium                                                    | `/auditorium`             | Pitch screening (SI4P challenge)                                                                                              |
 
+- **Museum model** (`src/content/museum.ts`): the 10 spaces of the team spreadsheet (Traveller's Hall, 5 rooms,
+  Grand Time Casino, Storerooms, Auditorium, Lost room), their role, challenge and URL.
+- **Unusual collection**: each room also shows the Nuit de l'Info subjects related to it (2007 → 2025). 2026 is the
+  20th edition: "you are here", at the welcome desk.
 - **Museum map** (`/plan`, M key): every room as HTML, no walking needed. It is the accessible alternative to the
   canvas (keyboard, screen reader).
 - **Legal notice** (`/mentions-legales`) and **privacy** (`/confidentialite`), linked from the footer.
@@ -51,11 +56,16 @@ galleries. Walk up to an exhibit, face it, and press Space to open its descripti
 | Scanner (destroys a cracked wall, −5 pts) | F                          | RT / RB     | F     |
 | Map / help / close a window               | M / H / Escape             | —           | —     |
 
-**Doors and effects** ("the museum storerooms" level): +points, inverted controls (hidden), inverted points
-(hidden), speed boost, teleport back to the start (hidden).
+**VR mode**: open `/dedale` in Meta Quest Browser, select **Entrer**, then **Jouer en VR**. Look at
+your target, move with the left thumbstick and snap turn with the right thumbstick. The left trigger
+opens doors and the right trigger activates the scanner.
 
-**Hidden sequences**: open _Space → AI → Climate_ in this order (doors a, b, c) = "Souvenir du futur retrouvé : +150
-points".
+**Era doors** ("the museum storerooms" level): every door is a year and recalls a museum exhibit; the exit is 2046
+(the HUD shows the era). 2006: +20 points · 2012: inverted controls (hidden) · 2019: +15 points · 2026: speed boost ·
+2035: inverted points (hidden) · 2040: teleport back to the start (hidden).
+
+**Hidden sequences**: go through _2006 → 2012 → 2019_ in order = "Le temps dans l'ordre : +150 points";
+_2026 → 2035 → 2040_ = "Souvenirs du futur retrouvés : +200 points".
 **Easter egg**: plugging in a gamepad turns on the "2046 arcade cabinet mode".
 
 Server leaderboard: nickname + score + time + doors, kept for 30 days, shown at the welcome desk.
@@ -64,6 +74,7 @@ Server leaderboard: nickname + score + time + doors, kept for 30 days, shown at 
 
 **Mnémo**, a holographic guide from 2046 (original creation by the team, pixel-art SVG sprite).
 
+- **Meeting**: at the welcome desk, "Saluer Mnémo" brings Mnémo (back) to introduce itself, even when turned off.
 - **Context reactions**: entering each room of the hall and opening each window, input error (invalid nickname,
   failed submission), success (score saved, winning bet), 30 s of inactivity, gamepad detected.
 - **Concrete help**: says what to do in each room, reminds the controls, explains nickname errors, suggests the map
@@ -76,11 +87,12 @@ Server leaderboard: nickname + score + time + doors, kept for 30 days, shown at 
 - **Jury scenario**: skip the pitch, enter the storerooms (green door), finish the game, enter a 2-letter nickname
   (error), wait 30 s (slider on "chatty"), turn Mnémo off, reload, click "Rappeler Mnémo".
 
-## CGI challenge — Time Casino
+## CGI challenge — Grand Time Casino
 
-A room of the hall (pink kiosk, `/casino`). "Past or Future?": bet (play) tokens on a museum invention. Already
+A room of the hall (pink kiosk, `/casino`). "Réel ou futur ?" (Real or Future?): bet (play) tokens on a museum invention. Already
 achieved, or a memory from the future? The **AI dealer** (Gemini) gives you a hint… or bluffs, your call. A winning
-streak multiplies your payout. Easter egg: the "Rien ne va plus" unknown URL (404).
+streak multiplies your payout. Easter egg: the **Lost room** (404) "Souvenir effacé, faites vos
+jeux" (memory erased, place your bets), also behind the erased door of the map.
 
 ## SI4P challenge — Pitch
 
