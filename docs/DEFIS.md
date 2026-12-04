@@ -26,7 +26,7 @@ Les 5 défis tournent autour du même site : aucun module « posé à côté ».
   repli local sans IA.
 - Aucun argent réel. Une machine à sous seule ne suffit pas.
 - Bonus : +1 par easter egg casino (faits : Salle perdue 404 « Souvenir effacé, faites vos jeux », avatar du croupier,
-  jackpot 2046, prêt de Mnémo ; idées : sons de jetons, mode aléatoire), +1 si en ligne.
+  jackpot 2046, prêt de Mnémo, sons de jetons 8 bits ; idée : mode aléatoire), +1 si en ligne (fait).
 - Critères : pertinence, intégration, mécanique casino, IA utile, qualité UX, qualité technique.
 
 ## 3. Lasergame Evolution — « Dédale »
@@ -36,6 +36,8 @@ Les 5 défis tournent autour du même site : aucun module « posé à côté ».
 - Chrono (3 min), pseudo, classement serveur (`/api/scores`).
 - Bonus : multijoueur (socket.io), bots (`findPath` prêt), vue visiteur, modes de jeu.
 - Critères : fun, rejouabilité, originalité, esthétique, son **libre de droits**, règles simples.
+- Son : bruitages 8 bits générés par le navigateur (création de l'équipe) + musiques CC BY 4.0 (Purrple Cat) en
+  boucle mélangée, coupables en pied de page.
 - À rendre dans le README : lien du jeu, aide, **liste des actions et séquences cachées**, lien Git.
 
 ## 4. CESI Arras — mascotte d'interface

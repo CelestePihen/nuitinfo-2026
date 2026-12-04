@@ -12,13 +12,13 @@ Status: 🔲 to do · 🔄 in progress · ✅ done
 | Pick the featured inventions ("Retenu ?" column of the spreadsheet, still empty)        | National          |            | 🔲     |
 | Room textures / sprites in the engine                                                   | Lasergame         |            | 🔲     |
 | New levels, effects, hidden sequences                                                   | Lasergame         |            | 🔲     |
-| Royalty-free sounds (doors, scanner, chips)                                             | Lasergame / CGI   |            | 🔲     |
+| Sounds: 8-bit effects (doors, scanner, chips) + CC BY music, can be turned off          | Lasergame / CGI   |            | ✅     |
 | Bots (pathfinding ready) / spectator view / multiplayer                                 | Lasergame (bonus) |            | 🔲     |
 | Mnémo artwork (pixel-art sprite) + controls help (H key)                                | CESI              |            | ✅     |
 | Casino: 4 simple games, token wallet (HUD), dealer bluffing on its own, avatar, jackpot | CGI               |            | ✅     |
-| Remaining casino easter eggs (chip sounds, random mode)                                 | CGI               |            | 🔲     |
-| Complete the legal notice (host, contact)                                               | GDPR              |            | 🔲     |
-| Hosting + deployment secrets                                                            | —                 |            | 🔲     |
+| Remaining casino easter egg (random mode)                                               | CGI               |            | 🔲     |
+| Complete the legal notice (host Contabo, contact through GitHub issues)                 | GDPR              |            | ✅     |
+| Hosting + deployment secrets (Contabo VPS, http://95.111.253.89:51011/)                 | —                 |            | ✅     |
 | 170-180 s pitch: SVG pages, camera, voice-over + music, VTT captions                    | SI4P              |            | ✅     |
 | Museum modelled from the spreadsheet: 5 gallery rooms, auditorium, lost room            | National          |            | ✅     |
 | 3D galleries: 5 pedestal exhibits per room (SVG, 2006 → 2046), minimap                  | National          |            | ✅     |
