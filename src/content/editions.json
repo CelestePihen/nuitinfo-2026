@@ -1,0 +1,116 @@
+[
+  {
+    "year": 2007,
+    "edition": 1,
+    "title": "Le défi d'une nuit, un projet de folie, votre seul ennui : le lever du soleil",
+    "roomId": "intelligences"
+  },
+  {
+    "year": 2008,
+    "edition": 2,
+    "title": "Nuit « sociable », communicante et innovante !",
+    "roomId": "intelligences"
+  },
+  {
+    "year": 2009,
+    "edition": 3,
+    "title": "Développement durable, recyclage, réseaux sociaux & GreenIT : réseau social de récupération et valorisation des déchets informatiques",
+    "roomId": "planete"
+  },
+  {
+    "year": 2010,
+    "edition": 4,
+    "title": "Développement durable : l'organisation du covoiturage au sein d'une communauté universitaire",
+    "roomId": "planete"
+  },
+  {
+    "year": 2011,
+    "edition": 5,
+    "title": "Réseau social, quand tu t'offres à nous !",
+    "roomId": "intelligences"
+  },
+  {
+    "year": 2012,
+    "edition": 6,
+    "title": "Promotion et valorisation du patrimoine culturel français",
+    "roomId": "agora"
+  },
+  {
+    "year": 2013,
+    "edition": 7,
+    "title": "Y-Commerce, le commerce pour vous et par vous (Your Commerce)",
+    "roomId": "intelligences"
+  },
+  {
+    "year": 2014,
+    "edition": 8,
+    "title": "La Nuit au service de l'Humanité",
+    "roomId": "agora"
+  },
+  {
+    "year": 2015,
+    "edition": 9,
+    "title": "Urgences et réseaux sociaux",
+    "roomId": "agora"
+  },
+  {
+    "year": 2016,
+    "edition": 10,
+    "title": "Venir en aide aux réfugiés",
+    "roomId": "agora"
+  },
+  {
+    "year": 2017,
+    "edition": 11,
+    "title": "En route pour la fête !",
+    "roomId": "agora"
+  },
+  {
+    "year": 2018,
+    "edition": 12,
+    "title": "L'assistance numérique d'un explorateur en conditions extrêmes",
+    "roomId": "cosmos"
+  },
+  {
+    "year": 2019,
+    "edition": 13,
+    "title": "Augmenter le pouvoir d'agir des étudiant·e·s en situation de précarité",
+    "roomId": "agora"
+  },
+  {
+    "year": 2020,
+    "edition": 14,
+    "title": "Suivre l'activité des surfeurs et l'exposition à leur milieu",
+    "roomId": "planete"
+  },
+  {
+    "year": 2021,
+    "edition": 15,
+    "title": "L'informatique à l'aide de l'histoire des sauvetages en mer",
+    "roomId": "planete"
+  },
+  {
+    "year": 2022,
+    "edition": 16,
+    "title": "SexInfo, la prévention par le jeu",
+    "roomId": "vivant"
+  },
+  {
+    "year": 2023,
+    "edition": 17,
+    "title": "Faire face au changement climatique : le vrai du faux",
+    "roomId": "planete"
+  },
+  {
+    "year": 2024,
+    "edition": 18,
+    "title": "Et si l'océan était un corps humain ?",
+    "roomId": "planete"
+  },
+  {
+    "year": 2025,
+    "edition": 19,
+    "title": "Le Village Numérique Résistant : comment les établissements scolaires peuvent tenir tête aux Big Tech ?",
+    "roomId": "intelligences"
+  }
+]

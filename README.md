@@ -25,13 +25,18 @@ Tout le site est le jeu : on arrive sur le **pitch** (BD parlante, passable avec
 directement dans le **hall** du musée en faux 3D. Chaque salle s'ouvre en approchant de sa borne lumineuse et en
 appuyant sur Espace ; son contenu s'affiche dans une fenêtre par-dessus le hall, avec sa propre adresse.
 
-| Borne        | Salle           | Adresse                   | Contenu                                    |
-| ------------ | --------------- | ------------------------- | ------------------------------------------ |
-| Jaune (nord) | Accueil         | `/accueil`, `/classement` | Le concept, le classement, revoir le pitch |
-| Rose (est)   | Casino du Temps | `/casino`                 | « Vrai ou Futur ? » (défi CGI)             |
-| Verte (sud)  | Réserves        | `/dedale`, `/visite`      | Le labyrinthe chronométré (défi Lasergame) |
-| — (ouest)    | Galerie         | —                         | En travaux : les salles thématiques        |
+| Borne                  | Salle                                              | Adresse                   | Contenu                                                                                   |
+| ---------------------- | -------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------- |
+| Jaune (nord)           | Accueil                                            | `/accueil`, `/classement` | Le concept, le classement, revoir le pitch                                                |
+| Rose (est)             | Grand Casino du Temps                              | `/casino`                 | « Réel ou futur ? » (défi CGI)                                                            |
+| Verte (sud)            | Réserves                                           | `/dedale`, `/visite`      | Le labyrinthe chronométré (défi Lasergame)                                                |
+| 4 à 8 (ouest, galerie) | Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | Les 5 salles du tableau : 53 réussites de 2006 à 2046 + les archives de la Nuit de l'Info |
+| Argentée (sud-est)     | Auditorium                                         | `/auditorium`             | Projection du pitch (défi SI4P)                                                           |
 
+- **Modèle du musée** (`src/content/museum.ts`) : les 10 espaces du tableau de l'équipe (Hall du Voyageur, 5 salles,
+  Grand Casino du Temps, Réserves, Auditorium, Salle perdue), leur rôle, leur défi et leur adresse.
+- **Collection insolite** : chaque salle expose aussi les sujets de la Nuit de l'Info qui la concernent (2007 → 2025).
+  2026 est la 20ᵉ édition : « tu es ici », à l'accueil.
 - **Plan du musée** (`/plan`, touche M) : toutes les salles en HTML, sans marcher. C'est l'alternative accessible au
   canvas (clavier, lecteur d'écran).
 - **Mentions légales** (`/mentions-legales`) et **confidentialité** (`/confidentialite`), liées depuis le pied de page.
@@ -54,11 +59,12 @@ appuyant sur Espace ; son contenu s'affiche dans une fenêtre par-dessus le hall
 Vise du regard, déplace-toi au stick gauche et tourne par crans au stick droit. La gâchette gauche
 ouvre les portes, la droite active le scanner.
 
-**Portes et effets** (niveau « les réserves du musée ») : +points, commandes inversées (cachée), points inversés
-(cachée), accélération, téléportation au départ (cachée).
+**Portes-époques** (niveau « les réserves du musée ») : chaque porte est une année et rappelle une œuvre du musée ; la
+sortie est en 2046 (le HUD affiche l'époque). 2006 : +20 points · 2012 : commandes inversées (cachée) · 2019 : +15
+points · 2026 : accélération · 2035 : points inversés (cachée) · 2040 : téléportation au départ (cachée).
 
-**Séquences cachées** : ouvrir _Espace → IA → Climat_ dans cet ordre (portes a, b, c) = « Souvenir du futur
-retrouvé : +150 points ».
+**Séquences cachées** : traverser _2006 → 2012 → 2019_ dans l'ordre = « Le temps dans l'ordre : +150 points » ;
+_2026 → 2035 → 2040_ = « Souvenirs du futur retrouvés : +200 points ».
 **Easter egg** : brancher une manette active le « mode borne d'arcade 2046 ».
 
 Classement serveur : pseudo + score + temps + portes, conservé 30 jours, affiché à l'accueil.
@@ -67,6 +73,7 @@ Classement serveur : pseudo + score + temps + portes, conservé 30 jours, affich
 
 **Mnémo**, guide holographique venu de 2046 (création originale de l'équipe, sprite SVG pixel art).
 
+- **Rencontre** : à l'accueil, « Saluer Mnémo » la fait (re)venir et se présenter, même coupée.
 - **Réactions au contexte** : entrée dans chaque salle du hall et ouverture de chaque fenêtre, erreur de saisie
   (pseudo invalide, envoi impossible), réussite (score enregistré, mise gagnée), inactivité de 30 s, manette
   détectée.
@@ -79,17 +86,19 @@ Classement serveur : pseudo + score + temps + portes, conservé 30 jours, affich
 - **Scénario jury** : passer le pitch, entrer dans les réserves (porte verte), finir la partie, saisir un pseudo de
   2 lettres (erreur), attendre 30 s (curseur sur « bavard »), couper Mnémo, recharger, cliquer « Rappeler Mnémo ».
 
-## Défi CGI — Casino du Temps
+## Défi CGI — Grand Casino du Temps
 
-Salle du hall (borne rose, `/casino`). « Vrai ou Futur ? » : mise des jetons (fictifs) sur une invention du musée.
+Salle du hall (borne rose, `/casino`). « Réel ou futur ? » : mise des jetons (fictifs) sur une invention du musée.
 Déjà accomplie, ou souvenir du futur ? Le **croupier IA** (Gemini) te donne un indice… ou bluffe, à toi de choisir.
-Série gagnante = gains multipliés. Easter egg : l'adresse inconnue « Rien ne va plus » (404).
+Série gagnante = gains multipliés. Easter egg : la **Salle perdue** (404) « Souvenir effacé, faites vos jeux »,
+aussi derrière la porte effacée du plan.
 
 ## Défi SI4P — Pitch
 
 Le pitch (170-180 s) est l'intro du site : une **BD parlante** (cases SVG + voix off + sous-titres WebVTT), toujours
 sous-titrée, en pause ou passable à tout moment. Une version provisoire est en place
-(`src/content/pitch.ts`, `public/pitch/`) en attendant l'officielle.
+(`src/content/pitch.ts`, `public/pitch/`) en attendant l'officielle. On peut la revoir à l'**Auditorium** (borne
+argentée, `/auditorium`).
 
 ## Défi Toyota — qualité
 

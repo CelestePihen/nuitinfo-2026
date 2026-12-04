@@ -1,25 +1,19 @@
 import { Link } from 'react-router';
 import { ControlList } from '../../components/Controls.tsx';
-import { PANEL_PATHS } from '../../lib/museum/panels.ts';
-
-const PLACES = [
-  { to: PANEL_PATHS.accueil, name: 'Accueil', detail: 'classement' },
-  { to: PANEL_PATHS.casino, name: 'Casino du Temps', detail: 'passé ou futur ?' },
-  { to: PANEL_PATHS.dedale, name: 'Réserves', detail: 'labyrinthe chronométré, 3 min' },
-] as const;
+import { LOST_ROOM_ROUTE, planSpaces } from '../../content/museum.ts';
 
 /** Museum map: every place without walking (keyboard, screen reader, touch). */
 export function PlanPage() {
   return (
     <>
       <ul className="plan">
-        {PLACES.map((place) => (
-          <li key={place.to}>
-            <Link to={place.to}>{place.name}</Link> <span>{place.detail}</span>
+        {planSpaces().map((space) => (
+          <li key={space.id}>
+            <Link to={space.route}>{space.name}</Link> <span>{space.detail}</span>
           </li>
         ))}
         <li>
-          Galerie <span>en travaux</span>
+          <Link to={LOST_ROOM_ROUTE}>Une porte effacée…</Link>
         </li>
       </ul>
       <h3>Commandes</h3>

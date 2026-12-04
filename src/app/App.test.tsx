@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { GameCanvasProps } from '../components/GameCanvas.tsx';
@@ -32,13 +32,17 @@ describe('App', () => {
   describe.each([
     ['/accueil', 'Accueil'],
     ['/classement', 'Accueil'],
-    ['/casino', 'Casino du Temps'],
+    ['/casino', 'Grand Casino du Temps'],
+    ['/auditorium', 'Auditorium'],
+    ['/salles/cosmos', 'Cosmos'],
+    ['/salles/agora', 'L’Agora'],
     ['/dedale', 'Réserves'],
     ['/visite', 'Réserves'],
     ['/plan', 'Plan du musée'],
     ['/mentions-legales', 'Mentions légales'],
     ['/confidentialite', 'Confidentialité'],
-    ['/salles', 'Rien ne va plus'],
+    ['/salles', 'Salle perdue'],
+    ['/salle-perdue', 'Salle perdue'],
   ])('adresse %s', (path, title) => {
     it('ouvre le bon panneau par-dessus le hall en pause', () => {
       renderAt(<App />, path);
@@ -69,9 +73,9 @@ describe('App', () => {
     expect(screen.getByText('Casino du Temps', { selector: '.hud__place' })).toBeInTheDocument();
 
     act(() => canvas.onKiosk?.('casino'));
-    expect(screen.getByRole('dialog', { name: 'Casino du Temps' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Grand Casino du Temps' })).toBeInTheDocument();
     await user.type(screen.getByLabelText('Mise'), 'mh');
-    expect(screen.getByRole('dialog', { name: 'Casino du Temps' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Grand Casino du Temps' })).toBeInTheDocument();
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
@@ -105,7 +109,7 @@ describe('App', () => {
     expect(screen.getByText('Scanner un mur fissuré')).toBeInTheDocument();
 
     await user.keyboard('m');
-    await user.click(screen.getByRole('link', { name: 'Réserves' }));
+    await user.click(screen.getByRole('link', { name: /Réserves/ }));
     expect(screen.getByText('Partie en cours. Le chrono est en pause.')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Reprendre' }));
 
@@ -124,6 +128,49 @@ describe('App', () => {
     renderAt(<App />, '/accueil');
     await user.click(screen.getByRole('button', { name: 'Revoir le pitch' }));
     expect(screen.getByRole('button', { name: 'Lancer le pitch' })).toBeInTheDocument();
+  });
+
+  it('salue Mnémo depuis l’accueil et lance la projection à l’auditorium', async () => {
+    skipPitch();
+    const user = userEvent.setup();
+    localStorage.setItem('musee2046.mascot.v1', JSON.stringify({ enabled: false }));
+    renderAt(<App />, '/accueil');
+    expect(screen.getByText(/20e Nuit de l’Info : tu es ici/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Saluer Mnémo' }));
+    expect(screen.getByText(/Me revoilà/)).toBeInTheDocument();
+
+    await user.keyboard('m');
+    await user.click(screen.getByRole('link', { name: 'L’Auditorium' }));
+    await user.click(screen.getByRole('button', { name: 'Lancer la projection' }));
+    expect(screen.getByRole('button', { name: 'Lancer le pitch' })).toBeInTheDocument();
+  });
+
+  it('expose une salle de la galerie avec ses archives', () => {
+    skipPitch();
+    renderAt(<App />, '/salles/cosmos');
+    const room = screen.getByRole('dialog', { name: 'Cosmos' });
+    expect(within(room).getByRole('heading', { name: 'Télescope Kepler' })).toBeInTheDocument();
+    expect(within(room).getAllByText('souvenir du futur').length).toBeGreaterThan(0);
+    expect(within(room).getByRole('heading', { name: /Archives/ })).toBeInTheDocument();
+    expect(within(room).getByText(/12e édition/)).toBeInTheDocument();
+  });
+
+  it('ouvre la salle perdue par la porte effacée du plan', async () => {
+    skipPitch();
+    const user = userEvent.setup();
+    renderAt(<App />, '/plan');
+    const plan = screen.getByRole('dialog', { name: 'Plan du musée' });
+    expect(within(plan).getByRole('link', { name: 'Hall du Voyageur' })).toHaveAttribute(
+      'href',
+      '/accueil',
+    );
+    expect(within(plan).getByRole('link', { name: 'Le Vivant' })).toHaveAttribute(
+      'href',
+      '/salles/vivant',
+    );
+    await user.click(screen.getByRole('link', { name: /porte effacée/ }));
+    const lost = screen.getByRole('dialog', { name: 'Salle perdue' });
+    expect(within(lost).getByText('Souvenir effacé, faites vos jeux.')).toBeInTheDocument();
   });
 
   it('transmet les touches tactiles au jeu', () => {

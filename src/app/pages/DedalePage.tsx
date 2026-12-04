@@ -108,8 +108,8 @@ export function DedalePage({ phase, result, onStart, onResume, onLeave }: Dedale
   return (
     <>
       <p>
-        3 minutes pour trouver la sortie. Chaque porte cache un effet, certaines séquences un
-        secret.
+        3 minutes pour atteindre 2046. Chaque porte est une époque et cache un effet. Traverse
+        certaines époques dans l’ordre : secret.
       </p>
       <p className="actions">
         <button type="button" onClick={onStart}>

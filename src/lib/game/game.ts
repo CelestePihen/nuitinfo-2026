@@ -7,6 +7,9 @@ import type { ActiveEffect, DoorEffect, GameState, LevelDef, TimedEffectType } f
 
 export const BREAK_WALL_COST = 5;
 export const EXIT_BONUS = 100;
+/** The visit starts in 2006; the storerooms' exit opens onto 2046. */
+export const START_YEAR = 2006;
+export const END_YEAR = 2046;
 const REACH = 1.2;
 const SCANNER_RANGE = 3;
 
@@ -158,7 +161,10 @@ export function openDoor(
   if (!door) return { ...opened, lastEvent: 'Porte ouverte.' };
   const affected = applyEffect(opened, door.effect, now);
   return checkSequences(
-    { ...affected, lastEvent: `Porte ouverte : ${describeEffect(door.effect)}` },
+    {
+      ...affected,
+      lastEvent: `Porte ${door.year}, ${door.memory}. ${describeEffect(door.effect)}`,
+    },
     level,
     now,
   );
@@ -188,7 +194,7 @@ export function tick(state: GameState, level: LevelDef, now: number): GameState 
       ...won,
       status: 'won',
       endedAt: now,
-      lastEvent: 'Sortie trouvée. Souvenirs sauvés.',
+      lastEvent: `Sortie trouvée : ${END_YEAR}. Souvenirs sauvés.`,
     };
   }
   if (now - next.startedAt >= level.timeLimitMs) {
@@ -246,4 +252,11 @@ export function finalScore(state: GameState, level: LevelDef): number {
   if (state.status !== 'won' || state.endedAt === null) return state.score;
   const remaining = Math.max(0, level.timeLimitMs - (state.endedAt - state.startedAt));
   return state.score + Math.floor(remaining / 1000);
+}
+
+/** Era the player is in: the year of the last door opened, END_YEAR once out. */
+export function currentEra(state: GameState, level: LevelDef): number {
+  if (state.status === 'won') return END_YEAR;
+  const last = state.doorsOpened.at(-1) ?? '';
+  return level.doors[last]?.year ?? START_YEAR;
 }

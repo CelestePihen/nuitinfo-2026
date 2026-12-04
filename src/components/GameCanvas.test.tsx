@@ -14,7 +14,9 @@ const LEVEL: LevelDef = {
   name: 'Le mini niveau',
   timeLimitMs: 60_000,
   rows: ['######', '#PaBE#', '######'],
-  doors: { a: { id: 'a', roomId: 'espace', effect: { type: 'invertControls', durationMs: 50 } } },
+  doors: {
+    a: { id: 'a', year: 2012, memory: 'Higgs', effect: { type: 'invertControls', durationMs: 50 } },
+  },
   sequences: [],
 };
 
@@ -69,8 +71,9 @@ describe('GameCanvas', () => {
     expect(canvas).toHaveFocus();
 
     fireEvent.keyDown(canvas, { code: 'Space' });
-    step(16);
+    step(250);
     fireEvent.keyUp(canvas, { code: 'Space' });
+    expect(screen.getByText('2012')).toBeInTheDocument();
     fireEvent.keyDown(canvas, { code: 'KeyF' });
     step(250);
     fireEvent.keyUp(canvas, { code: 'KeyF' });
@@ -82,6 +85,7 @@ describe('GameCanvas', () => {
     for (let i = 0; i < 40; i++) step(50);
     expect(onEnd).toHaveBeenCalledWith(expect.objectContaining({ status: 'won' }));
     expect(screen.getByText(/Sortie trouvée/)).toBeInTheDocument();
+    expect(screen.getByText('2046')).toBeInTheDocument();
     fireEvent.blur(canvas);
     unsubscribe();
   });

@@ -19,17 +19,17 @@ Les 5 défis tournent autour du même site : aucun module « posé à côté ».
 
 ## 2. CGI — « All in sur l'expérience utilisateur »
 
-- Fonctionnalité casino **intégrée** : le **Casino du Temps**, une salle du hall (borne rose, `/casino`), « Vrai ou Futur ? » : on mise des jetons
+- Fonctionnalité casino **intégrée** : le **Grand Casino du Temps**, une salle du hall (borne rose, `/casino`), « Réel ou futur ? » : on mise des jetons
   fictifs sur le fait qu'une invention est déjà accomplie ou un souvenir du futur. Série = multiplicateur.
 - IA utile : le **croupier** (Gemini) donne un indice ou **bluffe** selon le choix du joueur.
 - Aucun argent réel. Une machine à sous seule ne suffit pas.
-- Bonus : +1 par easter egg casino (404 « Rien ne va plus » faite ; idées : sons de jetons, avatar croupier, mode
+- Bonus : +1 par easter egg casino (Salle perdue 404 « Souvenir effacé, faites vos jeux » faite ; idées : sons de jetons, avatar croupier, mode
   aléatoire), +1 si en ligne.
 - Critères : pertinence, intégration, mécanique casino, IA utile, qualité UX, qualité technique.
 
 ## 3. Lasergame Evolution — « Dédale »
 
-- Labyrinthe faux 3D (`/dedale`, porte verte « Réserves » au sud du hall) = les réserves du musée. Portes à effets (points, commandes inversées, points
+- Labyrinthe faux 3D (`/dedale`, porte verte « Réserves » au sud du hall) = les réserves du musée : **chaque porte est une époque**, la sortie est en 2046. Portes à effets (points, commandes inversées, points
   inversés, vitesse, téléportation), effets temporisés, **séquences secrètes**, murs destructibles au scanner (F).
 - Chrono (3 min), pseudo, classement serveur (`/api/scores`).
 - Bonus : multijoueur (socket.io), bots (`findPath` prêt), vue visiteur, modes de jeu.

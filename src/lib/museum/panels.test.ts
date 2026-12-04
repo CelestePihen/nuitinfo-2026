@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PANEL_PATHS, isPanelId, panelForPath } from './panels.ts';
+import { PANEL_PATHS, isPanelId, isRoomPanel, panelForPath } from './panels.ts';
 
 describe('panelForPath', () => {
   it('affiche le hall seul à la racine', () => {
@@ -18,6 +18,7 @@ describe('panelForPath', () => {
     expect(panelForPath('/classement')).toBe('accueil');
     expect(panelForPath('/visite')).toBe('dedale');
     expect(panelForPath('/salles')).toBe('introuvable');
+    expect(panelForPath('/salle-perdue')).toBe('introuvable');
   });
 });
 
@@ -26,5 +27,15 @@ describe('isPanelId', () => {
     expect(isPanelId('casino')).toBe(true);
     expect(isPanelId('introuvable')).toBe(false);
     expect(isPanelId('toString')).toBe(false);
+  });
+});
+
+describe('salles de la galerie', () => {
+  it('ouvre chaque salle thématique à son adresse', () => {
+    expect(panelForPath('/salles/cosmos')).toBe('cosmos');
+    expect(panelForPath('/salles/agora/')).toBe('agora');
+    expect(panelForPath('/auditorium')).toBe('auditorium');
+    expect(isRoomPanel('vivant')).toBe(true);
+    expect(isRoomPanel('casino')).toBe(false);
   });
 });
