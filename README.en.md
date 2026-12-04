@@ -109,8 +109,10 @@ jeux" (memory erased, place your bets), also behind the erased door of the map.
 
 The pitch (170-180 s) is the site intro: a **talking comic** in two SVG pages drawn by the team (`public/pitch/`),
 with a voice-over and WebVTT captions. A camera shows each whole page, then glides from panel to panel. The pitch goes
-full screen when it starts, is always captioned, and can be paused or skipped at any time. Script and timing:
-`src/content/pitch.ts` (draft version, no voice-over yet).
+full screen when it starts, is always captioned, and can be paused or skipped at any time. The sound is one file, voice-over
+and music mixed together (`public/pitch/voix.mp3`, 2:56); script and timing in `src/content/pitch.ts`, captions in
+`public/pitch/voix.vtt` (a test checks they stay identical). It can be replayed at the **Auditorium** (silver kiosk,
+`/auditorium`).
 
 ## Toyota challenge — quality
 
@@ -123,3 +125,6 @@ Code under the [MIT](LICENSE) license. Third-party assets:
 
 - **VT323** font (Peter Hull), SIL Open Font License 1.1, through the npm package `@fontsource/vt323` (self-hosted,
   no external call).
+- Pitch music: **"Nocturne"** (album _Above the Clouds_) by **Purrple Cat**, license
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via [vaporwavemusic.com](https://vaporwavemusic.com/tapes/).
+  Mixed under the voice-over, otherwise unchanged; credited on the pitch title screen and at the Auditorium.
