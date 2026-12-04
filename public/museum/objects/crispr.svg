@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="plinth" x2="0" y2="1">
+      <stop stop-color="#37495e"/><stop offset="1" stop-color="#172233"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="154" rx="62" ry="6" fill="#0c121d" opacity=".75"/>
+  <path d="M24 133h112v17l-13 8H38l-14-8z" fill="url(#plinth)" stroke="#718195" stroke-width="2"/>
+  <path d="m24 133 20-13h73l19 13-14 7H39z" fill="#384b5e" stroke="#91a2ae" stroke-width="2"/>
+  <path d="M46 146h68" fill="none" stroke="#ff9f80" stroke-width="3"/>
+  <g>
+    <path d="M74.6 22H85.4M62.7 30H97.3M62.7 38H97.3M74.6 46H85.4M74.6 54H85.4M62.7 62H97.3M62.7 70H97.3M74.6 78H85.4M74.6 86H85.4M62.7 94H97.3M62.7 102H97.3M74.6 110H85.4" stroke="#ffd0bf" stroke-width="3"/>
+    <path d="M80 18L88.4 22L95.6 26L100.3 30L102 34L100.3 38L95.6 42L88.4 46L80 50L71.6 54L64.4 58L59.7 62L58 66L59.7 70L64.4 74L71.6 78L80 82L88.4 86L95.6 90L100.3 94L102 98L100.3 102L95.6 106L88.4 110L80 114L71.6 118" fill="none" stroke="#ff9f80" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M80 18L71.6 22L64.4 26L59.7 30L58 34L59.7 38L64.4 42L71.6 46L80 50L88.4 54L95.6 58L100.3 62L102 66L100.3 70L95.6 74L88.4 78L80 82L71.6 86L64.4 90L59.7 94L58 98L59.7 102L64.4 106L71.6 110L80 114L88.4 118" fill="none" stroke="#7ee0d0" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M120 84 84 58m40 0-42 6" stroke="#e8eef5" stroke-width="5" stroke-linecap="round"/>
+    <g fill="none" stroke="#e8eef5" stroke-width="3"><circle cx="128" cy="90" r="8"/><circle cx="132" cy="56" r="8"/></g>
+    <circle cx="82" cy="61" r="4" fill="#fffb96"/>
+  </g>
+</svg>
