@@ -6,7 +6,7 @@ Projet de l'équipe **Unzip Me** pour la Nuit de l'Info 2026. Tu reviens de 2046
 visite (et sauve) le musée des réussites de l'Humanité, au clavier, à la souris, au tactile, à la manette… ou par le
 plan du musée.
 
-- 🌐 **Site** : [À COMPLÉTER : URL de production]
+- 🌐 **Site** : http://95.111.253.89:51011/ (sans HTTPS)
 - 🧑‍💻 **Dépôt** : https://github.com/CelestePihen/nuitinfo-2026
 - 📄 Vision : [PRODUCT.md](PRODUCT.md) · Défis : [docs/DEFIS.md](docs/DEFIS.md) · RGPD : [docs/RGPD.md](docs/RGPD.md)
 
@@ -46,7 +46,7 @@ de 2006 à 2046 se lit d'un coup d'œil.
 
 ## Défi Lasergame — « Dédale »
 
-- **Lien du jeu** : [À COMPLÉTER]/dedale (ou la borne verte « Réserves », au sud du hall)
+- **Lien du jeu** : http://95.111.253.89:51011/dedale (ou la borne verte « Réserves », au sud du hall)
 - **Aide** : HUD transparent (touche H), plan (touche M), rappels de Mnémo. Sur mobile : pavé tactile à l'écran.
 
 | Action                                   | Clavier (AZERTY / QWERTY)  | Manette      | Tactile |
@@ -71,6 +71,10 @@ points · 2026 : accélération · 2035 : points inversés (cachée) · 2040 : t
 **Séquences cachées** : traverser _2006 → 2012 → 2019_ dans l'ordre = « Le temps dans l'ordre : +150 points » ;
 _2026 → 2035 → 2040_ = « Souvenirs du futur retrouvés : +200 points ».
 **Easter egg** : brancher une manette active le « mode borne d'arcade 2046 ».
+
+**Son** : bruitages 8 bits (portes, scanner, séquences secrètes, victoire, défaite) et musiques libres de droits en
+boucle (jamais deux fois le même morceau de suite, aucune pendant le pitch). « Couper la musique » et « Couper les
+bruitages » en pied de page ; le choix est mémorisé dans le navigateur.
 
 Classement serveur : pseudo + score + temps + portes, conservé 30 jours, affiché à l'accueil.
 
@@ -106,7 +110,7 @@ affichée en piles de jetons et dans le HUD du hall), des mises **au clic sur de
 
 Le **croupier IA** (Gemini, sprite pixel art original) te souffle une réponse pour 2 jetons… et **bluffe une fois
 sur trois**, de lui-même : à toi de sentir le bluff (il avoue après la manche). Sans IA, il répond quand même
-(murmure local). À sec ? Mnémo te prête 50 jetons. **Easter eggs** : jackpot 2046 (Mnémo réagit), prêt de Mnémo,
+(murmure local). À sec ? Mnémo te prête 50 jetons. **Easter eggs** : jackpot 2046 (Mnémo réagit), prêt de Mnémo, sons de jetons 8 bits,
 avatar du croupier. Easter egg : la **Salle perdue** (404) « Souvenir effacé, faites vos jeux »,
 aussi derrière la porte effacée du plan.
 
@@ -134,3 +138,11 @@ Code sous licence [MIT](LICENSE). Ressources tierces :
 - Musique du pitch : **« Nocturne »** (album _Above the Clouds_) de **Purrple Cat**, licence
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), via [vaporwavemusic.com](https://vaporwavemusic.com/tapes/).
   Mixée sous la voix off, sans autre modification ; créditée sur l'écran titre du pitch et à l'Auditorium.
+- Musiques du musée (hors pitch), de **Purrple Cat**, licence
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), via [vaporwavemusic.com](https://vaporwavemusic.com/tapes/),
+  réencodées en 96 kb/s (`public/music/`) : « Nocturne » (_Above the Clouds_), « The Midnight Diner » (_City Nights 2_),
+  « Cruisin' » (_City Nights 3_), « Sunshine Boulevard » (_Happy Place_), « Underwater Cavern » (_Oasis_), « Up All
+  Night » (_Up All Night_). Le morceau en cours est crédité en pied de page ; la liste complète est dans les mentions
+  légales.
+- Bruitages 8 bits : générés par le navigateur (Web Audio, `src/lib/audio/sfx.ts`), aucun fichier, création de
+  l'équipe.

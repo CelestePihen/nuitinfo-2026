@@ -12,13 +12,13 @@ Statuts : 🔲 à faire · 🔄 en cours · ✅ fait
 | Choisir les inventions retenues (colonne « Retenu ? » du tableau, encore vide)             | National          |                       | 🔲     |
 | Textures / sprites des salles dans le moteur                                               | Lasergame         |                       | 🔲     |
 | Nouveaux niveaux, effets, séquences cachées                                                | Lasergame         |                       | 🔲     |
-| Sons libres de droits (portes, scanner, jetons)                                            | Lasergame / CGI   |                       | 🔲     |
+| Sons : bruitages 8 bits (portes, scanner, jetons) + musiques CC BY coupables               | Lasergame / CGI   |                       | ✅     |
 | Bots (pathfinding prêt) / vue visiteur / multijoueur                                       | Lasergame (bonus) |                       | 🔲     |
 | Visuel de Mnémo (sprite pixel art) + aide des commandes (touche H)                         | CESI              |                       | ✅     |
 | Casino : 4 jeux simples, bourse de jetons (HUD), croupier qui bluffe seul, avatar, jackpot | CGI               |                       | ✅     |
-| Easter eggs casino restants (sons de jetons, mode aléatoire)                               | CGI               |                       | 🔲     |
-| Compléter mentions légales (hébergeur, contact)                                            | RGPD              |                       | 🔲     |
-| Hébergement + secrets de déploiement                                                       | —                 |                       | 🔲     |
+| Easter egg casino restant (mode aléatoire)                                                 | CGI               |                       | 🔲     |
+| Compléter mentions légales (hébergeur Contabo, contact par issues GitHub)                  | RGPD              |                       | ✅     |
+| Hébergement + secrets de déploiement (VPS Contabo, http://95.111.253.89:51011/)            | —                 |                       | ✅     |
 | Pitch 170-180 s : planches SVG, caméra, voix off + musique, sous-titres VTT                | SI4P              |                       | ✅     |
 | Musée modélisé d'après le tableau : 5 salles de la galerie, auditorium, salle perdue       | National          |                       | ✅     |
 | Galeries en vue 3D : 5 pièces sur socle par salle (SVG, 2006 → 2046), minicarte            | National          |                       | ✅     |

@@ -5,11 +5,19 @@ import { Hud } from '../components/Hud.tsx';
 import { Mascot } from '../components/Mascot.tsx';
 import { Panel } from '../components/Panel.tsx';
 import { PitchIntro } from '../components/PitchIntro.tsx';
+import { SoundControls } from '../components/SoundControls.tsx';
 import { TouchPad } from '../components/TouchPad.tsx';
 import { ZoneBanner } from '../components/ZoneBanner.tsx';
 import { useWallet } from '../components/casino/useWallet.ts';
 import { PITCH } from '../content/pitch.ts';
 import { ROOMS, getRoom } from '../content/rooms.ts';
+import {
+  loadSoundPreferences,
+  saveSoundPreferences,
+  type SoundPreferences,
+} from '../lib/audio/preferences.ts';
+import { sounds } from '../lib/audio/sfx.ts';
+import { eventSound } from '../lib/audio/triggers.ts';
 import { RESERVES_LEVEL } from '../lib/game/levels.ts';
 import type { GameState, Zone } from '../lib/game/types.ts';
 import { mascotBus } from '../lib/mascot/bus.ts';
@@ -124,6 +132,7 @@ export function App() {
   const [showHelp, setShowHelp] = useState(true);
   const [virtualKeys] = useState(() => new Set<string>());
   const { wallet } = useWallet();
+  const [sound, setSound] = useState(() => loadSoundPreferences(browserStorage()));
   const maze = mode === 'maze';
   // Any panel link (footer, deep link) ends the intro.
   const showIntro = intro && panel === null;
@@ -174,6 +183,22 @@ export function App() {
   useEffect(() => {
     if (panel) mascotBus.emit({ type: 'place', place: panel });
   }, [panel]);
+
+  useEffect(() => sounds.setEnabled(sound.effects), [sound.effects]);
+  // Mistakes and easter eggs reported to Mnémo get their 8-bit sound too.
+  useEffect(
+    () =>
+      mascotBus.subscribe((event) => {
+        const id = eventSound(event);
+        if (id) sounds.play(id);
+      }),
+    [],
+  );
+
+  const changeSound = (next: SoundPreferences) => {
+    setSound(next);
+    saveSoundPreferences(browserStorage(), next);
+  };
 
   useEffect(() => {
     if (showIntro) return undefined;
@@ -259,6 +284,7 @@ export function App() {
       </main>
       <footer className="site-footer">
         <p>Nuit de l’Info 2026, équipe Unzip Me</p>
+        <SoundControls active={!showIntro} preferences={sound} onChange={changeSound} />
         <nav aria-label="Liens du site">
           <ul>
             <li>
