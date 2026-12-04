@@ -16,23 +16,31 @@ de l'Humanité (2006 → 2046)** pour transmettre ce que vous avez vu : un musé
 
 ## Expérience (MVP)
 
-| Espace                     | Route                                   | Ce qu'on y fait                                                                                                        | Défi      |
-| -------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------- |
-| Accueil                    | `/`                                     | Comprendre le concept, choisir sa visite                                                                               | National  |
-| Visites guidées            | `/visites`, `/visites/:id`              | Parcours commentés par Mnémo, étape par étape (incontournables, 2006 → 2026, souvenirs du futur, une visite par salle) | National  |
-| Expositions                | `/salles/:id`, `/expo-ephemere`         | Exposition permanente de chaque salle ; exposition éphémère renouvelée chaque jour                                     | National  |
-| Visite immersive           | `/visite`                               | Labyrinthe faux 3D des réserves : portes à effets, chrono, pseudo                                                      | Lasergame |
-| Visite accessible          | `/salles`                               | Toutes les salles et collections en HTML structuré                                                                     | National  |
-| Casino du Temps            | `/casino`                               | « Vrai ou Futur ? » : miser des jetons, croupier IA qui aide ou bluffe                                                 | CGI       |
-| Classement                 | `/classement`                           | Meilleurs scores (30 jours)                                                                                            | Lasergame |
-| Mnémo (partout)            | —                                       | Mascotte guide, réglable, mémorisée                                                                                    | CESI      |
-| Mentions / confidentialité | `/mentions-legales`, `/confidentialite` | Obligations LCEN / RGPD                                                                                                | RGPD      |
+Tout le site est le jeu : un pitch d'intro, puis un hall en faux 3D où chaque borne ouvre une salle dans une fenêtre
+(une adresse par fenêtre).
+
+| Espace                     | Route                                   | Ce qu'on y fait                                                                 | Défi        |
+| -------------------------- | --------------------------------------- | ------------------------------------------------------------------------------- | ----------- |
+| Pitch                      | `/` (première visite)                   | BD parlante de 170-180 s, sous-titrée, passable, « Ne plus afficher »           | SI4P        |
+| Hall                       | `/`                                     | Se promener, approcher une borne lumineuse, appuyer sur Espace                  | National    |
+| Accueil                    | `/accueil`, `/classement`               | Comprendre le concept, voir le classement (30 jours), revoir le pitch           | National    |
+| Réserves (Dédale)          | `/dedale`, `/visite`                    | Labyrinthe chronométré : portes à effets, séquences cachées, pseudo             | Lasergame   |
+| Grand Casino du Temps      | `/casino`                               | « Réel ou futur ? » : miser des jetons, croupier IA qui aide ou bluffe          | CGI         |
+| Galerie (5 salles)         | `/salles/cosmos`…                       | Bornes 4 à 8 : réussites de la salle, année après année, et archives de la Nuit | National    |
+| Auditorium                 | `/auditorium`                           | Borne 9 : projection du pitch                                                   | SI4P        |
+| Salle perdue (404)         | toute adresse inconnue                  | « Souvenir effacé, faites vos jeux » (porte effacée du plan : `/salle-perdue`)  | CGI (bonus) |
+| Plan du musée              | `/plan` (touche M)                      | Toutes les salles en HTML, sans marcher : alternative accessible au canvas      | National    |
+| Mnémo (partout)            | —                                       | Mascotte guide, réglable, mémorisée                                             | CESI        |
+| Mentions / confidentialité | `/mentions-legales`, `/confidentialite` | Obligations LCEN / RGPD                                                         | RGPD        |
 
 ## Salles thématiques
 
-Espace · Intelligence (IA) · Santé · Découvertes (Science) · Énergie & Climat · Sociétés.
-Contenu : `src/content/inventions.json` (issu du tableau de l'équipe, colonnes « Statut » : réel / à vérifier /
-projection).
+Cosmos · Le Vivant · Intelligences · Planète · L'Agora (les 5 salles du tableau de l'équipe, dans la galerie).
+
+- Modèle complet du musée (10 espaces, rôle, défi, adresse) : `src/content/museum.ts`.
+- Réussites : `src/content/inventions.json` (53 lignes du tableau, « Statut » : réel / projection).
+- Collection insolite : les 19 sujets de la Nuit de l'Info (2007 → 2025), chacun exposé dans sa salle :
+  `src/content/editions.json`. 2026 est la 20ᵉ édition (« tu es ici » à l'accueil).
 
 ## Hors périmètre (pour l'instant)
 

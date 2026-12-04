@@ -3,8 +3,8 @@
 > [🇫🇷 Français](README.md) · 🇬🇧 English
 
 Team **Unzip Me**'s project for the Nuit de l'Info 2026. You are back from 2046 and your memories of the future are
-fading: visit (and save) the museum of Humanity's achievements, with a keyboard, a mouse, a gamepad… or through the
-accessible visit.
+fading: visit (and save) the museum of Humanity's achievements, with a keyboard, a mouse, touch, a gamepad… or
+through the museum map.
 
 - 🌐 **Website**: [TO COMPLETE: production URL]
 - 🧑‍💻 **Repository**: https://github.com/CelestePihen/nuitinfo-2026
@@ -22,54 +22,79 @@ Tests, lint, build: see [AGENTS.en.md](AGENTS.en.md#commands-all-through-docker)
 
 ## The museum (national subject)
 
-- **Guided tours** (`/visites`): three tours narrated by Mnémo ("Les incontournables", "Vingt ans accomplis",
-  "Souvenirs du futur") and one tour per room. Each step has its own URL (`/visites/incontournables?etape=3`): a tour
-  can be shared or resumed.
-- **Exhibitions**: one permanent exhibition per room (`/salles/espace`…) and a **temporary exhibition**
-  (`/expo-ephemere`) that changes every day.
-- **Accessible visit** (`/salles`): all the content as HTML, keyboard and screen-reader friendly.
+The whole website is the game: you land on the **pitch** (a talking comic, skippable with Escape, "Ne plus afficher"
+to hide it next time), then straight into the pseudo-3D museum **hall**. Each room opens when you walk up to its
+glowing kiosk and press Space; its content shows in a window over the hall, with its own URL.
+
+| Kiosk                  | Room                                               | URL                       | Content                                                                                         |
+| ---------------------- | -------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------- |
+| Yellow (north)         | Welcome                                            | `/accueil`, `/classement` | The concept, the leaderboard, replay the pitch                                                  |
+| Pink (east)            | Grand Time Casino                                  | `/casino`                 | "Réel ou futur ?" (CGI challenge)                                                               |
+| Green (south)          | Storerooms                                         | `/dedale`, `/visite`      | The timed maze (Lasergame challenge)                                                            |
+| 4 to 8 (west, gallery) | Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | The 5 rooms of the spreadsheet: 53 achievements from 2006 to 2046 + the Nuit de l'Info archives |
+| Silver (south-east)    | Auditorium                                         | `/auditorium`             | Pitch screening (SI4P challenge)                                                                |
+
+- **Museum model** (`src/content/museum.ts`): the 10 spaces of the team spreadsheet (Traveller's Hall, 5 rooms,
+  Grand Time Casino, Storerooms, Auditorium, Lost room), their role, challenge and URL.
+- **Unusual collection**: each room also shows the Nuit de l'Info subjects related to it (2007 → 2025). 2026 is the
+  20th edition: "you are here", at the welcome desk.
+- **Museum map** (`/plan`, M key): every room as HTML, no walking needed. It is the accessible alternative to the
+  canvas (keyboard, screen reader).
+- **Legal notice** (`/mentions-legales`) and **privacy** (`/confidentialite`), linked from the footer.
 
 ## Lasergame challenge — "Dédale"
 
-- **Game link**: [TO COMPLETE]/visite
-- **Help**: shown above the game, and recalled by Mnémo.
+- **Game link**: [TO COMPLETE]/dedale (or the green "Réserves" door, south of the hall)
+- **Help**: transparent HUD (H key), map (M key), Mnémo's reminders. On mobile: on-screen touch pad.
 
-| Action                                    | Keyboard (AZERTY / QWERTY) | Gamepad     |
-| ----------------------------------------- | -------------------------- | ----------- |
-| Move forward / back                       | Z / S or W / S, ↑ / ↓      | left stick  |
-| Strafe                                    | Q / D or A / D             | left stick  |
-| Turn                                      | ← / → (or A / E on AZERTY) | right stick |
-| Open a door                               | Space or Enter             | A           |
-| Scanner (destroys a cracked wall, −5 pts) | F                          | RT / RB     |
+| Action                                    | Keyboard (AZERTY / QWERTY) | Gamepad     | Touch |
+| ----------------------------------------- | -------------------------- | ----------- | ----- |
+| Move forward / back                       | Z / S or W / S, ↑ / ↓      | left stick  | ▲ / ▼ |
+| Strafe                                    | Q / D or A / D             | left stick  | —     |
+| Turn                                      | ← / → (or A / E on AZERTY) | right stick | ◀ / ▶ |
+| Open a door, use a kiosk                  | Space or Enter             | A           | A     |
+| Scanner (destroys a cracked wall, −5 pts) | F                          | RT / RB     | F     |
+| Map / help / close a window               | M / H / Escape             | —           | —     |
 
-**Doors and effects** ("the museum storerooms" level): +points, inverted controls (hidden), inverted points
-(hidden), speed boost, teleport back to the start (hidden).
+**Era doors** ("the museum storerooms" level): every door is a year and recalls a museum exhibit; the exit is 2046
+(the HUD shows the era). 2006: +20 points · 2012: inverted controls (hidden) · 2019: +15 points · 2026: speed boost ·
+2035: inverted points (hidden) · 2040: teleport back to the start (hidden).
 
-**Hidden sequences**: open _Space → AI → Climate_ in this order (doors a, b, c) = +150 points.
+**Hidden sequences**: go through _2006 → 2012 → 2019_ in order = "Le temps dans l'ordre : +150 points";
+_2026 → 2035 → 2040_ = "Souvenirs du futur retrouvés : +200 points".
 **Easter egg**: plugging in a gamepad turns on the "2046 arcade cabinet mode".
 
-Server leaderboard: nickname + score + time + doors, kept for 30 days.
+Server leaderboard: nickname + score + time + doors, kept for 30 days, shown at the welcome desk.
 
 ## CESI challenge — Mascot
 
-**Mnémo**, a holographic guide from 2046 (original creation by the team).
+**Mnémo**, a holographic guide from 2046 (original creation by the team, pixel-art SVG sprite).
 
-- **Context reactions**: arriving on each key page (including every guided tour and room), input error (invalid nickname, failed submission), success (score
-  saved, winning bet), 30 s of inactivity, gamepad detected.
-- **Concrete help**: reminds the game controls, explains nickname errors, points to the accessible visit.
+- **Meeting**: at the welcome desk, "Saluer Mnémo" brings Mnémo (back) to introduce itself, even when turned off.
+- **Context reactions**: entering each room of the hall and opening each window, input error (invalid nickname,
+  failed submission), success (score saved, winning bet), 30 s of inactivity, gamepad detected.
+- **Concrete help**: says what to do in each room, reminds the controls, explains nickname errors, suggests the map
+  (M key) after 30 s of inactivity.
 - **Control**: "Réduire" (minimize) and "Couper Mnémo" (turn off) buttons, then "Rappeler Mnémo" (bring back), a
-  "quiet ↔ chatty" slider, a "pushy paperclip" mode (Clippy mode). Choices are saved in `localStorage` (nothing is
-  sent to the server).
+  "quiet ↔ chatty" slider, a "Mode trombone" (Clippy mode). Choices are saved in `localStorage` (nothing is sent to
+  the server).
 - **Accessibility**: fully keyboard-operable, text messages in an `aria-live` region (no sound needed), animation
   disabled with `prefers-reduced-motion`.
-- **Jury scenario**: play a game, enter a 2-letter nickname (error), wait 30 s (slider on "chatty"), turn Mnémo off,
-  reload, click "Rappeler Mnémo".
+- **Jury scenario**: skip the pitch, enter the storerooms (green door), finish the game, enter a 2-letter nickname
+  (error), wait 30 s (slider on "chatty"), turn Mnémo off, reload, click "Rappeler Mnémo".
 
-## CGI challenge — Time Casino
+## CGI challenge — Grand Time Casino
 
-"Past or Future?": bet (play) tokens on a museum invention. Already achieved, or a memory from the future? The **AI
-dealer** (Gemini) gives you a hint… or bluffs, your call. A winning streak multiplies your payout.
-Easter egg: the "Rien ne va plus" 404 page.
+A room of the hall (pink kiosk, `/casino`). "Réel ou futur ?" (Real or Future?): bet (play) tokens on a museum invention. Already
+achieved, or a memory from the future? The **AI dealer** (Gemini) gives you a hint… or bluffs, your call. A winning
+streak multiplies your payout. Easter egg: the **Lost room** (404) "Souvenir effacé, faites vos
+jeux" (memory erased, place your bets), also behind the erased door of the map.
+
+## SI4P challenge — Pitch
+
+The pitch (170-180 s) is the site intro: a **talking comic** (SVG panels + voice-over + WebVTT captions), always
+captioned, and it can be paused or skipped at any time. A draft version is in place (`src/content/pitch.ts`,
+`public/pitch/`) until the official one is delivered.
 
 ## Toyota challenge — quality
 
@@ -78,4 +103,7 @@ coverage, oxlint, typecheck, Trivy, SonarCloud. Team CI: `.github/workflows/ci.y
 
 ## Licenses
 
-Code under the [MIT](LICENSE) license. Third-party assets (sounds, images): listed here with their license.
+Code under the [MIT](LICENSE) license. Third-party assets:
+
+- **VT323** font (Peter Hull), SIL Open Font License 1.1, through the npm package `@fontsource/vt323` (self-hosted,
+  no external call).
