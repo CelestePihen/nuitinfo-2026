@@ -6,6 +6,7 @@ import { Mascot } from '../components/Mascot.tsx';
 import { Panel } from '../components/Panel.tsx';
 import { PitchIntro } from '../components/PitchIntro.tsx';
 import { TouchPad } from '../components/TouchPad.tsx';
+import { ZoneBanner } from '../components/ZoneBanner.tsx';
 import { PITCH } from '../content/pitch.ts';
 import { ROOMS } from '../content/rooms.ts';
 import { RESERVES_LEVEL } from '../lib/game/levels.ts';
@@ -108,6 +109,7 @@ export function App() {
   const [result, setResult] = useState<GameState | null>(null);
   const [backFromMaze, setBackFromMaze] = useState(false);
   const [place, setPlace] = useState(HALL_LEVEL.name);
+  const [zoneId, setZoneId] = useState<string | null>(null);
   const [showHelp, setShowHelp] = useState(true);
   const [virtualKeys] = useState(() => new Set<string>());
   const maze = mode === 'maze';
@@ -153,6 +155,7 @@ export function App() {
 
   const onZone = useCallback((zone: Zone) => {
     setPlace(zone.name);
+    setZoneId(zone.id);
     mascotBus.emit({ type: 'place', place: zone.id });
   }, []);
 
@@ -220,6 +223,7 @@ export function App() {
               onToggleHelp={() => setShowHelp((shown) => !shown)}
               onOpenPlan={() => void navigate(PANEL_PATHS.plan)}
             />
+            {panel === null && !maze && zoneId && <ZoneBanner key={zoneId} zoneId={zoneId} />}
             {panel === null && <TouchPad keys={virtualKeys} maze={maze} />}
             {panel && (
               <Panel key={`${panel}${location.hash}`} title={PANEL_TITLES[panel]} onClose={close}>

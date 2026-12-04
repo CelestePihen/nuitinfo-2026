@@ -256,6 +256,55 @@ output {
   }
 }
 
+.zone-banner {
+  position: absolute;
+  z-index: 5;
+  top: 22%;
+  left: 50%;
+  width: min(90%, 36rem);
+  padding: 0.5rem 1rem;
+  text-align: center;
+  background: linear-gradient(90deg, transparent, rgb(18 6 42 / 82%) 18% 82%, transparent);
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: zone-banner 2.8s ease-in-out both;
+}
+
+.zone-banner p {
+  margin: 0;
+}
+
+.zone-banner__title {
+  color: var(--zone-color, var(--yellow));
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1;
+  text-shadow:
+    0 0 0.4rem var(--zone-color, var(--yellow)),
+    0.12rem 0.12rem 0 var(--ink);
+}
+
+.zone-banner__subtitle {
+  color: var(--text);
+  font-size: 1.25rem;
+}
+
+@keyframes zone-banner {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0.5rem);
+  }
+
+  15%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
 .game__reticle {
   position: absolute;
   top: 50%;
