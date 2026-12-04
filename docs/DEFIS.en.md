@@ -19,11 +19,14 @@ All 5 challenges revolve around the same website: no module "bolted on the side"
 
 ## 2. CGI — "All in on user experience"
 
-- **Integrated** casino feature: the **Grand Time Casino**, a room of the hall (pink kiosk, `/casino`), "Réel ou futur ?" (Real or Future?): bet play tokens on whether an
-  invention has already happened or is a memory from the future. Streak = multiplier.
-- Useful AI: the **dealer** (Gemini) gives a hint or **bluffs**, depending on the player's choice.
+- **Integrated** casino feature: the **Grand Time Casino**, a room of the hall (pink kiosk, `/casino`), four simple tables ("Réel ou futur ?",
+  "Plus tôt ou plus tard ?", Wheel of time, Memory machine), one shared wallet of play tokens (kept in the browser,
+  shown in the HUD), bets built by clicking chips. Streak = multiplier.
+- Useful AI: the **dealer** (Gemini) whispers an answer for 2 tokens and **bluffs one time in three** on its own;
+  local fallback without AI.
 - No real money. A slot machine alone is not enough.
-- Bonus: +1 per casino easter egg (Lost room 404 "Souvenir effacé, faites vos jeux" done; ideas: chip sounds, dealer avatar, random mode),
+- Bonus: +1 per casino easter egg (done: Lost room 404 "Souvenir effacé, faites vos jeux", dealer avatar, 2046 jackpot,
+  Mnémo's loan; ideas: chip sounds, random mode),
   +1 if online.
 - Criteria: relevance, integration, casino mechanic, useful AI, UX quality, technical quality.
 

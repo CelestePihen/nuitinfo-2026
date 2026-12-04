@@ -74,10 +74,17 @@ describe('App', () => {
 
     act(() => canvas.onKiosk?.('casino'));
     expect(screen.getByRole('dialog', { name: 'Grand Casino du Temps' })).toBeInTheDocument();
-    await user.type(screen.getByLabelText('Mise'), 'mh');
+    expect(screen.getByRole('dialog', { name: 'Grand Casino du Temps' })).toHaveStyle({
+      '--panel-accent': '#fffb96',
+    });
+    await user.click(screen.getByLabelText(/Bavardage/));
+    await user.keyboard('mh');
     expect(screen.getByRole('dialog', { name: 'Grand Casino du Temps' })).toBeInTheDocument();
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /jetons, ouvrir le casino$/ }));
+    expect(screen.getByRole('dialog', { name: 'Grand Casino du Temps' })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
 
     act(() => canvas.onKiosk?.('inconnu'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -154,6 +161,10 @@ describe('App', () => {
 
     await user.keyboard('m');
     await user.click(screen.getByRole('link', { name: 'L’Auditorium' }));
+    expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute(
+      'href',
+      'https://creativecommons.org/licenses/by/4.0/deed.fr',
+    );
     await user.click(screen.getByRole('button', { name: 'Lancer la projection' }));
     expect(screen.getByRole('button', { name: 'Lancer le pitch' })).toBeInTheDocument();
   });

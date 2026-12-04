@@ -43,10 +43,15 @@ export interface PitchScript {
   /** Total length, in seconds. */
   readonly duration: number;
   /**
-   * Voice-over and its WebVTT captions (always delivered together), from public/pitch/.
+   * Voice-over and its WebVTT captions (always delivered together), from public/pitch/, with the
+   * credit of the music mixed under it (shown on the title screen, as its licence asks).
    * null while not recorded yet: the on-screen captions then play on their own clock.
    */
-  readonly audio: { readonly src: string; readonly captions: string } | null;
+  readonly audio: {
+    readonly src: string;
+    readonly captions: string;
+    readonly credit: string;
+  } | null;
   /** true while the official pitch is not delivered: shows a "draft" tag. */
   readonly draft: boolean;
   readonly pages: readonly PitchPage[];

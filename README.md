@@ -88,9 +88,21 @@ Classement serveur : pseudo + score + temps + portes, conservé 30 jours, affich
 
 ## Défi CGI — Grand Casino du Temps
 
-Salle du hall (borne rose, `/casino`). « Réel ou futur ? » : mise des jetons (fictifs) sur une invention du musée.
-Déjà accomplie, ou souvenir du futur ? Le **croupier IA** (Gemini) te donne un indice… ou bluffe, à toi de choisir.
-Série gagnante = gains multipliés. Easter egg : la **Salle perdue** (404) « Souvenir effacé, faites vos jeux »,
+Salle du hall (borne rose, `/casino`). Une **bourse de jetons fictifs** (100 au départ, gardée dans ton navigateur,
+affichée en piles de jetons et dans le HUD du hall), des mises **au clic sur des jetons** (1, 5, 10, 25, tapis) et
+**quatre tables** aux règles d'une ligne :
+
+| Table                       | Règle                                                                                   | Gains                  |
+| --------------------------- | --------------------------------------------------------------------------------------- | ---------------------- |
+| « Réel ou futur ? »         | Une œuvre du musée : déjà arrivée, ou pas encore ?                                      | mise x1 à x3 (série)   |
+| « Plus tôt ou plus tard ? » | L'œuvre suivante est-elle plus ancienne ou plus récente que celle-ci ?                  | mise x1 à x3 (série)   |
+| Roue du temps               | Mise sur une décennie ou sur hier / demain ; la roue s'arrête sur une œuvre de l'époque | x4 décennie, x2 moitié |
+| Machine à souvenirs         | Trois rouleaux de salles et l'étoile 2046                                               | x20 / x8 / x1,5        |
+
+Le **croupier IA** (Gemini, sprite pixel art original) te souffle une réponse pour 2 jetons… et **bluffe une fois
+sur trois**, de lui-même : à toi de sentir le bluff (il avoue après la manche). Sans IA, il répond quand même
+(murmure local). À sec ? Mnémo te prête 50 jetons. **Easter eggs** : jackpot 2046 (Mnémo réagit), prêt de Mnémo,
+avatar du croupier. Easter egg : la **Salle perdue** (404) « Souvenir effacé, faites vos jeux »,
 aussi derrière la porte effacée du plan.
 
 ## Défi SI4P — Pitch

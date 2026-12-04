@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="marble" x2="1" y2="1">
+      <stop stop-color="#e9dfc8"/><stop offset="1" stop-color="#bfae8c"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#marble)" d="M0 0h192v192H0z"/>
+  <path d="M0 40c30 10 50-8 90 6s60-6 102 4M0 150c40-10 60 8 100-2s60 6 92-4" fill="none" stroke="#a89470" opacity=".45"/>
+  <path d="M0 6h192" stroke="#ffd166" stroke-width="4"/>
+  <path d="M0 12h192" stroke="#8c7a56" stroke-dasharray="12 6" stroke-width="4"/>
+  <g fill="none" stroke="#8a6d1f" stroke-width="4"><path d="M64 120c-24-24-20-60 10-80M128 120c24-24 20-60-10-80"/></g>
+  <g fill="#d9a520" stroke="#8a6d1f" stroke-width="1.5">
+    <path d="M60 104c-12 0-16-8-16-8s10-2 16 8z"/><path d="M54 84c-12-2-14-10-14-10s10 0 14 10z"/><path d="M56 64c-10-4-10-12-10-12s10 2 10 12z"/><path d="M66 46c-8-6-6-14-6-14s8 4 6 14z"/>
+    <path d="M132 104c12 0 16-8 16-8s-10-2-16 8z"/><path d="M138 84c12-2 14-10 14-10s-10 0-14 10z"/><path d="M136 64c10-4 10-12 10-12s-10 2-10 12z"/><path d="M126 46c8-6 6-14 6-14s-8 4-6 14z"/>
+  </g>
+  <path d="M78 66h36a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H94l-10 10v-10h-6a8 8 0 0 1-8-8V74a8 8 0 0 1 8-8z" fill="#fff8e6" stroke="#8c7a56" stroke-width="2.5"/>
+  <path d="M82 78h28M82 86h20" stroke="#8c7a56" stroke-width="3"/>
+  <path d="M0 185h192v7H0z" fill="#8c7a56"/>
+</svg>

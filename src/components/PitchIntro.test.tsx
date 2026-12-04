@@ -23,7 +23,10 @@ const SHORT: PitchScript = {
     { start: 1, page: 0, panel: 0, text: 'Deuxième réplique' },
   ],
 };
-const VOICED: PitchScript = { ...SHORT, audio: { src: '/voix.mp3', captions: '/voix.vtt' } };
+const VOICED: PitchScript = {
+  ...SHORT,
+  audio: { src: '/voix.mp3', captions: '/voix.vtt', credit: 'Musique : Morceau, Artiste' },
+};
 
 const world = (container: HTMLElement) => container.querySelector<HTMLElement>('.intro__world');
 
@@ -84,6 +87,7 @@ describe('PitchIntro', () => {
     const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue();
     const onDone = vi.fn();
     const { container } = render(<PitchIntro script={VOICED} onDone={onDone} />);
+    expect(screen.getByText('Musique : Morceau, Artiste')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Lancer le pitch' }));
     expect(play).toHaveBeenCalled();
     const audio = container.querySelector('audio') as HTMLAudioElement;

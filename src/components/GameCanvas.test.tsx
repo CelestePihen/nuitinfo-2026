@@ -54,6 +54,7 @@ describe('GameCanvas', () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
       fillStyle: '',
       fillRect: vi.fn(),
+      fillText: vi.fn(),
       drawImage: vi.fn(),
     } as unknown as CanvasRenderingContext2D);
   });

@@ -256,6 +256,55 @@ output {
   }
 }
 
+.zone-banner {
+  position: absolute;
+  z-index: 5;
+  top: 22%;
+  left: 50%;
+  width: min(90%, 36rem);
+  padding: 0.5rem 1rem;
+  text-align: center;
+  background: linear-gradient(90deg, transparent, rgb(18 6 42 / 82%) 18% 82%, transparent);
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: zone-banner 2.8s ease-in-out both;
+}
+
+.zone-banner p {
+  margin: 0;
+}
+
+.zone-banner__title {
+  color: var(--zone-color, var(--yellow));
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1;
+  text-shadow:
+    0 0 0.4rem var(--zone-color, var(--yellow)),
+    0.12rem 0.12rem 0 var(--ink);
+}
+
+.zone-banner__subtitle {
+  color: var(--text);
+  font-size: 1.25rem;
+}
+
+@keyframes zone-banner {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0.5rem);
+  }
+
+  15%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
 .game__reticle {
   position: absolute;
   top: 50%;
@@ -815,6 +864,14 @@ output {
   text-shadow: 2px 2px 0 var(--ink);
 }
 
+.intro__title .intro__credit {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  font-size: 1.1rem;
+  color: var(--cyan);
+  background: var(--bg-deep);
+}
+
 .intro__start {
   margin-top: 0.5rem;
   padding: 0.2rem 1.5rem;
@@ -952,4 +1009,547 @@ output {
 .exhibit h3,
 .exhibit p {
   margin-block: 0 0.4rem;
+}
+
+/* ---------- Room list: text only (no artwork column) ---------- */
+.exhibit--text {
+  display: block;
+}
+
+/* ---------- Windows: CRT power-on, scanlines, the room's color on the frame ---------- */
+.panel {
+  box-shadow:
+    6px 6px 0 var(--panel-accent, var(--pink)),
+    0 0 1.5rem rgb(1 205 254 / 25%);
+  animation: panel-on 240ms ease-out;
+}
+
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    rgb(255 255 255 / 3%) 3px 4px
+  );
+}
+
+.panel[style] .panel__bar {
+  background: linear-gradient(90deg, var(--panel-accent), var(--violet) 70%, var(--cyan));
+}
+
+@keyframes panel-on {
+  0% {
+    scale: 1 0.03;
+    opacity: 0.4;
+    filter: brightness(2.5);
+  }
+
+  60% {
+    scale: 1 1.02;
+    opacity: 1;
+  }
+
+  100% {
+    scale: 1 1;
+    filter: none;
+  }
+}
+
+/* ---------- Grand Casino du Temps ---------- */
+.casino {
+  display: grid;
+  gap: var(--gap);
+}
+
+.casino__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap) 1.5rem;
+}
+
+.casino__head .croupier {
+  flex: 1 1 18rem;
+}
+
+.casino__purse {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.casino__purse p {
+  margin: 0;
+}
+
+.casino__tokens {
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--yellow);
+}
+
+/* Chips seen from the side, stacked in piles (100, 25, 5, 1). */
+.chip-stack {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  min-height: 2.4rem;
+}
+
+.chip-pile {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.chip {
+  display: block;
+  width: 2.2rem;
+  height: 0.6rem;
+  margin-top: -0.3rem;
+  border-radius: 50%;
+  background: var(--chip, var(--text));
+  border: 2px dashed rgb(18 6 42 / 55%);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 50%);
+}
+
+.chip--1 {
+  --chip: #d9f7ff;
+}
+
+.chip--5 {
+  --chip: var(--pink);
+}
+
+.chip--10 {
+  --chip: var(--cyan);
+}
+
+.chip--25 {
+  --chip: var(--mint);
+}
+
+.chip--100 {
+  --chip: var(--yellow);
+}
+
+.chip--mini {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  --chip: var(--yellow);
+}
+
+/* Chips seen from above: the bet buttons. */
+.bet {
+  margin: 0;
+  padding: 0.25rem 0.5rem 0.5rem;
+  border: 1px dashed rgb(255 251 150 / 50%);
+}
+
+.bet__amount {
+  font-weight: 400;
+  color: var(--yellow);
+}
+
+.bet__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chip-button {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--chip);
+  border: 4px dashed rgb(18 6 42 / 60%);
+  box-shadow: 0 3px 0 rgb(0 0 0 / 55%);
+  transition: translate 120ms;
+}
+
+@media (hover: hover) {
+  .chip-button:hover:not(:disabled) {
+    color: var(--ink);
+    background: var(--chip);
+    translate: 0 -3px;
+  }
+}
+
+.chip-button:active:not(:disabled) {
+  color: var(--ink);
+  background: var(--chip);
+  translate: 0 2px;
+}
+
+/* The holographic dealer and its speech bubble. */
+.croupier {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.croupier__sprite {
+  flex: none;
+  width: 4.5rem;
+  height: auto;
+  filter: drop-shadow(0 0 0.4rem rgb(1 205 254 / 60%));
+  animation: hover 3s ease-in-out infinite;
+}
+
+.croupier__bubble {
+  position: relative;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--cyan);
+  background: var(--bg-deep);
+}
+
+.croupier--win .croupier__bubble {
+  border-color: var(--mint);
+}
+
+.croupier--lose .croupier__bubble {
+  border-color: var(--danger);
+}
+
+.croupier--think .croupier__bubble {
+  border-style: dashed;
+}
+
+.croupier--win .croupier__sprite {
+  animation: cheer 0.5s ease-out 2;
+}
+
+@keyframes cheer {
+  50% {
+    transform: translateY(-8px) rotate(-4deg);
+  }
+}
+
+/* The four tables. */
+.casino__tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.4rem;
+}
+
+.casino__table {
+  padding: 0.2rem 0.5rem;
+  color: var(--yellow);
+}
+
+.casino__table[aria-pressed='true'] {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+.casino__rule {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Green felt with a gold rim: the table where the game happens. */
+.casino__felt {
+  padding: 0.9rem 1rem;
+  border: 3px solid var(--yellow);
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at 50% 35%, #0b4038 0%, #082a2a 65%, var(--bg-deep) 100%);
+  box-shadow:
+    inset 0 0 1.5rem rgb(0 0 0 / 65%),
+    0 0 1rem rgb(255 251 150 / 20%);
+}
+
+.casino-game {
+  display: grid;
+  gap: var(--gap);
+}
+
+.casino-game__question {
+  margin: 0.4rem 0 0;
+  color: var(--pink);
+}
+
+.casino-game__choices {
+  justify-content: center;
+}
+
+.big-button {
+  min-width: 9rem;
+  padding: 0.3rem 1.2rem;
+  font-size: 1.7rem;
+  border-color: var(--yellow);
+}
+
+.streak {
+  margin: 0;
+  color: var(--mint);
+}
+
+.casino__broke {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+/* A museum work as a playing card. */
+.work-card {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+  padding: 0.6rem;
+  border: 2px solid var(--room-color, var(--pink));
+  background: rgb(18 6 42 / 70%);
+  box-shadow: 4px 4px 0 rgb(0 0 0 / 45%);
+  animation: card-flip 260ms ease-out;
+}
+
+.work-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.9rem;
+  color: var(--yellow);
+}
+
+.work-card p {
+  margin: 0;
+}
+
+.work-card__room {
+  color: var(--room-color, var(--muted));
+}
+
+.work-card__art {
+  width: 6rem;
+  height: 6rem;
+  background: #111827;
+  border: 1px solid var(--room-color, #526478);
+}
+
+.work-card__art--plain {
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  color: var(--room-color, var(--yellow));
+}
+
+@keyframes card-flip {
+  from {
+    scale: 0.2 1;
+    opacity: 0;
+  }
+}
+
+/* Roue du temps. */
+.wheel {
+  position: relative;
+  justify-self: center;
+  width: 9.5rem;
+  height: 9.5rem;
+}
+
+.wheel__disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 4px solid var(--text);
+  border-radius: 50%;
+  box-shadow: 0 0 1.2rem rgb(255 113 206 / 45%);
+  transition: transform 1.6s cubic-bezier(0.15, 0.7, 0.2, 1);
+}
+
+.wheel__label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.wheel__pointer {
+  position: absolute;
+  z-index: 1;
+  top: -0.6rem;
+  left: 50%;
+  translate: -50% 0;
+  border: 0.6rem solid transparent;
+  border-top: 1rem solid var(--yellow);
+}
+
+.wheel-bets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.wheel-bets legend {
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+}
+
+.wheel-bet {
+  border-color: var(--era-color, var(--cyan));
+}
+
+.wheel-bet small {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.wheel-bet[aria-pressed='true'] {
+  background: var(--era-color, var(--cyan));
+  color: var(--ink);
+}
+
+.wheel-bet[aria-pressed='true'] small {
+  color: var(--ink);
+}
+
+/* Machine à souvenirs. */
+.slot {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 3px solid var(--pink);
+  background: var(--bg-deep);
+}
+
+.slot__reel {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 4.5rem;
+  font-size: 2rem;
+  color: var(--symbol-color, var(--yellow));
+  border: 2px solid var(--muted);
+  background: linear-gradient(to bottom, #000 0%, #1f1140 50%, #000 100%);
+}
+
+.slot--spinning .slot__reel {
+  animation: reel 120ms linear infinite;
+  filter: blur(1px);
+}
+
+@keyframes reel {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+.paytable {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.25rem;
+  margin: 0;
+}
+
+.paytable div {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.paytable dt {
+  color: var(--muted);
+}
+
+.paytable dd {
+  margin: 0;
+  color: var(--yellow);
+}
+
+/* ---------- Wallet in the hall HUD ---------- */
+.hud__purse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+/* ---------- Museum label ("cartel") of a work ---------- */
+.cartel {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  padding-left: 1rem;
+  border-left: 4px solid var(--room-color, var(--pink));
+}
+
+@media (max-width: 36rem) {
+  .cartel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cartel__art {
+  margin: 0;
+  padding: 0.6rem;
+  background: radial-gradient(circle at 50% 30%, #2b2050 0%, #111827 75%);
+  border: 1px solid var(--room-color, #526478);
+  box-shadow: 0 0 1.2rem rgb(255 113 206 / 20%);
+}
+
+.cartel__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cartel__plaque {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: 3.5rem;
+  color: var(--room-color, var(--yellow));
+}
+
+.cartel__room {
+  color: var(--room-color, var(--muted));
+}
+
+.cartel h3 {
+  margin-top: 0;
+  font-size: 2.1rem;
+  color: var(--yellow);
+}
+
+.cartel__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.badge {
+  padding: 0 0.45rem;
+  border: 1px solid var(--muted);
+}
+
+.badge--real {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+
+.badge--projection {
+  color: var(--pink);
+  border-color: var(--pink);
+}
+
+.cartel__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 0 0.25rem;
 }

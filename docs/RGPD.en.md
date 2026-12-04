@@ -6,13 +6,14 @@ Data controller: team Unzip Me (contact: [TO COMPLETE]). Hosting: [TO COMPLETE, 
 
 ## Processing register
 
-| Processing        | Data                                             | Purpose                    | Legal basis                                                            | Retention                                         | Recipients                  |
-| ----------------- | ------------------------------------------------ | -------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------- | --------------------------- |
-| Game leaderboard  | nickname, score, duration, number of doors, date | Show the leaderboard       | Consent (voluntary form submission)                                    | 30 days (automatic purge, `SCORE_RETENTION_DAYS`) | Public (nickname + score)   |
-| Mnémo preferences | settings (chattiness, minimized, turned off)     | Remember the user's choice | Exempt from consent (preference requested by the user, stored locally) | Until the user clears it                          | None (stays in the browser) |
-| Pitch preference  | "Ne plus afficher" choice (`musee2046.pitch.v1`) | Do not replay the intro    | Exempt from consent (explicit choice of the user, stored locally)      | Until the user clears it                          | None (stays in the browser) |
-| Rate limiting     | IP address                                       | Security (anti-abuse)      | Legitimate interest                                                    | A few minutes, in memory                          | None                        |
-| AI dealer         | **no personal data** (museum card text only)     | Game hints                 | —                                                                      | —                                                 | Google (Gemini API)         |
+| Processing        | Data                                                          | Purpose                         | Legal basis                                                            | Retention                                         | Recipients                  |
+| ----------------- | ------------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------- | --------------------------- |
+| Game leaderboard  | nickname, score, duration, number of doors, date              | Show the leaderboard            | Consent (voluntary form submission)                                    | 30 days (automatic purge, `SCORE_RETENTION_DAYS`) | Public (nickname + score)   |
+| Mnémo preferences | settings (chattiness, minimized, turned off)                  | Remember the user's choice      | Exempt from consent (preference requested by the user, stored locally) | Until the user clears it                          | None (stays in the browser) |
+| Pitch preference  | "Ne plus afficher" choice (`musee2046.pitch.v1`)              | Do not replay the intro         | Exempt from consent (explicit choice of the user, stored locally)      | Until the user clears it                          | None (stays in the browser) |
+| Casino wallet     | number of play tokens and Mnémo loans (`musee2046.casino.v1`) | Keep your tokens between visits | Exempt from consent (game state requested by the user, stored locally) | Until the user clears it                          | None (stays in the browser) |
+| Rate limiting     | IP address                                                    | Security (anti-abuse)           | Legitimate interest                                                    | A few minutes, in memory                          | None                        |
+| AI dealer         | **no personal data** (museum card text only)                  | Game hints                      | —                                                                      | —                                                 | Google (Gemini API)         |
 
 ## Checklist (for everyone, humans and agents)
 

@@ -1,17 +1,21 @@
 import {
   drawBillboards,
+  drawHighlight,
   type Billboard,
-  type ImageContext,
+  type HighlightContext,
   type SceneImages,
 } from './billboards.ts';
+import { faceCell, floorDecalRows, wallSkinAt, type FloorDecal, type WallSkin } from './decor.ts';
 import type { Cell, CellKind } from './map.ts';
 import type { ColumnHit, View } from './raycaster.ts';
 
 /** Subset of CanvasRenderingContext2D in use: makes testing possible without a real canvas. */
-export interface Ctx2D extends ImageContext {
-  fillStyle: string | CanvasGradient | CanvasPattern;
-  fillRect(x: number, y: number, width: number, height: number): void;
-}
+export type Ctx2D = HighlightContext;
+
+/** Distance fog fades to black unless a room tints it. */
+export const DEFAULT_FOG = '#000000';
+/** Corner brackets around the aimed object (same yellow as the player arrow). */
+export const HIGHLIGHT_COLOR = '#fffb96';
 
 /** Vaporwave look: banded sunset sky, striped sun, neon floor grid, glowing wall edges. */
 export interface Palette {
@@ -218,13 +222,81 @@ function cellColor(palette: Palette, cell: Cell): string {
   return palette.cells[cell.kind];
 }
 
+/** Color seen through the fog: `light` 1 keeps it, 0 turns it into the fog color. */
+export function fade(color: string, light: number, fog = DEFAULT_FOG): string {
+  return mixColor(fog, color, light);
+}
+
+/** Fog levels cached per color: rugs are shaded on every row of every frame. */
+const FOG_STEPS = 64;
+const FOG_CACHE_LIMIT = 4096;
+const fogCache = new Map<string, string>();
+
+/** Same as `fade`, quantized and cached (floor decals). */
+export function fogged(color: string, light: number, fog = DEFAULT_FOG): string {
+  const step = Math.round(Math.max(0, Math.min(1, light)) * FOG_STEPS);
+  const key = `${color}|${fog}|${step}`;
+  let value = fogCache.get(key);
+  if (value === undefined) {
+    if (fogCache.size > FOG_CACHE_LIMIT) fogCache.clear();
+    value = mixColor(fog, color, step / FOG_STEPS);
+    fogCache.set(key, value);
+  }
+  return value;
+}
+
+/** Fog color as a translucent overlay, for textured walls. */
+function fogOverlay(fog: string, light: number): string {
+  const value = Number.parseInt(fog.slice(1), 16);
+  const [r, g, b] = Number.isNaN(value) ? [0, 0, 0] : channels(value);
+  return `rgba(${r}, ${g}, ${b}, ${1 - light})`;
+}
+
+function drawFloorDecals(
+  ctx: Ctx2D,
+  width: number,
+  height: number,
+  view: View,
+  fov: number,
+  decals: readonly FloorDecal[],
+  fog: string,
+) {
+  for (const row of floorDecalRows(view, width, height, fov, decals)) {
+    const light = lightFactor(row.distance, 0);
+    for (const rect of row.rects) {
+      ctx.fillStyle = fogged(rect.color, light, fog);
+      ctx.fillRect(rect.x, rect.y, rect.width, 1);
+    }
+  }
+}
+
+interface WallDecor {
+  readonly fog: string;
+  readonly images?: SceneImages | undefined;
+  readonly view?: View | undefined;
+  readonly skins?: readonly WallSkin[] | undefined;
+}
+
+/** Texture of a hit wall: the room's covering for plain walls, when one is loaded. */
+function wallTexture(hit: NonNullable<ColumnHit['hit']>, { images, view, skins }: WallDecor) {
+  const { kind } = hit.cell;
+  if (kind !== 'wall' && kind !== 'breakable') return undefined;
+  if (kind === 'wall' && view && skins?.length) {
+    const front = faceCell(hit, view);
+    const skin = wallSkinAt(skins, front.x, front.y);
+    const levels = skin ? images?.get(skin) : undefined;
+    if (levels) return levels;
+  }
+  return images?.get(WALL_TEXTURES[kind]);
+}
+
 function drawWalls(
   ctx: Ctx2D,
   width: number,
   height: number,
   columns: readonly ColumnHit[],
   palette: Palette,
-  images?: SceneImages,
+  decor: WallDecor,
 ) {
   if (columns.length === 0) return;
   const half = height / 2;
@@ -241,10 +313,8 @@ function drawWalls(
     // Cell corners glow: at least one column wide, whatever the distance.
     const edgeSize = Math.max(0.02, 0.004 * distance);
     const onEdge = column.hit.wallX < edgeSize || column.hit.wallX > 1 - edgeSize;
-    const edge = shade(palette.edge, light);
-    const { kind } = column.hit.cell;
-    const levels =
-      kind === 'wall' || kind === 'breakable' ? images?.get(WALL_TEXTURES[kind]) : undefined;
+    const edge = fade(palette.edge, light, decor.fog);
+    const levels = wallTexture(column.hit, decor);
     const base = levels?.[0];
     if (levels && base) {
       // Use the footprint on this wall face to choose a prefiltered tile at grazing angles.
@@ -275,10 +345,10 @@ function drawWalls(
         w,
         visibleHeight,
       );
-      ctx.fillStyle = `rgba(0, 0, 0, ${1 - light})`;
+      ctx.fillStyle = fogOverlay(decor.fog, light);
       ctx.fillRect(x, visibleTop, w, visibleHeight);
     } else {
-      ctx.fillStyle = onEdge ? edge : shade(cellColor(palette, column.hit.cell), light);
+      ctx.fillStyle = onEdge ? edge : fade(cellColor(palette, column.hit.cell), light, decor.fog);
       ctx.fillRect(x, top, w, lineHeight);
       if (onEdge) return;
     }
@@ -296,6 +366,14 @@ export interface FrameOptions {
   readonly fov?: number;
   readonly images?: SceneImages;
   readonly objects?: readonly Billboard[] | undefined;
+  /** Rugs and floor patterns, drawn over the grid. */
+  readonly decals?: readonly FloorDecal[] | undefined;
+  /** Per-room wall coverings (plain walls only). */
+  readonly wallSkins?: readonly WallSkin[] | undefined;
+  /** Color the distance fades into (defaults to black). */
+  readonly fog?: string | undefined;
+  /** Aimed object: brightened and framed. */
+  readonly highlight?: Billboard | undefined;
 }
 
 export function renderFrame(
@@ -303,7 +381,17 @@ export function renderFrame(
   width: number,
   height: number,
   columns: readonly ColumnHit[],
-  { palette = DEFAULT_PALETTE, view, fov = Math.PI / 3, images, objects }: FrameOptions = {},
+  {
+    palette = DEFAULT_PALETTE,
+    view,
+    fov = Math.PI / 3,
+    images,
+    objects,
+    decals,
+    wallSkins,
+    fog = DEFAULT_FOG,
+    highlight,
+  }: FrameOptions = {},
 ): void {
   const half = height / 2;
   if (palette.ceiling) {
@@ -318,11 +406,15 @@ export function renderFrame(
   ctx.fillRect(0, half, width, half);
   if (view) {
     for (const row of floorGrid(view, width, height, fov)) {
-      ctx.fillStyle = shade(palette.grid, lightFactor(row.distance, 0));
+      ctx.fillStyle = fade(palette.grid, lightFactor(row.distance, 0), fog);
       for (const rect of row.rects) ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
     }
+    if (decals?.length) drawFloorDecals(ctx, width, height, view, fov, decals, fog);
   }
-  drawWalls(ctx, width, height, columns, palette, images);
+  drawWalls(ctx, width, height, columns, palette, { fog, images, view, skins: wallSkins });
   if (view && objects && images)
     drawBillboards(ctx, width, height, columns, view, fov, objects, images);
+  if (view && highlight && images) {
+    drawHighlight(ctx, { view, width, height, fov }, columns, highlight, images, HIGHLIGHT_COLOR);
+  }
 }

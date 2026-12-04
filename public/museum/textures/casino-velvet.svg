@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="velvet" x2="0" y2="1">
+      <stop stop-color="#0f4a34"/><stop offset="1" stop-color="#082a1e"/>
+    </linearGradient>
+    <pattern id="tufts" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 16 16 0l16 16-16 16z" fill="none" stroke="#051c14" stroke-width="2"/>
+      <path d="M1 15 15 1" stroke="#2a7a58" opacity=".5"/>
+      <circle cx="16" cy="0" r="2" fill="#d9a520"/><circle cx="0" cy="16" r="2" fill="#d9a520"/><circle cx="32" cy="16" r="2" fill="#d9a520"/><circle cx="16" cy="32" r="2" fill="#d9a520"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop stop-color="#ffd166" stop-opacity=".35"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#velvet)" d="M0 0h192v192H0z"/>
+  <path fill="url(#tufts)" d="M0 0h192v140H0z"/>
+  <circle cx="96" cy="70" r="56" fill="url(#glow)"/>
+  <circle cx="96" cy="70" r="36" fill="#082a1e" stroke="#d9a520" stroke-width="5"/>
+  <circle cx="96" cy="70" r="29" fill="none" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M96 46c10 12 22 18 22 28 0 7-6 11-12 9-4-1-6-4-7-6l3 14H90l3-14c-1 2-3 5-7 6-6 2-12-2-12-9 0-10 12-16 22-28z" fill="#ffd166" stroke="#8a6d1f" stroke-width="1.5"/>
+  <path d="M0 140h192v52H0z" fill="#3a2414"/>
+  <path d="M0 140h192" stroke="#ffd166" stroke-width="5"/>
+  <path d="M0 146h192" stroke="#8a6d1f" stroke-width="2"/>
+  <path d="M14 154h70v28H14zm94 0h70v28h-70z" fill="none" stroke="#5c3a20" stroke-width="3"/>
+  <path d="M0 185h192v7H0z" fill="#1e120a"/>
+</svg>

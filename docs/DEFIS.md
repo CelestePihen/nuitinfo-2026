@@ -19,12 +19,14 @@ Les 5 défis tournent autour du même site : aucun module « posé à côté ».
 
 ## 2. CGI — « All in sur l'expérience utilisateur »
 
-- Fonctionnalité casino **intégrée** : le **Grand Casino du Temps**, une salle du hall (borne rose, `/casino`), « Réel ou futur ? » : on mise des jetons
-  fictifs sur le fait qu'une invention est déjà accomplie ou un souvenir du futur. Série = multiplicateur.
-- IA utile : le **croupier** (Gemini) donne un indice ou **bluffe** selon le choix du joueur.
+- Fonctionnalité casino **intégrée** : le **Grand Casino du Temps**, une salle du hall (borne rose, `/casino`), quatre tables simples (« Réel ou futur ? »,
+  « Plus tôt ou plus tard ? », Roue du temps, Machine à souvenirs), une bourse de jetons fictifs partagée (gardée dans
+  le navigateur, visible dans le HUD), mises au clic sur des jetons. Série = multiplicateur.
+- IA utile : le **croupier** (Gemini) souffle une réponse pour 2 jetons et **bluffe une fois sur trois** de lui-même ;
+  repli local sans IA.
 - Aucun argent réel. Une machine à sous seule ne suffit pas.
-- Bonus : +1 par easter egg casino (Salle perdue 404 « Souvenir effacé, faites vos jeux » faite ; idées : sons de jetons, avatar croupier, mode
-  aléatoire), +1 si en ligne.
+- Bonus : +1 par easter egg casino (faits : Salle perdue 404 « Souvenir effacé, faites vos jeux », avatar du croupier,
+  jackpot 2046, prêt de Mnémo ; idées : sons de jetons, mode aléatoire), +1 si en ligne.
 - Critères : pertinence, intégration, mécanique casino, IA utile, qualité UX, qualité technique.
 
 ## 3. Lasergame Evolution — « Dédale »

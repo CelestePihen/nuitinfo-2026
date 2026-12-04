@@ -32,3 +32,14 @@ export const EXHIBITIONS = {
   ],
   agora: [featured('2015-objectifs-de-developpement-durable', 'accord')],
 } satisfies Readonly<Record<RoomId, readonly FeaturedWork[]>>;
+
+const ARTWORK = new Map(
+  Object.values(EXHIBITIONS)
+    .flat()
+    .map(({ invention, src }) => [invention.id, src]),
+);
+
+/** Artwork of a work, when it has one (featured works only). */
+export function artworkOf(inventionId: string): string | undefined {
+  return ARTWORK.get(inventionId);
+}

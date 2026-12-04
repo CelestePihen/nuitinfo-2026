@@ -147,6 +147,7 @@ export function PitchIntro({ script, onDone }: PitchIntroProps) {
           <p className="blink" aria-hidden="true">
             Appuie sur Entrée
           </p>
+          {script.audio && <p className="intro__credit">{script.audio.credit}</p>}
         </div>
       ) : (
         <figure ref={setFrame} className="intro__comic">

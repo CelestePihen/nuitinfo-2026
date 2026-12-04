@@ -1,17 +1,21 @@
 import type { PitchScript } from '../lib/pitch/pitch.ts';
 
 /**
- * The pitch (SI4P): a talking comic in two pages, 175 s.
+ * The pitch (SI4P): a talking comic in two pages, 176 s.
  * The pages are public/pitch/planche-N.svg; each panel below matches the `case-N` frame of its
  * file (checked by pitch.test.ts). The camera shows the whole page, then glides from panel to panel.
- * Still a draft: no voice-over yet, the captions play on their own clock. To deliver it, record the
- * voice-over (music mixed under it) and its WebVTT captions in public/pitch/, set the `start` of
- * each line to the recording, then set `audio` and `draft: false`.
+ * public/pitch/voix.mp3 is the final mix (voice-over + music: "Nocturne" by Purrple Cat, CC BY 4.0);
+ * each `start` below is where its line begins in it, and voix.vtt repeats the same timings and text
+ * (also checked by pitch.test.ts). Re-recording a line means re-mixing and updating both.
  */
 export const PITCH: PitchScript = {
-  duration: 175,
-  audio: null,
-  draft: true,
+  duration: 176,
+  audio: {
+    src: '/pitch/voix.mp3',
+    captions: '/pitch/voix.vtt',
+    credit: 'Musique : « Nocturne », Purrple Cat, licence CC BY 4.0',
+  },
+  draft: false,
   pages: [
     {
       src: '/pitch/planche-1.svg',
@@ -110,122 +114,122 @@ export const PITCH: PitchScript = {
   cues: [
     { start: 0, page: 0, panel: null, text: 'Il y a vingt ans, personne n’avait de smartphone.' },
     {
-      start: 5,
+      start: 6.8,
       page: 0,
       panel: 0,
       text: 'En 2006, on gravait des CD, on attendait que la page charge, et le téléphone servait surtout… à téléphoner.',
     },
-    { start: 13, page: 0, panel: 0, text: 'Personne n’imaginait la suite.' },
+    { start: 17.4, page: 0, panel: 0, text: 'Personne n’imaginait la suite.' },
     {
-      start: 17,
+      start: 22,
       page: 0,
       panel: 1,
       text: 'Vingt ans plus tard, cette nuit, des étudiants codent jusqu’à l’aube pour la Nuit de l’Info.',
     },
     {
-      start: 26,
+      start: 32.4,
       page: 0,
       panel: 1,
       text: 'Moi, je les regarde. Parce que je viens de bien plus loin.',
     },
-    { start: 32, page: 0, panel: 2, text: 'Je viens de 2046. On m’appelle le Voyageur.' },
+    { start: 39, page: 0, panel: 2, text: 'Je viens de 2046. On m’appelle le Voyageur.' },
     {
-      start: 39,
+      start: 46.1,
       page: 0,
       panel: 2,
       text: 'J’ai vu quarante ans de réussites humaines, de 2006 à 2046.',
     },
     {
-      start: 46,
+      start: 54.4,
       page: 0,
       panel: 3,
       text: 'Des villes qui respirent, une énergie propre, des maladies vaincues, des savoirs partagés avec toutes et tous.',
     },
     {
-      start: 55,
+      start: 63.3,
       page: 0,
       panel: 3,
       text: 'Ce futur-là, ce sont vos idées d’aujourd’hui qui l’ont construit.',
     },
     {
-      start: 62,
+      start: 69.9,
       page: 0,
       panel: 4,
       text: 'Mais j’ai un problème : mes souvenirs du futur s’effacent.',
     },
     {
-      start: 69,
+      start: 75.7,
       page: 0,
       panel: 4,
       text: 'Pixel après pixel, les dates se mélangent, les inventions disparaissent.',
     },
     {
-      start: 76,
+      start: 84.3,
       page: 0,
       panel: 5,
       text: 'Alors j’ai eu une idée : tout ranger dans un musée, avant de tout oublier.',
     },
     {
-      start: 84,
+      start: 91.7,
       page: 1,
       panel: null,
       text: 'Bienvenue au Musée des réussites de l’Humanité, de 2006 à 2046.',
     },
     {
-      start: 90,
+      start: 98.1,
       page: 1,
       panel: 0,
       text: 'Tu entres dans le hall en faux 3D : au clavier, à la manette ou du bout du doigt.',
     },
     {
-      start: 99,
+      start: 105,
       page: 1,
       panel: 0,
       text: 'Chaque borne lumineuse ouvre une salle. Et le plan du musée t’emmène partout, même avec un lecteur d’écran.',
     },
     {
-      start: 110,
+      start: 111,
       page: 1,
       panel: 1,
       text: 'La galerie ouvre cinq salles : Cosmos, le Vivant, Intelligences, Planète et l’Agora.',
     },
     {
-      start: 117,
+      start: 119.5,
       page: 1,
       panel: 1,
       text: 'Chaque invention y raconte d’où elle vient… et où elle nous mène.',
     },
     {
-      start: 123,
+      start: 125.1,
       page: 1,
       panel: 2,
       text: 'Au Grand Casino du Temps, une seule question : réel ou futur ? Tu mises des jetons, jamais d’argent.',
     },
-    { start: 131, page: 1, panel: 2, text: 'Le croupier IA te donne un indice… ou bluffe.' },
+    { start: 134.8, page: 1, panel: 2, text: 'Le croupier IA te donne un indice… ou bluffe.' },
     {
-      start: 136,
+      start: 139.6,
       page: 1,
       panel: 3,
       text: 'Dans les réserves, le Dédale : un labyrinthe chronométré, des portes piégées, des souvenirs cachés.',
     },
     {
-      start: 145,
+      start: 148.2,
       page: 1,
       panel: 3,
       text: 'Et partout, Mnémo, notre mascotte, te guide… et te taquine un peu.',
     },
     {
-      start: 152,
+      start: 154.5,
       page: 1,
       panel: 4,
       text: 'Ce musée garde la mémoire de ce que l’humanité a su réussir. Ensemble.',
     },
     {
-      start: 161,
+      start: 160.9,
       page: 1,
       panel: 4,
       text: 'Les quarante prochaines années commencent cette nuit.',
     },
-    { start: 168, page: 1, panel: 4, text: 'Le futur, on le construit maintenant. Entre.' },
+    { start: 165.3, page: 1, panel: 4, text: 'Le futur, on le construit maintenant. Entre.' },
   ],
 };

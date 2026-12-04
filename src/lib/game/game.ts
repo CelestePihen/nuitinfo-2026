@@ -2,7 +2,7 @@ import { DEFAULT_SPEEDS, normalizeAngle, stepCamera, type Camera } from '../engi
 import { invertControls, type InputState } from '../engine/input.ts';
 import { clearCell, getCell, parseLevel } from '../engine/map.ts';
 import { facingCell } from '../engine/raycaster.ts';
-import { kioskTarget } from './places.ts';
+import { kioskTarget, sceneObjects } from './places.ts';
 import type { ActiveEffect, DoorEffect, GameState, LevelDef, TimedEffectType } from './types.ts';
 
 export const BREAK_WALL_COST = 5;
@@ -226,7 +226,7 @@ export function stepGame(state: GameState, level: LevelDef, frame: GameFrame) {
       ...DEFAULT_SPEEDS,
       move: DEFAULT_SPEEDS.move * speedFactor(state, now) * (view?.moveScale ?? 1),
     },
-    level.objects ?? [],
+    sceneObjects(level),
   );
   let next = { ...state, camera: { ...camera, angle: normalizeAngle(camera.angle - lookOffset) } };
   let kiosk: string | null = null;
