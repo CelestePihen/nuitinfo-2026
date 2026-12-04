@@ -38,6 +38,14 @@ function blocked(map: GridMap, x: number, y: number): boolean {
   );
 }
 
+/** Applies a small world-space displacement with the same wall sliding as joystick movement. */
+export function moveCamera(map: GridMap, camera: Camera, dx: number, dy: number): Camera {
+  let { x, y } = camera;
+  if (!blocked(map, x + dx, y)) x += dx;
+  if (!blocked(map, x, y + dy)) y += dy;
+  return { ...camera, x, y };
+}
+
 /** Moves the camera by `dt` seconds; slides along walls (each axis is checked separately). */
 export function stepCamera(
   map: GridMap,
@@ -52,8 +60,5 @@ export function stepCamera(
   const dx = Math.cos(angle) * forward - Math.sin(angle) * strafe;
   const dy = Math.sin(angle) * forward + Math.cos(angle) * strafe;
 
-  let { x, y } = camera;
-  if (!blocked(map, x + dx, y)) x += dx;
-  if (!blocked(map, x, y + dy)) y += dy;
-  return { x, y, angle };
+  return moveCamera(map, { ...camera, angle }, dx, dy);
 }

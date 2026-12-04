@@ -37,6 +37,7 @@ describe('App', () => {
     ['/salles/cosmos', 'Cosmos'],
     ['/salles/agora', 'L’Agora'],
     ['/dedale', 'Réserves'],
+    ['/visite', 'Réserves'],
     ['/plan', 'Plan du musée'],
     ['/mentions-legales', 'Mentions légales'],
     ['/confidentialite', 'Confidentialité'],
@@ -101,8 +102,10 @@ describe('App', () => {
     skipPitch();
     const user = userEvent.setup();
     renderAt(<App />, '/dedale');
+    expect(canvas.vrEnabled).toBe(false);
     await user.click(screen.getByRole('button', { name: 'Entrer' }));
     expect(screen.getByText(`Jeu : ${RESERVES_LEVEL.name}`)).toBeInTheDocument();
+    expect(canvas.vrEnabled).toBe(true);
     expect(screen.getByText('Scanner un mur fissuré')).toBeInTheDocument();
 
     await user.keyboard('m');
@@ -116,6 +119,7 @@ describe('App', () => {
     await user.keyboard('{Escape}');
     expect(screen.getByText(`Jeu : ${HALL_LEVEL.name}`)).toBeInTheDocument();
     expect(canvas.spawn).toBeDefined();
+    expect(canvas.vrEnabled).toBe(false);
   });
 
   it('rejoue le pitch depuis l’accueil', async () => {

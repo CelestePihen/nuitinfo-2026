@@ -56,6 +56,10 @@ glowing kiosk and press Space; its content shows in a window over the hall, with
 | Scanner (destroys a cracked wall, −5 pts) | F                          | RT / RB     | F     |
 | Map / help / close a window               | M / H / Escape             | —           | —     |
 
+**VR mode**: open `/dedale` in Meta Quest Browser, select **Entrer**, then **Jouer en VR**. Look at
+your target, move with the left thumbstick and snap turn with the right thumbstick. The left trigger
+opens doors and the right trigger activates the scanner.
+
 **Era doors** ("the museum storerooms" level): every door is a year and recalls a museum exhibit; the exit is 2046
 (the HUD shows the era). 2006: +20 points · 2012: inverted controls (hidden) · 2019: +15 points · 2026: speed boost ·
 2035: inverted points (hidden) · 2040: teleport back to the start (hidden).
