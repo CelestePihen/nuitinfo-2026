@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="marble" x2="1" y2="1">
+      <stop stop-color="#e9dfc8"/><stop offset="1" stop-color="#bfae8c"/>
+    </linearGradient>
+    <linearGradient id="shaft" x2="1">
+      <stop stop-color="#c9b994"/><stop offset=".45" stop-color="#fff6de"/><stop offset="1" stop-color="#b3a17c"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#marble)" d="M0 0h192v192H0z"/>
+  <path d="M10 30c30 10 40-6 70 8s50-4 80 6M20 120c24-8 50 10 80 0s40 8 70-4" fill="none" stroke="#a89470" opacity=".45"/>
+  <path d="M70 14h52v10H70zM64 4h64v10H64z" fill="#d8c8a2" stroke="#8c7a56" stroke-width="2"/>
+  <path d="M74 24h44v140H74z" fill="url(#shaft)"/>
+  <path d="M83 24v140m9-140v140m9-140v140m9-140v140" stroke="#a8946c" stroke-width="2"/>
+  <path d="M68 164h56v10H68zM62 174h68v11H62z" fill="#d8c8a2" stroke="#8c7a56" stroke-width="2"/>
+  <path d="M0 6h192" stroke="#ffd166" stroke-width="4"/>
+  <path d="M0 185h192v7H0z" fill="#8c7a56"/>
+</svg>

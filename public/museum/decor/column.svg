@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="200" viewBox="0 0 110 200">
+  <defs>
+    <linearGradient id="shaft" x2="1">
+      <stop stop-color="#b3a17c"/><stop offset=".45" stop-color="#fff6de"/><stop offset="1" stop-color="#a8946c"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="55" cy="195" rx="40" ry="5" fill="#0c121d" opacity=".7"/>
+  <path d="M42 48c0-20 26-20 26 0 0 10-6 14-6 18H48c0-4-6-8-6-18z" fill="#e9dfc8" stroke="#8c7a56" stroke-width="2"/>
+  <path d="M36 66h38l-4 10H40z" fill="#e9dfc8" stroke="#8c7a56" stroke-width="2"/>
+  <path d="M20 76h70v12H20z" fill="#d8c8a2" stroke="#8c7a56" stroke-width="2"/>
+  <path d="M28 88h54v86H28z" fill="url(#shaft)"/>
+  <path d="M38 88v86m10-86v86m10-86v86m10-86v86" stroke="#a8946c" stroke-width="2"/>
+  <path d="M22 174h66v10H22zm-6 10h78v11H16z" fill="#d8c8a2" stroke="#8c7a56" stroke-width="2"/>
+  <path d="M32 46c4-10 10-12 14-12M64 46c-4-10-10-12-14-12" fill="none" stroke="#d9a520" stroke-width="3"/>
+</svg>

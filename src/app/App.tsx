@@ -6,6 +6,7 @@ import { Mascot } from '../components/Mascot.tsx';
 import { Panel } from '../components/Panel.tsx';
 import { PitchIntro } from '../components/PitchIntro.tsx';
 import { TouchPad } from '../components/TouchPad.tsx';
+import { ZoneBanner } from '../components/ZoneBanner.tsx';
 import { useWallet } from '../components/casino/useWallet.ts';
 import { PITCH } from '../content/pitch.ts';
 import { ROOMS, getRoom } from '../content/rooms.ts';
@@ -115,6 +116,7 @@ export function App() {
   const [result, setResult] = useState<GameState | null>(null);
   const [backFromMaze, setBackFromMaze] = useState(false);
   const [place, setPlace] = useState(HALL_LEVEL.name);
+  const [zoneId, setZoneId] = useState<string | null>(null);
   const [showHelp, setShowHelp] = useState(true);
   const [virtualKeys] = useState(() => new Set<string>());
   const { wallet } = useWallet();
@@ -161,6 +163,7 @@ export function App() {
 
   const onZone = useCallback((zone: Zone) => {
     setPlace(zone.name);
+    setZoneId(zone.id);
     mascotBus.emit({ type: 'place', place: zone.id });
   }, []);
 
@@ -230,6 +233,7 @@ export function App() {
               tokens={wallet.tokens}
               onOpenCasino={() => void navigate(PANEL_PATHS.casino)}
             />
+            {panel === null && !maze && zoneId && <ZoneBanner key={zoneId} zoneId={zoneId} />}
             {panel === null && <TouchPad keys={virtualKeys} maze={maze} />}
             {panel && (
               <Panel

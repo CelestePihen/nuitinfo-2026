@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="warm" x2="0" y2="1">
+      <stop stop-color="#5a3040"/><stop offset="1" stop-color="#3a1f2c"/>
+    </linearGradient>
+    <radialGradient id="lens">
+      <stop stop-color="#ffe9dc"/><stop offset="1" stop-color="#f4b49c"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#warm)" d="M0 0h192v192H0z"/>
+  <path d="M0 150h192v35H0z" fill="#2b1621"/>
+  <path d="M0 150h192" stroke="#ff9f80" stroke-width="2" opacity=".7"/>
+  <rect x="40" y="26" width="112" height="112" rx="6" fill="#2b1621" stroke="#c98a6e" stroke-width="4"/>
+  <circle cx="96" cy="82" r="44" fill="url(#lens)"/>
+  <g fill="#ff9f80" fill-opacity=".55" stroke="#b5533c" stroke-width="2">
+    <circle cx="78" cy="68" r="14"/><circle cx="110" cy="64" r="11"/><circle cx="104" cy="96" r="16"/><circle cx="72" cy="100" r="9"/>
+  </g>
+  <g fill="#8a2f3c"><circle cx="80" cy="66" r="4"/><circle cx="111" cy="62" r="3.4"/><circle cx="106" cy="98" r="5"/><circle cx="73" cy="101" r="3"/></g>
+  <path d="M60 52a44 44 0 0 1 22-12" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>
+  <path d="M0 185h192v7H0z" fill="#1e0f17"/>
+</svg>
