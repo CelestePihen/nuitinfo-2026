@@ -92,9 +92,10 @@ jeux" (memory erased, place your bets), also behind the erased door of the map.
 
 ## SI4P challenge — Pitch
 
-The pitch (170-180 s) is the site intro: a **talking comic** (SVG panels + voice-over + WebVTT captions), always
-captioned, and it can be paused or skipped at any time. A draft version is in place (`src/content/pitch.ts`,
-`public/pitch/`) until the official one is delivered.
+The pitch (170-180 s) is the site intro: a **talking comic** in two SVG pages drawn by the team (`public/pitch/`),
+with a voice-over and WebVTT captions. A camera shows each whole page, then glides from panel to panel. The pitch goes
+full screen when it starts, is always captioned, and can be paused or skipped at any time. Script and timing:
+`src/content/pitch.ts` (draft version, no voice-over yet).
 
 ## Toyota challenge — quality
 

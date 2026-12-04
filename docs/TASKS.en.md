@@ -18,7 +18,7 @@ Status: 🔲 to do · 🔄 in progress · ✅ done
 | Casino easter eggs (sounds, dealer avatar, random mode)                          | CGI               |            | 🔲     |
 | Complete the legal notice (host, contact)                                        | GDPR              |            | 🔲     |
 | Hosting + deployment secrets                                                     | —                 |            | 🔲     |
-| 170-180 s pitch: SVG panels, voice-over, VTT captions (replace the draft)        | SI4P              |            | 🔄     |
+| 170-180 s pitch: SVG pages and camera ✅; voice-over + music, VTT captions left  | SI4P              |            | 🔄     |
 | Museum modelled from the spreadsheet: 5 gallery rooms, auditorium, lost room     | National          |            | ✅     |
 | Fix the spreadsheet "Nb d'œuvres" (77 announced, 72 actual rows)                 | National          |            | 🔲     |
 | Tour wheel and TCG cards of the Grand Time Casino (spreadsheet)                  | CGI               |            | 🔲     |

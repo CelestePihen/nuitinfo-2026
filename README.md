@@ -91,9 +91,10 @@ aussi derrière la porte effacée du plan.
 
 ## Défi SI4P — Pitch
 
-Le pitch (170-180 s) est l'intro du site : une **BD parlante** (cases SVG + voix off + sous-titres WebVTT), toujours
-sous-titrée, en pause ou passable à tout moment. Une version provisoire est en place
-(`src/content/pitch.ts`, `public/pitch/`) en attendant l'officielle. On peut la revoir à l'**Auditorium** (borne
+Le pitch (170-180 s) est l'intro du site : une **BD parlante** en deux planches SVG dessinées par l'équipe
+(`public/pitch/`), avec voix off et sous-titres WebVTT. Une caméra montre chaque planche entière, puis glisse de case en
+case. Le pitch passe en plein écran au lancement, reste toujours sous-titré, et peut être mis en pause ou passé à tout
+moment. Script et minutage : `src/content/pitch.ts` (version provisoire, sans voix off pour l'instant). On peut la revoir à l'**Auditorium** (borne
 argentée, `/auditorium`).
 
 ## Défi Toyota — qualité
