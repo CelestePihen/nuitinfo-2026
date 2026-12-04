@@ -50,6 +50,10 @@ appuyant sur Espace ; son contenu s'affiche dans une fenêtre par-dessus le hall
 | Scanner (détruit un mur fissuré, −5 pts) | F                          | RT / RB      | F       |
 | Plan / aide / fermer une fenêtre         | M / H / Échap              | —            | —       |
 
+**Mode VR** : ouvre `/dedale` dans Meta Quest Browser, sélectionne **Entrer**, puis **Jouer en VR**.
+Vise du regard, déplace-toi au stick gauche et tourne par crans au stick droit. La gâchette gauche
+ouvre les portes, la droite active le scanner.
+
 **Portes et effets** (niveau « les réserves du musée ») : +points, commandes inversées (cachée), points inversés
 (cachée), accélération, téléportation au départ (cachée).
 

@@ -51,6 +51,10 @@ glowing kiosk and press Space; its content shows in a window over the hall, with
 | Scanner (destroys a cracked wall, −5 pts) | F                          | RT / RB     | F     |
 | Map / help / close a window               | M / H / Escape             | —           | —     |
 
+**VR mode**: open `/dedale` in Meta Quest Browser, select **Entrer**, then **Jouer en VR**. Look at
+your target, move with the left thumbstick and snap turn with the right thumbstick. The left trigger
+opens doors and the right trigger activates the scanner.
+
 **Doors and effects** ("the museum storerooms" level): +points, inverted controls (hidden), inverted points
 (hidden), speed boost, teleport back to the start (hidden).
 

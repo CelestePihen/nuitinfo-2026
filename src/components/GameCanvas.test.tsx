@@ -1,9 +1,13 @@
 // @vitest-environment jsdom
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { NEUTRAL_INPUT } from '../lib/engine/input.ts';
+import { createVrView } from '../lib/engine/vrView.ts';
 import type { LevelDef } from '../lib/game/types.ts';
 import { mascotBus } from '../lib/mascot/bus.ts';
 import { GameCanvas, canvasWidthFor } from './GameCanvas.tsx';
+
+vi.mock('../lib/engine/vrView.ts', () => ({ createVrView: vi.fn() }));
 
 const LEVEL: LevelDef = {
   id: 'mini',
@@ -120,6 +124,62 @@ describe('GameCanvas', () => {
     vi.mocked(HTMLCanvasElement.prototype.getContext).mockReturnValue(null);
     render(<GameCanvas level={LEVEL} />);
     expect(frames).toHaveLength(0);
+    expect(screen.queryByRole('button', { name: 'Jouer en VR' })).not.toBeInTheDocument();
+  });
+
+  it('transmet la partie au casque puis continue la même partie à la sortie', async () => {
+    const session = new EventTarget();
+    const dispose = vi.fn();
+    const start = vi.fn<Awaited<ReturnType<typeof createVrView>>['start']>();
+    vi.mocked(createVrView).mockResolvedValue({ start, dispose });
+    const requestSession = vi.fn().mockResolvedValue(session);
+    vi.stubGlobal('navigator', {
+      xr: { isSessionSupported: vi.fn().mockResolvedValue(true), requestSession },
+    });
+    vi.mocked(cancelAnimationFrame).mockImplementation(() => {
+      frames = [];
+    });
+    const { unmount } = render(<GameCanvas level={LEVEL} vrEnabled />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Jouer en VR' }));
+    expect(requestSession).toHaveBeenCalledWith('immersive-vr', {
+      requiredFeatures: ['local-floor'],
+    });
+    await waitFor(() => expect(start).toHaveBeenCalledOnce());
+    expect(frames).toHaveLength(0);
+    const [, update] = start.mock.calls[0]!;
+    clock = 250;
+    act(() => {
+      const { state } = update(
+        clock,
+        { ...NEUTRAL_INPUT, action: true },
+        { lookOffset: 0, turnStep: Math.PI / 6, moveScale: 0.5 },
+        { x: 0.02, y: 0 },
+      );
+      expect(state.doorsOpened).toEqual(['a']);
+      expect(state.camera.x).toBeCloseTo(1.52);
+    });
+    act(() => session.dispatchEvent(new Event('end')));
+    expect(dispose).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: 'Jouer en VR' })).toBeEnabled();
+
+    fireEvent.keyDown(screen.getByLabelText(/Le mini niveau/), { code: 'KeyF' });
+    step(300);
+    expect(screen.getByText(/Mur pulvérisé/)).toBeInTheDocument();
+    unmount();
+  });
+
+  it('permet de réessayer après un refus du navigateur', async () => {
+    vi.stubGlobal('navigator', {
+      xr: {
+        isSessionSupported: vi.fn().mockResolvedValue(true),
+        requestSession: vi.fn().mockRejectedValue(new Error('permission refused')),
+      },
+    });
+    render(<GameCanvas level={LEVEL} vrEnabled />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Jouer en VR' }));
+    expect(await screen.findByText(/La VR n’a pas pu démarrer/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Jouer en VR' })).toBeEnabled();
   });
 });
 

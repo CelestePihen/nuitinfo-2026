@@ -183,6 +183,7 @@ export function App() {
               palette={maze ? undefined : HALL_PALETTE}
               spawn={!maze && backFromMaze ? HALL_RETURN_SPAWN : undefined}
               paused={panel !== null}
+              vrEnabled={maze}
               virtualKeys={virtualKeys}
               onEnd={onEnd}
               onKiosk={onKiosk}

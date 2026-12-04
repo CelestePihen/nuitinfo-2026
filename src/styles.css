@@ -299,6 +299,24 @@ output {
   display: none;
 }
 
+.game__vr {
+  position: absolute;
+  z-index: 6;
+  bottom: calc(var(--gap) + 4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  width: min(24rem, calc(100% - 2 * var(--gap)));
+  text-align: center;
+  pointer-events: none;
+}
+
+.game__vr button {
+  pointer-events: auto;
+}
+
 .hud {
   position: absolute;
   z-index: 6;
