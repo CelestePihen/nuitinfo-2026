@@ -26,7 +26,7 @@ connects to the VPS over SSH and runs `tools/deploy-vps.sh` there (streamed over
 ```bash
 git clone https://github.com/CelestePihen/nuitinfo-2026.git "$VPS_PATH"
 cd "$VPS_PATH"
-cp .env.example .env.prod   # fill in GEMINI_API_KEY; PUBLIC_PORT=8080 (exposed port)
+cp .env.example .env.prod   # fill in GEMINI_API_KEY; PUBLIC_PORT=51011 (exposed port, range 51000-51999)
 ```
 
 `.env.prod` and `storage/` are ignored by Git. `DATA_DIR` and `PORT` are set by `compose.prod.yaml`.

@@ -26,7 +26,7 @@ if [[ "$(git rev-parse refs/remotes/origin/main)" != "$target" ]]; then
   exit 0
 fi
 
-compose=(docker compose --project-name nuitinfo-2026 --project-directory "$repo" --env-file "$repo/.env.prod" -f "$repo/compose.prod.yaml")
+compose=(docker compose --project-name nuitinfo-2026-prod --project-directory "$repo" --env-file "$repo/.env.prod" -f "$repo/compose.prod.yaml")
 
 attempt=$(mktemp -d "$repo/storage/deploy/$(date -u +%Y%m%dT%H%M%SZ)-${target:0:12}.XXXXXX")
 release="$attempt/source"
@@ -46,7 +46,8 @@ printf 'target_commit=%s\nprevious_commit=%s\nimage=%s\n' \
 
 # Build only tracked files of the tested commit; the running site stays available during the build.
 mkdir "$release"
-git archive "$target" | tar -x -C "$release"
+# World-readable sources: COPY keeps file modes and the image runs as the unprivileged node user.
+(umask 022 && git archive "$target" | tar -x -C "$release")
 docker build --target runtime --tag "$image" "$release"
 git fetch --quiet --no-tags origin +refs/heads/main:refs/remotes/origin/main
 if [[ "$(git rev-parse refs/remotes/origin/main)" != "$target" ]]; then
@@ -63,8 +64,10 @@ if [[ -n "$previous_app" ]]; then
   printf 'previous_image=%s\nrollback_image=%s\n' "$previous_image" "$rollback_image" >> "$attempt/deployment.txt"
 fi
 
-# SQLite (leaderboard) backup from the running container, if any.
-if [[ -n "$("${compose[@]}" ps --quiet app)" ]]; then
+# SQLite (leaderboard) backup from the running container. A crash-looping one must not block the fix.
+if [[ -n "$previous_app" && "$(docker inspect --format '{{.State.Health.Status}}' "$previous_app")" != healthy ]]; then
+  printf 'Version en ligne indisponible : pas de sauvegarde SQLite avant ce déploiement.\n' >&2
+elif [[ -n "$previous_app" ]]; then
   printf 'Sauvegarde des données SQLite…\n'
   # This script is streamed to bash over SSH; Compose must not consume its remaining stdin.
   "${compose[@]}" exec -T app tar -C /data -cf - . < /dev/null > "$backup.partial"
