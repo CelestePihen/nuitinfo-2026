@@ -3,7 +3,7 @@ import { getInvention, isFromTheFuture } from '../../content/inventions.ts';
 import type { AiClient } from '../gemini.ts';
 
 const SYSTEM_INSTRUCTION = [
-  'Tu es le croupier holographique du « Casino du Temps », dans un musée des réussites de l’Humanité (2006-2046).',
+  'Tu es le croupier holographique du « Grand Casino du Temps », dans un musée des réussites de l’Humanité (2006-2046).',
   'Le joueur doit deviner si une invention a déjà eu lieu ou si c’est un souvenir du futur.',
   'Réponds en français, en 2 phrases maximum, ton joueur et bienveillant, accessible à tous les âges.',
   'Ne révèle jamais directement la bonne réponse.',

@@ -1,13 +1,15 @@
 import { Link } from 'react-router';
+import { PANEL_PATHS } from '../../lib/museum/panels.ts';
 
-/** Casino-themed 404 page (CGI bonus). */
+/** The lost room: casino-themed 404 (CGI easter egg). */
 export function NotFoundPage() {
   return (
     <>
-      <h1>404 — Rien ne va plus !</h1>
-      <p>La roulette s’est arrêtée sur une case qui n’existe pas (encore ?). Peut-être en 2046…</p>
-      <p>
-        <Link to="/">Retourner à l’accueil du musée</Link>
+      <p className="big">Souvenir effacé, faites vos jeux.</p>
+      <p>Erreur 404. La bille s’est arrêtée sur une salle qui n’existe pas. Pas encore.</p>
+      <p className="actions">
+        <Link to={PANEL_PATHS.plan}>Ouvrir le plan</Link>
+        <Link to={PANEL_PATHS.casino}>Retenter sa chance au casino</Link>
       </p>
     </>
   );
