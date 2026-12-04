@@ -212,6 +212,22 @@ output {
   color: var(--muted);
 }
 
+.sound {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.sound button {
+  padding: 0 0.5rem;
+  font-size: 1rem;
+}
+
+.site-footer .sound__now {
+  color: var(--cyan);
+}
+
 .site-footer ul {
   display: flex;
   flex-wrap: wrap;

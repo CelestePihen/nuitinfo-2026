@@ -6,6 +6,8 @@ import { RealOrFutureGame } from '../../components/casino/RealOrFutureGame.tsx';
 import { SlotGame } from '../../components/casino/SlotGame.tsx';
 import { useWallet } from '../../components/casino/useWallet.ts';
 import { WheelGame } from '../../components/casino/WheelGame.tsx';
+import { sounds } from '../../lib/audio/sfx.ts';
+import { moodSound } from '../../lib/audio/triggers.ts';
 import { formatNet } from '../../lib/casino/bets.ts';
 import { LOAN, borrow, isBroke } from '../../lib/casino/wallet.ts';
 import { mascotBus } from '../../lib/mascot/bus.ts';
@@ -46,6 +48,8 @@ export function CasinoPage({ seed }: { readonly seed?: number }) {
 
   const say = useCallback((message: string, mood: Mood, net = 0) => {
     setBubble({ message, mood });
+    const sound = moodSound(mood);
+    if (sound) sounds.play(sound);
     if (net >= BIG_WIN)
       mascotBus.emit({ type: 'success', message: `${formatNet(net)} au casino.` });
   }, []);

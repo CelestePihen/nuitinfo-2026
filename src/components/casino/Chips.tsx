@@ -1,3 +1,4 @@
+import { sounds } from '../../lib/audio/sfx.ts';
 import { BET_CHIPS, addChip, chipPiles } from '../../lib/casino/bets.ts';
 
 /** The wallet drawn as piles of casino chips (100, 25, 5, 1). Decorative: the amount is written next to it. */
@@ -38,7 +39,10 @@ export function BetPicker({ bet, tokens, onChange, disabled = false }: BetPicker
             className={`chip-button chip--${chip}`}
             aria-label={`Ajouter ${chip} à la mise`}
             disabled={bet >= tokens}
-            onClick={() => onChange(addChip(bet, chip, tokens))}
+            onClick={() => {
+              sounds.play('chip');
+              onChange(addChip(bet, chip, tokens));
+            }}
           >
             {chip}
           </button>

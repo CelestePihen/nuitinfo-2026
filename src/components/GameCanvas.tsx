@@ -31,6 +31,8 @@ import {
 } from '../lib/game/game.ts';
 import { sceneObjects, zoneAt } from '../lib/game/places.ts';
 import type { GameState, LevelDef, Zone } from '../lib/game/types.ts';
+import { sounds } from '../lib/audio/sfx.ts';
+import { gameSound } from '../lib/audio/triggers.ts';
 import { mascotBus } from '../lib/mascot/bus.ts';
 import { MiniMap } from './MiniMap.tsx';
 
@@ -207,6 +209,8 @@ export function GameCanvas(props: GameCanvasProps) {
         previousInput: { ...previousInput, action: false },
         ...(view && { view }),
       });
+      const sound = gameSound(state, next.state);
+      if (sound) sounds.play(sound);
       state = next.state;
       previousInput = input;
       const nextTarget = inspectableBillboard(state.map, state.camera, objects);
@@ -214,7 +218,10 @@ export function GameCanvas(props: GameCanvasProps) {
         targetObject = nextTarget;
         setInspection(nextTarget);
       }
-      if (next.kiosk) latest.current.onKiosk?.(next.kiosk);
+      if (next.kiosk) {
+        sounds.play('select');
+        latest.current.onKiosk?.(next.kiosk);
+      }
       if (state.status !== 'playing') {
         latest.current.onEnd?.(state);
         void session?.end().catch(() => undefined);
