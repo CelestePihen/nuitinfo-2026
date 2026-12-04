@@ -23,6 +23,8 @@ describe('API', () => {
     const response = await app.inject({ method: 'GET', url: '/api/health' });
     expect(response.json()).toEqual({ status: 'ok' });
     expect(response.headers['content-security-policy']).toContain("default-src 'self'");
+    // The site is also served over plain http: assets must not be rewritten to https.
+    expect(response.headers['content-security-policy']).not.toContain('upgrade-insecure-requests');
     expect(response.headers['x-content-type-options']).toBe('nosniff');
     expect((await app.inject({ method: 'GET', url: '/api/rien' })).statusCode).toBe(404);
   });

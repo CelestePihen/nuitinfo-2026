@@ -43,6 +43,8 @@ export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
         fontSrc: ["'self'"],
         objectSrc: ["'none'"],
         frameAncestors: ["'none'"],
+        // Helmet adds it by default: it would rewrite assets to https and break the site served over plain http.
+        upgradeInsecureRequests: null,
       },
     },
     crossOriginEmbedderPolicy: false,
