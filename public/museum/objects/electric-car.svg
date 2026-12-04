@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="plinth" x2="0" y2="1">
+      <stop stop-color="#37495e"/><stop offset="1" stop-color="#172233"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="154" rx="62" ry="6" fill="#0c121d" opacity=".75"/>
+  <path d="M24 133h112v17l-13 8H38l-14-8z" fill="url(#plinth)" stroke="#718195" stroke-width="2"/>
+  <path d="m24 133 20-13h73l19 13-14 7H39z" fill="#384b5e" stroke="#91a2ae" stroke-width="2"/>
+  <path d="M46 146h68" fill="none" stroke="#7ee081" stroke-width="3"/>
+  <g>
+    <rect x="120" y="62" width="18" height="54" rx="3" fill="#384b5e" stroke="#91a2ae" stroke-width="2"/>
+    <path d="m132 70-7 11h6l-4 11 10-14h-6l4-8z" fill="#fffb96"/>
+    <path d="M120 98q-8 16-16 4" fill="none" stroke="#05ffa1" stroke-width="3"/>
+    <path d="M18 106V92l14-4 16-16h38l18 16 10 2v16z" fill="#7ee081" stroke="#1d3b22" stroke-width="3"/>
+    <path d="M52 76h14v12H40zm20 0h12l12 12H72z" fill="#cfefff"/>
+    <g fill="#1c2534" stroke="#cfd6de" stroke-width="3"><circle cx="40" cy="108" r="10"/><circle cx="92" cy="108" r="10"/></g>
+    <path d="M104 96h6" stroke="#fffb96" stroke-width="3"/>
+  </g>
+</svg>

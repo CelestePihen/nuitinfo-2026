@@ -1,0 +1,36 @@
+# Production stack on the VPS, driven by tools/deploy-vps.sh (see docs/DEPLOIEMENT.md).
+# The image is built from the tested commit by the deploy script, never from the VPS checkout.
+name: nuitinfo-2026
+services:
+  app:
+    image: nuitinfo-2026-app:latest
+    build:
+      context: .
+      target: runtime
+    restart: unless-stopped
+    init: true
+    env_file:
+      - path: .env.prod
+        required: true
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      DATA_DIR: /data
+    ports:
+      - '${PUBLIC_PORT:-8080}:3000'
+    volumes:
+      - prod_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/api/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  prod_data:

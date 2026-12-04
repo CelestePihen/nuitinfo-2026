@@ -20,6 +20,7 @@ describe('collections des galeries', () => {
 
   it('retrouve l’illustration d’une œuvre exposée', () => {
     expect(artworkOf('2019-image-d-un-trou-noir')).toBe('/museum/objects/black-hole.svg');
-    expect(artworkOf('2018-rgpd')).toBeUndefined();
+    expect(artworkOf('2018-rgpd')).toBe('/museum/objects/data-shield.svg');
+    expect(artworkOf('2006-vaccin-contre-le-hpv')).toBeUndefined();
   });
 });

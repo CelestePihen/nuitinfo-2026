@@ -22,7 +22,7 @@ const renderRoom = (path: string) =>
 describe('fiches des expositions', () => {
   it('présente les pièces exposées de la salle et le retour au plan', () => {
     renderAt(<ExhibitionPage roomId="vivant" selection="" />);
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    expect(screen.getAllByRole('listitem')).toHaveLength(5);
     expect(screen.getByText('2040 · Projection')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Vaccins à ARN messager' })).toHaveAttribute(
       'href',
@@ -60,10 +60,19 @@ describe('fiches des expositions', () => {
     expect(screen.getByRole('heading', { name: 'CRISPR-Cas9' })).toBeInTheDocument();
   });
 
-  it('montre une plaque datée pour une œuvre sans illustration, jusqu’à la dernière', async () => {
+  it('montre une plaque datée pour une œuvre sans illustration', () => {
+    renderRoom('/salles/vivant#2036-eradication-de-la-polio');
+    expect(screen.getByText('2036', { selector: '.cartel__plaque' })).toBeInTheDocument();
+    expect(document.querySelector('.cartel__art img')).toBeNull();
+  });
+
+  it('s’arrête à la dernière œuvre de la salle, illustrée elle aussi', async () => {
     const user = userEvent.setup();
     renderRoom('/salles/vivant#2043-connectome-du-cerveau-humain');
-    expect(screen.getByText('2043', { selector: '.cartel__plaque' })).toBeInTheDocument();
+    expect(document.querySelector('.cartel__art img')).toHaveAttribute(
+      'src',
+      '/museum/objects/connectome.svg',
+    );
     expect(screen.queryByRole('link', { name: /→/ })).not.toBeInTheDocument();
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('heading', { name: /Connectome/ })).toBeInTheDocument();

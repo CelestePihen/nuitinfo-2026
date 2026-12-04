@@ -23,15 +23,18 @@ Tests, lint, build : voir [AGENTS.md](AGENTS.md#commandes-toutes-via-docker) ou 
 
 Tout le site est le jeu : on arrive sur le **pitch** (BD parlante, passable avec Échap, « Ne plus afficher »), puis
 directement dans le **hall** du musée en faux 3D. À l’ouest, un passage mène à six salles traversables. Approchez
-une pièce sur son socle, regardez-la et appuyez sur Espace pour ouvrir sa fiche.
+une pièce sur son socle, regardez-la et appuyez sur Espace pour ouvrir sa fiche. Chaque salle expose **cinq pièces
+d'époques différentes**, en U face à la porte et dans l'ordre chronologique de gauche à droite (par exemple Cosmos :
+robots sur Mars 2012 → trou noir 2019 → James Webb 2021 → base lunaire 2035 → cap sur Proxima 2045) : l'évolution
+de 2006 à 2046 se lit d'un coup d'œil.
 
-| Borne                   | Salle                                                         | Adresse                   | Contenu                                                                                                                    |
-| ----------------------- | ------------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Jaune (nord)            | Accueil                                                       | `/accueil`, `/classement` | Le concept, le classement, revoir le pitch                                                                                 |
-| Rose (est)              | Grand Casino du Temps                                         | `/casino`                 | « Réel ou futur ? » (défi CGI)                                                                                             |
-| Verte (sud)             | Réserves                                                      | `/dedale`, `/visite`      | Le labyrinthe chronométré (défi Lasergame)                                                                                 |
-| Passage (ouest)         | Galeries : Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | Les 5 salles du tableau : des pièces sur socle à examiner, 53 réussites de 2006 à 2046 + les archives de la Nuit de l'Info |
-| Écran (galerie sud-est) | Auditorium                                                    | `/auditorium`             | Projection du pitch (défi SI4P)                                                                                            |
+| Borne                   | Salle                                                         | Adresse                   | Contenu                                                                                                                                                        |
+| ----------------------- | ------------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jaune (nord)            | Accueil                                                       | `/accueil`, `/classement` | Le concept, le classement, revoir le pitch                                                                                                                     |
+| Rose (est)              | Grand Casino du Temps                                         | `/casino`                 | « Réel ou futur ? » (défi CGI)                                                                                                                                 |
+| Verte (sud)             | Réserves                                                      | `/dedale`, `/visite`      | Le labyrinthe chronométré (défi Lasergame)                                                                                                                     |
+| Passage (ouest)         | Galeries : Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | Les 5 salles du tableau : 5 pièces sur socle par salle, de la plus ancienne à la plus récente, 53 réussites de 2006 à 2046 + les archives de la Nuit de l'Info |
+| Écran (galerie sud-est) | Auditorium                                                    | `/auditorium`             | Projection du pitch (défi SI4P)                                                                                                                                |
 
 - **Modèle du musée** (`src/content/museum.ts`) : les 10 espaces du tableau de l'équipe (Hall du Voyageur, 5 salles,
   Grand Casino du Temps, Réserves, Auditorium, Salle perdue), leur rôle, leur défi et leur adresse.

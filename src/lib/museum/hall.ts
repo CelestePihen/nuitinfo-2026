@@ -3,7 +3,7 @@ import { ROOMS } from '../../content/rooms.ts';
 import type { Billboard } from '../engine/billboards.ts';
 import type { Camera } from '../engine/camera.ts';
 import { DEFAULT_PALETTE, type Palette } from '../engine/renderer.ts';
-import type { LevelDef } from '../game/types.ts';
+import type { LevelDef, Zone } from '../game/types.ts';
 import { hallDecor } from './decor.ts';
 import { PANEL_PATHS } from './panels.ts';
 import { cartel, HALL_FLOOR } from './wayfinding.ts';
@@ -21,14 +21,43 @@ const AUDITORIUM_ZONE = gallery(5, 'auditorium', 'Auditorium');
 
 const CASINO_ZONE = { id: 'casino', name: 'Grand Casino du Temps', x0: 11, y0: 3, x1: 15, y1: 6 };
 
-/** Works stand in a row in the middle of their gallery, 1.7 cells apart, a label in front. */
+/**
+ * Stand spots of a gallery, in visiting order: left wall, three along the back wall, right wall
+ * (a U facing the door). `across` runs from the visitor's left as they come in, `deep` from the
+ * door into the room. North galleries are entered facing north, south galleries facing south.
+ */
+export const STAND_SPOTS = [
+  { across: 0.7, deep: 0.45 },
+  { across: 1.3, deep: 1 },
+  { across: 2.5, deep: 1 },
+  { across: 3.7, deep: 1 },
+  { across: 4.3, deep: 0.45 },
+] as const;
+/** The back row stands this far from the back wall, in front of the room's corner models. */
+const BACK_ROW = 0.85;
+
+export function standSpots(zone: Zone, north: boolean, count: number): { x: number; y: number }[] {
+  const width = zone.x1 + 1 - zone.x0;
+  const depth = zone.y1 + 1 - zone.y0;
+  return STAND_SPOTS.slice(0, count).map(({ across, deep }) => {
+    const into = deep === 1 ? depth - BACK_ROW : depth * deep;
+    return north
+      ? { x: zone.x0 + across, y: zone.y1 + 1 - into }
+      : { x: zone.x0 + width - across, y: zone.y0 + into };
+  });
+}
+
+/** Five works per gallery, oldest on the left, a label standing in front of each one. */
 const works = GALLERY_ZONES.flatMap((room, slot) => {
   const shown = EXHIBITIONS[room.id];
   const north = slot < 3;
+  const spots = standSpots(room, north, shown.length);
   return shown.map(({ invention, src }, position) => {
+    // A gallery never shows more works than it has spots (checked by the tests).
+    const { x, y } = spots[position] as { x: number; y: number };
     const work: Billboard = {
-      x: room.x0 + 2.5 + 1.7 * (position - (shown.length - 1) / 2),
-      y: north ? 12.5 : 21.5,
+      x,
+      y,
       src,
       height: 0.88,
       radius: 0.34,

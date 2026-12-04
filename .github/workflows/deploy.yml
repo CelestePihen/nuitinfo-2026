@@ -1,5 +1,5 @@
 # Deployment: only when the Toyota quality factory succeeded on main
-# (tests + green SonarCloud Quality Gate). Builds the image and pushes it to GHCR.
+# (tests + green SonarCloud Quality Gate). Pushes the image to GHCR, then deploys the commit on the VPS over SSH.
 name: Déploiement
 
 on:
@@ -61,17 +61,50 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
 
   deploy:
-    name: Mise en production
+    name: Mise en production (VPS)
     needs: image
-    # Enable by creating the repository variable DEPLOY_ENABLED=true once the host is configured.
-    if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     environment: production
+    concurrency:
+      group: deploy-vps
+      cancel-in-progress: false
     steps:
-      - name: Déployer l'image
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Déployer le commit vérifié par SSH
+        shell: bash
         env:
-          IMAGE_DIGEST: ${{ needs.image.outputs.digest }}
+          DEPLOY_SHA: ${{ github.sha }}
+          VPS_HOST: ${{ vars.VPS_HOST }}
+          VPS_USER: ${{ vars.VPS_USER }}
+          VPS_PORT: ${{ vars.VPS_PORT || '22' }}
+          VPS_PATH: ${{ vars.VPS_PATH }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: |
-          echo "Image to deploy: ghcr.io/${GITHUB_REPOSITORY}@${IMAGE_DIGEST}"
-          echo "::warning::Step to complete once the host is known (webhook, CLI or SSH) — see docs/TASKS.md"
+          set -euo pipefail
+          for setting in VPS_HOST VPS_USER VPS_PORT VPS_PATH SSH_PRIVATE_KEY SSH_KNOWN_HOSTS; do
+            if [[ -z "${!setting}" ]]; then
+              printf 'Configuration de production manquante : %s\n' "$setting" >&2
+              exit 1
+            fi
+          done
+          [[ "$VPS_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.:-]*$ ]]
+          [[ "$VPS_USER" =~ ^[a-zA-Z_][a-zA-Z0-9_.-]*$ ]]
+          [[ "$VPS_PORT" =~ ^[0-9]+$ ]]
+          [[ "$VPS_PATH" == /* ]]
+
+          umask 077
+          ssh_dir=$(mktemp -d "$RUNNER_TEMP/deploy-ssh.XXXXXX")
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          remote_command=$(python3 -c 'import os, shlex; print(shlex.join(["bash", "-s", "--", os.environ["DEPLOY_SHA"], os.environ["VPS_PATH"]]))')
+          unset SSH_PRIVATE_KEY SSH_KNOWN_HOSTS
+          ssh -T -i "$ssh_dir/key" -p "$VPS_PORT" -l "$VPS_USER" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o "UserKnownHostsFile=$ssh_dir/known_hosts" \
+            -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
+            -- "$VPS_HOST" "$remote_command" < tools/deploy-vps.sh
