@@ -39,12 +39,13 @@ src/
   lib/          PURE, tested business logic, shared by client and server
     engine/     pseudo-3D engine: map, raycaster, camera, input, renderer
     game/       maze rules: doors with effects, sequences, timer, levels, pathfinding
-    casino/     "Past or Future?" (CGI challenge)
+    casino/     "Réel ou futur ?" (CGI challenge)
     mascot/     Mnémo brain, preferences and event bus (CESI challenge)
     museum/     hall (map, kiosks, zones) and URL-driven windows
     pitch/      pitch script (SI4P challenge), length, "Ne plus afficher" preference
     leaderboard/ score validation (shared by client and server)
-  content/      museum texts and data (inventions.json, rooms), kept apart from code
+  content/      museum data, kept apart from code: model of the 10 spaces (museum.ts), rooms,
+                inventions.json, editions.json (Nuit de l'Info subjects), tours, pitch
   server/       Fastify API (routes/, SQLite store, Gemini client, config)
   test/         test utilities
 tests/e2e/      end-to-end tests (coming)

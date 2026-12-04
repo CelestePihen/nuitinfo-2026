@@ -4,20 +4,22 @@
 
 Statuts : 🔲 à faire · 🔄 en cours · ✅ fait
 
-| Tâche                                                                            | Défi              | Qui                   | Statut |
-| -------------------------------------------------------------------------------- | ----------------- | --------------------- | ------ |
-| Base du projet, Docker, CI, docs                                                 | Toyota            |                       | ✅     |
-| Coller le fichier d'appel Toyota + désactiver l'Automatic Analysis SonarCloud    | Toyota            | propriétaire du dépôt | 🔲     |
-| Ruleset sur `main` (PR + checks obligatoires)                                    | Toyota            | propriétaire du dépôt | 🔲     |
-| Choisir les inventions retenues (colonne « Retenu ? » du tableau)                | National          |                       | 🔲     |
-| Textures / sprites des salles dans le moteur                                     | Lasergame         |                       | 🔲     |
-| Nouveaux niveaux, effets, séquences cachées                                      | Lasergame         |                       | 🔲     |
-| Sons libres de droits (portes, scanner, jetons)                                  | Lasergame / CGI   |                       | 🔲     |
-| Bots (pathfinding prêt) / vue visiteur / multijoueur                             | Lasergame (bonus) |                       | 🔲     |
-| Visuel de Mnémo (sprite pixel art) + aide des commandes (touche H)               | CESI              |                       | ✅     |
-| Easter eggs casino (sons, avatar croupier, mode aléatoire)                       | CGI               |                       | 🔲     |
-| Compléter mentions légales (hébergeur, contact)                                  | RGPD              |                       | 🔲     |
-| Hébergement + secrets de déploiement                                             | —                 |                       | 🔲     |
-| Pitch 170-180 s : cases SVG, voix off, sous-titres VTT (remplacer le provisoire) | SI4P              |                       | 🔄     |
-| Salles thématiques de la galerie (en travaux)                                    | National          |                       | 🔲     |
-| README : sections défis (lien du jeu, actions cachées, CESI)                     | Lasergame / CESI  |                       | ✅     |
+| Tâche                                                                                | Défi              | Qui                   | Statut |
+| ------------------------------------------------------------------------------------ | ----------------- | --------------------- | ------ |
+| Base du projet, Docker, CI, docs                                                     | Toyota            |                       | ✅     |
+| Coller le fichier d'appel Toyota + désactiver l'Automatic Analysis SonarCloud        | Toyota            | propriétaire du dépôt | 🔲     |
+| Ruleset sur `main` (PR + checks obligatoires)                                        | Toyota            | propriétaire du dépôt | 🔲     |
+| Choisir les inventions retenues (colonne « Retenu ? » du tableau, encore vide)       | National          |                       | 🔲     |
+| Textures / sprites des salles dans le moteur                                         | Lasergame         |                       | 🔲     |
+| Nouveaux niveaux, effets, séquences cachées                                          | Lasergame         |                       | 🔲     |
+| Sons libres de droits (portes, scanner, jetons)                                      | Lasergame / CGI   |                       | 🔲     |
+| Bots (pathfinding prêt) / vue visiteur / multijoueur                                 | Lasergame (bonus) |                       | 🔲     |
+| Visuel de Mnémo (sprite pixel art) + aide des commandes (touche H)                   | CESI              |                       | ✅     |
+| Easter eggs casino (sons, avatar croupier, mode aléatoire)                           | CGI               |                       | 🔲     |
+| Compléter mentions légales (hébergeur, contact)                                      | RGPD              |                       | 🔲     |
+| Hébergement + secrets de déploiement                                                 | —                 |                       | 🔲     |
+| Pitch 170-180 s : cases SVG, voix off, sous-titres VTT (remplacer le provisoire)     | SI4P              |                       | 🔄     |
+| Musée modélisé d'après le tableau : 5 salles de la galerie, auditorium, salle perdue | National          |                       | ✅     |
+| Corriger « Nb d'œuvres » du tableau (77 annoncées, 72 lignes réelles)                | National          |                       | 🔲     |
+| Roue des visites et cartes TCG du Grand Casino (tableau)                             | CGI               |                       | 🔲     |
+| README : sections défis (lien du jeu, actions cachées, CESI)                         | Lasergame / CESI  |                       | ✅     |

@@ -1,8 +1,8 @@
 import data from './inventions.json' with { type: 'json' };
 import type { RoomId } from './rooms.ts';
 
-/** real: happened; real-to-check: recent, verify before use; projection: memory from the future (2027+). */
-export type InventionStatus = 'real' | 'real-to-check' | 'projection';
+/** real: already happened (2006-2026); projection: memory from the future (2027+). */
+export type InventionStatus = 'real' | 'projection';
 
 export interface Invention {
   readonly id: string;

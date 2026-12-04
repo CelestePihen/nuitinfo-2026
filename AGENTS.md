@@ -39,12 +39,13 @@ src/
   lib/          logique métier PURE et testée, partagée client/serveur
     engine/     moteur faux 3D : carte, raycaster, caméra, entrées, rendu
     game/       règles du labyrinthe : portes à effets, séquences, chrono, niveaux, pathfinding
-    casino/     « Vrai ou Futur ? » (défi CGI)
+    casino/     « Réel ou futur ? » (défi CGI)
     mascot/     cerveau, préférences et bus de Mnémo (défi CESI)
     museum/     hall (carte, bornes, zones) et fenêtres pilotées par l'URL
     pitch/      script du pitch (défi SI4P), durée, préférence « Ne plus afficher »
     leaderboard/ validation des scores (partagée client/serveur)
-  content/      textes et données du musée (inventions.json, salles), séparés du code
+  content/      données du musée, séparées du code : modèle des 10 espaces (museum.ts), salles,
+                inventions.json, editions.json (sujets de la Nuit de l'Info), visites, pitch
   server/       API Fastify (routes/, store SQLite, client Gemini, config)
   test/         utilitaires de test
 tests/e2e/      tests de bout en bout (à venir)

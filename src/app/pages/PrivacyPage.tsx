@@ -26,8 +26,8 @@ export function PrivacyPage() {
       </ul>
       <h3>Intelligence artificielle</h3>
       <p>
-        Le croupier du Casino du Temps utilise l’API Gemini (Google). Seul le texte de la carte du
-        musée est envoyé : aucune donnée te concernant n’est transmise.
+        Le croupier du Grand Casino du Temps utilise l’API Gemini (Google). Seul le texte de la
+        carte du musée est envoyé : aucune donnée te concernant n’est transmise.
       </p>
       <h3>Tes droits</h3>
       <p>

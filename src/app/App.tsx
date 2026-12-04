@@ -7,13 +7,21 @@ import { Panel } from '../components/Panel.tsx';
 import { PitchIntro } from '../components/PitchIntro.tsx';
 import { TouchPad } from '../components/TouchPad.tsx';
 import { PITCH } from '../content/pitch.ts';
+import { ROOMS } from '../content/rooms.ts';
 import { RESERVES_LEVEL } from '../lib/game/levels.ts';
 import type { GameState, Zone } from '../lib/game/types.ts';
 import { mascotBus } from '../lib/mascot/bus.ts';
 import { HALL_LEVEL, HALL_PALETTE, HALL_RETURN_SPAWN } from '../lib/museum/hall.ts';
-import { PANEL_PATHS, isPanelId, panelForPath, type PanelId } from '../lib/museum/panels.ts';
+import {
+  PANEL_PATHS,
+  isPanelId,
+  isRoomPanel,
+  panelForPath,
+  type PanelId,
+} from '../lib/museum/panels.ts';
 import { loadSkipPitch } from '../lib/pitch/pitch.ts';
 import { browserStorage } from '../lib/storage.ts';
+import { AuditoriumPage } from './pages/AuditoriumPage.tsx';
 import { CasinoPage } from './pages/CasinoPage.tsx';
 import { DedalePage, type DedalePageProps, type DedalePhase } from './pages/DedalePage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
@@ -21,16 +29,19 @@ import { LegalPage } from './pages/LegalPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import { PlanPage } from './pages/PlanPage.tsx';
 import { PrivacyPage } from './pages/PrivacyPage.tsx';
+import { RoomPage } from './pages/RoomPage.tsx';
 
-const PANEL_TITLES: Readonly<Record<PanelId, string>> = {
+const PANEL_TITLES = {
   accueil: 'Accueil',
-  casino: 'Casino du Temps',
+  casino: 'Grand Casino du Temps',
   dedale: 'Réserves',
+  auditorium: 'Auditorium',
   plan: 'Plan du musée',
   mentions: 'Mentions légales',
   confidentialite: 'Confidentialité',
-  introuvable: 'Rien ne va plus',
-};
+  introuvable: 'Salle perdue',
+  ...Object.fromEntries(ROOMS.map((room) => [room.id, room.name])),
+} as Readonly<Record<PanelId, string>>;
 
 /** Typing in a field must not trigger the museum shortcuts. */
 function isTyping(target: EventTarget | null): boolean {
@@ -54,6 +65,7 @@ interface PanelContentProps {
 
 /** One page per panel (one route = one file in app/pages). */
 function PanelContent({ panel, dedale, onReplayPitch }: PanelContentProps) {
+  if (isRoomPanel(panel)) return <RoomPage roomId={panel} />;
   switch (panel) {
     case 'accueil':
       return <HomePage onReplayPitch={onReplayPitch} />;
@@ -61,6 +73,8 @@ function PanelContent({ panel, dedale, onReplayPitch }: PanelContentProps) {
       return <CasinoPage />;
     case 'dedale':
       return <DedalePage {...dedale} />;
+    case 'auditorium':
+      return <AuditoriumPage onReplayPitch={onReplayPitch} />;
     case 'plan':
       return <PlanPage />;
     case 'mentions':

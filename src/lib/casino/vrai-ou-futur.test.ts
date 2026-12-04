@@ -15,7 +15,7 @@ import {
 const PAST: Invention = {
   id: 'p',
   year: 2012,
-  roomId: 'espace',
+  roomId: 'cosmos',
   title: 'Passé',
   description: '',
   status: 'real',
@@ -23,7 +23,7 @@ const PAST: Invention = {
 const FUTURE: Invention = {
   id: 'f',
   year: 2040,
-  roomId: 'espace',
+  roomId: 'cosmos',
   title: 'Futur',
   description: '',
   status: 'projection',

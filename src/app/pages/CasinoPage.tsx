@@ -18,7 +18,7 @@ function newTable(seed?: number): CasinoState {
   return drawCard(createCasino(INVENTIONS, createRng(seed ?? randomSeed())));
 }
 
-/** Time Casino: "Past or Future?" with an AI dealer (CGI challenge). Play tokens only. */
+/** Grand Time Casino: "Real or Future?" with an AI dealer (CGI challenge). Play tokens only. */
 export function CasinoPage({ seed }: { readonly seed?: number }) {
   const [casino, setCasino] = useState<CasinoState>(() => newTable(seed));
   const [bet, setBet] = useState(10);
@@ -77,7 +77,7 @@ export function CasinoPage({ seed }: { readonly seed?: number }) {
           <p className="casino-card__room">{getRoom(card.roomId)?.name}</p>
           <h3>{card.title}</h3>
           <p>{card.description}</p>
-          <p className="casino-card__question">Déjà arrivé, ou souvenir du futur ?</p>
+          <p className="casino-card__question">Réel ou futur ?</p>
           <div className="actions">
             <label htmlFor="mise">Mise</label>
             <input

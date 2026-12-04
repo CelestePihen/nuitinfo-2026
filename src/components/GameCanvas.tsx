@@ -12,6 +12,7 @@ import { renderFrame, type Palette } from '../lib/engine/renderer.ts';
 import {
   breakWall,
   createGame,
+  currentEra,
   isEffectActive,
   isTimed,
   openDoor,
@@ -201,6 +202,10 @@ export function GameCanvas(props: GameCanvasProps) {
           <div>
             <dt>Score</dt>
             <dd>{hud.state.score}</dd>
+          </div>
+          <div>
+            <dt>Époque</dt>
+            <dd>{currentEra(hud.state, level)}</dd>
           </div>
           <div>
             <dt>Portes</dt>
