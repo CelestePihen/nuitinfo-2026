@@ -59,9 +59,11 @@ Mars 2012 → black hole 2019 → James Webb 2021 → lunar base 2035 → toward
 | Scanner (destroys a cracked wall, −5 pts) | F                          | RT / RB     | F     |
 | Map / help / close a window               | M / H / Escape             | —           | —     |
 
-**VR mode**: open `/dedale` in Meta Quest Browser, select **Entrer**, then **Jouer en VR**. Look at
-your target, move with the left thumbstick and snap turn with the right thumbstick. The left trigger
-opens doors and the right trigger activates the scanner.
+**VR mode**: the whole museum can be visited in a headset. Open the site in Meta Quest Browser, then
+select **Visiter en VR** in the hall, or **Jouer en VR** once in the storerooms (`/dedale`,
+**Entrer**). Look at your target, move with the left thumbstick and snap turn with the right
+thumbstick. The left trigger examines the aimed work (its page opens outside the headset; start VR
+again after closing it) or opens doors; the right trigger activates the scanner.
 
 **Era doors** ("the museum storerooms" level): every door is a year and recalls a museum exhibit; the exit is 2046
 (the HUD shows the era). 2006: +20 points · 2012: inverted controls (hidden) · 2019: +15 points · 2026: speed boost ·
