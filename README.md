@@ -34,7 +34,7 @@ de 2006 à 2046 se lit d'un coup d'œil.
 | Rose (est)              | Grand Casino du Temps                                         | `/casino`                 | « Réel ou futur ? » (défi CGI)                                                                                                                                 |
 | Verte (sud)             | Réserves                                                      | `/dedale`, `/visite`      | Le labyrinthe chronométré (défi Lasergame)                                                                                                                     |
 | Passage (ouest)         | Galeries : Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | Les 5 salles du tableau : 5 pièces sur socle par salle, de la plus ancienne à la plus récente, 53 réussites de 2006 à 2046 + les archives de la Nuit de l'Info |
-| Écran (galerie sud-est) | Auditorium                                                    | `/auditorium`             | Projection du pitch (défi SI4P)                                                                                                                                |
+| Écran (galerie sud-est) | Auditorium                                                    | `/auditorium`, `/pitch`   | Projection du pitch (défi SI4P), et sa vidéo                                                                                                                   |
 
 - **Modèle du musée** (`src/content/museum.ts`) : les 10 espaces du tableau de l'équipe (Hall du Voyageur, 5 salles,
   Grand Casino du Temps, Réserves, Auditorium, Salle perdue), leur rôle, leur défi et leur adresse.
@@ -117,7 +117,8 @@ Le pitch (170-180 s) est l'intro du site : une **BD parlante** en deux planches 
 case. Le pitch passe en plein écran au lancement, reste toujours sous-titré, et peut être mis en pause ou passé à tout
 moment. Le son est un seul fichier, voix off et musique mélangées (`public/pitch/voix.mp3`, 2:56) ; script et minutage
 dans `src/content/pitch.ts`, sous-titres dans `public/pitch/voix.vtt` (un test vérifie qu'ils restent identiques). On peut
-le revoir à l'**Auditorium** (borne argentée, `/auditorium`).
+le revoir à l'**Auditorium** (borne argentée, `/auditorium`), ou le regarder en vidéo à `/pitch`
+(`public/videos/pitch.mp4`, H.264, sous-titres incrustés).
 
 ## Défi Toyota — qualité
 

@@ -35,7 +35,7 @@ Mars 2012 → black hole 2019 → James Webb 2021 → lunar base 2035 → toward
 | Pink (east)                 | Grand Time Casino                                             | `/casino`                 | "Réel ou futur ?" (CGI challenge)                                                                                                               |
 | Green (south)               | Storerooms                                                    | `/dedale`, `/visite`      | The timed maze (Lasergame challenge)                                                                                                            |
 | Passage (west)              | Galleries: Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | The 5 rooms of the spreadsheet: 5 pedestal exhibits per room, oldest to newest, 53 achievements from 2006 to 2046 + the Nuit de l'Info archives |
-| Screen (south-east gallery) | Auditorium                                                    | `/auditorium`             | Pitch screening (SI4P challenge)                                                                                                                |
+| Screen (south-east gallery) | Auditorium                                                    | `/auditorium`, `/pitch`   | Pitch screening (SI4P challenge), and its video                                                                                                 |
 
 - **Museum model** (`src/content/museum.ts`): the 10 spaces of the team spreadsheet (Traveller's Hall, 5 rooms,
   Grand Time Casino, Storerooms, Auditorium, Lost room), their role, challenge and URL.
@@ -117,7 +117,7 @@ with a voice-over and WebVTT captions. A camera shows each whole page, then glid
 full screen when it starts, is always captioned, and can be paused or skipped at any time. The sound is one file, voice-over
 and music mixed together (`public/pitch/voix.mp3`, 2:56); script and timing in `src/content/pitch.ts`, captions in
 `public/pitch/voix.vtt` (a test checks they stay identical). It can be replayed at the **Auditorium** (silver kiosk,
-`/auditorium`).
+`/auditorium`), or watched as a video at `/pitch` (`public/videos/pitch.mp4`, H.264, burned-in captions).
 
 ## Toyota challenge — quality
 

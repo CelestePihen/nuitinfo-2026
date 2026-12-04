@@ -30,6 +30,7 @@ import { ExhibitionPage } from './pages/ExhibitionPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { LegalPage } from './pages/LegalPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
+import { PitchVideoPage } from './pages/PitchVideoPage.tsx';
 import { PlanPage } from './pages/PlanPage.tsx';
 import { PrivacyPage } from './pages/PrivacyPage.tsx';
 import { RoomPage } from './pages/RoomPage.tsx';
@@ -39,6 +40,7 @@ const PANEL_TITLES = {
   casino: 'Grand Casino du Temps',
   dedale: 'Réserves',
   auditorium: 'Auditorium',
+  pitch: 'Le pitch en vidéo',
   plan: 'Plan du musée',
   mentions: 'Mentions légales',
   confidentialite: 'Confidentialité',
@@ -92,6 +94,8 @@ function PanelContent({ panel, dedale, onReplayPitch, selection }: PanelContentP
       return <DedalePage {...dedale} />;
     case 'auditorium':
       return <AuditoriumPage onReplayPitch={onReplayPitch} />;
+    case 'pitch':
+      return <PitchVideoPage />;
     case 'plan':
       return <PlanPage />;
     case 'mentions':

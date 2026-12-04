@@ -1,3 +1,6 @@
+import { Link } from 'react-router';
+import { PANEL_PATHS } from '../../lib/museum/panels.ts';
+
 /** Auditorium (SI4P challenge): screening of the team's pitch, a talking comic with captions. */
 export function AuditoriumPage({ onReplayPitch }: { readonly onReplayPitch: () => void }) {
   return (
@@ -9,6 +12,7 @@ export function AuditoriumPage({ onReplayPitch }: { readonly onReplayPitch: () =
         <button type="button" onClick={onReplayPitch}>
           Lancer la projection
         </button>
+        <Link to={PANEL_PATHS.pitch}>Voir le pitch en vidéo</Link>
       </p>
       <p>
         Musique : « Nocturne », de{' '}

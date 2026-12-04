@@ -9,6 +9,7 @@ export type PanelId =
   | 'casino'
   | 'dedale'
   | 'auditorium'
+  | 'pitch'
   | 'plan'
   | 'mentions'
   | 'confidentialite'
@@ -25,6 +26,7 @@ export const PANEL_PATHS: Readonly<Record<Exclude<PanelId, 'introuvable'>, strin
   casino: '/casino',
   dedale: '/dedale',
   auditorium: '/auditorium',
+  pitch: '/pitch',
   plan: '/plan',
   mentions: '/mentions-legales',
   confidentialite: '/confidentialite',

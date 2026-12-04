@@ -179,6 +179,13 @@ output {
   gap: 0.5rem;
 }
 
+.pitch-video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  background: #000;
+}
+
 /* ---------- Page frame: the stage fills the screen, the footer always sits at the bottom ---------- */
 .app {
   display: grid;

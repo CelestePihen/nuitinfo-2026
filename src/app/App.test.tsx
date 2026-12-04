@@ -34,6 +34,7 @@ describe('App', () => {
     ['/classement', 'Accueil'],
     ['/casino', 'Grand Casino du Temps'],
     ['/auditorium', 'Auditorium'],
+    ['/pitch', 'Le pitch en vidéo'],
     ['/salles/cosmos', 'Cosmos'],
     ['/salles/agora', 'L’Agora'],
     ['/dedale', 'Réserves'],
