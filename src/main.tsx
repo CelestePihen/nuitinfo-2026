@@ -1,6 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
+// Self-hosted font (bundled by Vite, OFL license): no third-party request (GDPR).
+import '@fontsource/vt323';
 import { App } from './app/App.tsx';
 import './styles.css';
 

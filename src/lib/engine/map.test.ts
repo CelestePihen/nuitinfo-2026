@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { clearCell, findCells, getCell, isSolid, parseLevel, setCell } from './map.ts';
 
-const ROWS = ['#####', '#P.a#', '#B.E#', '#####'];
+const ROWS = ['#####', '#P.a#', '#B.E#', '##3##'];
 
 describe('parseLevel', () => {
   it('lit les cases et le départ', () => {
@@ -12,6 +12,7 @@ describe('parseLevel', () => {
     expect(getCell(map, 3, 1)).toEqual({ kind: 'door', doorId: 'a' });
     expect(getCell(map, 1, 2).kind).toBe('breakable');
     expect(getCell(map, 3, 2).kind).toBe('exit');
+    expect(getCell(map, 2, 3)).toEqual({ kind: 'kiosk', kioskId: '3' });
   });
 
   it('rejette les cartes invalides', () => {
@@ -41,6 +42,7 @@ describe('cases', () => {
     expect(isSolid({ kind: 'wall' })).toBe(true);
     expect(isSolid({ kind: 'breakable' })).toBe(true);
     expect(isSolid({ kind: 'door', doorId: 'a' })).toBe(true);
+    expect(isSolid({ kind: 'kiosk', kioskId: '1' })).toBe(true);
     expect(isSolid({ kind: 'empty' })).toBe(false);
     expect(isSolid({ kind: 'exit' })).toBe(false);
   });

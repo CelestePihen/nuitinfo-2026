@@ -10,13 +10,14 @@ Responsable de traitement : équipe Unzip Me (contact : [À COMPLÉTER]). Héber
 | -------------------- | -------------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------- | -------------------------------- |
 | Classement du jeu    | pseudo, score, durée, nb de portes, date                             | Afficher le classement              | Consentement (envoi volontaire du formulaire)                                        | 30 jours (purge auto, `SCORE_RETENTION_DAYS`) | Public (pseudo + score)          |
 | Préférences de Mnémo | réglages (bavardage, réduit, coupé)                                  | Mémoriser le choix de l'utilisateur | Exemptée de consentement (préférence demandée par l'utilisateur, stockée localement) | Jusqu'à effacement par l'utilisateur          | Aucun (reste dans le navigateur) |
+| Préférence du pitch  | choix « Ne plus afficher » (`musee2046.pitch.v1`)                    | Ne plus rejouer l'intro             | Exemptée de consentement (choix explicite de l'utilisateur, stocké localement)       | Jusqu'à effacement par l'utilisateur          | Aucun (reste dans le navigateur) |
 | Limitation de débit  | adresse IP                                                           | Sécurité (anti-abus)                | Intérêt légitime                                                                     | Quelques minutes, en mémoire                  | Aucun                            |
 | Croupier IA          | **aucune donnée personnelle** (texte des cartes du musée uniquement) | Indices du jeu                      | —                                                                                    | —                                             | Google (API Gemini)              |
 
 ## Checklist (à respecter par tout le monde, humains et agents)
 
 - [x] Aucun cookie, aucun traceur, aucune mesure d'audience → pas de bandeau de consentement nécessaire.
-- [x] Aucune ressource tierce chargée par le navigateur (polices système, pas de CDN, pas d'embed YouTube/Google).
+- [x] Aucune ressource tierce chargée par le navigateur (police VT323 auto-hébergée via npm et servie par le site, pas de CDN, pas d'embed YouTube/Google).
 - [x] CSP stricte (`default-src 'self'`) : bloque tout appel tiers oublié.
 - [x] Logs serveur sans IP ni en-têtes.
 - [x] Pseudo validé (3-16 caractères), invitation à ne pas utiliser son vrai nom.
@@ -27,7 +28,7 @@ Responsable de traitement : équipe Unzip Me (contact : [À COMPLÉTER]). Héber
 - [ ] Hébergement dans l'UE (à confirmer avec l'hébergeur choisi).
 - [ ] Vérifier les conditions de l'API Gemini utilisées (offre payante ou gratuite : usage des données par Google)
       et le mentionner dans la politique de confidentialité si besoin.
-- [ ] Vidéo du pitch : auto-hébergée ou lien simple (pas d'iframe tierce sans consentement).
+- [x] Pitch : cases SVG, voix off et sous-titres auto-hébergés dans `public/pitch/` (pas d'iframe tierce).
 
 ## Avant d'ajouter quoi que ce soit
 
