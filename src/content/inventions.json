@@ -1,641 +1,425 @@
 [
   {
-    "id": "2006-lancement-de-twitter",
+    "id": "2006-vaccin-contre-le-hpv",
     "year": 2006,
-    "roomId": "ia",
-    "title": "Lancement de Twitter",
-    "description": "Naissance du microblogging et des réseaux sociaux en temps réel.",
+    "roomId": "vivant",
+    "title": "Vaccin contre le HPV",
+    "description": "1er vaccin contre un virus causant des cancers.",
     "status": "real"
   },
   {
-    "id": "2006-amazon-web-services-s3-ec2",
-    "year": 2006,
-    "roomId": "ia",
-    "title": "Amazon Web Services (S3 / EC2)",
-    "description": "Le cloud computing devient un service accessible à tous.",
-    "status": "real"
-  },
-  {
-    "id": "2006-vaccin-contre-le-papillomavirus-hpv",
-    "year": 2006,
-    "roomId": "sante",
-    "title": "Vaccin contre le papillomavirus (HPV)",
-    "description": "Premier vaccin contre un virus à l'origine de cancers du col de l'utérus.",
-    "status": "real"
-  },
-  {
-    "id": "2007-lancement-de-l-iphone",
+    "id": "2007-l-iphone",
     "year": 2007,
-    "roomId": "ia",
-    "title": "Lancement de l'iPhone",
-    "description": "Le smartphone tactile met Internet dans la poche de milliards de personnes.",
+    "roomId": "intelligences",
+    "title": "L'iPhone",
+    "description": "Internet dans la poche de milliards de personnes.",
     "status": "real"
   },
   {
-    "id": "2008-livre-blanc-du-bitcoin",
-    "year": 2008,
-    "roomId": "ia",
-    "title": "Livre blanc du Bitcoin",
-    "description": "Naissance de la blockchain et de la finance décentralisée.",
-    "status": "real"
-  },
-  {
-    "id": "2008-mise-en-service-du-lhc-cern",
-    "year": 2008,
-    "roomId": "science",
-    "title": "Mise en service du LHC (CERN)",
-    "description": "Le plus grand accélérateur de particules démarre ses premiers faisceaux.",
-    "status": "real"
-  },
-  {
-    "id": "2009-telescope-spatial-kepler",
+    "id": "2009-telescope-kepler",
     "year": 2009,
-    "roomId": "espace",
-    "title": "Télescope spatial Kepler",
-    "description": "Découverte de milliers d'exoplanètes.",
+    "roomId": "cosmos",
+    "title": "Télescope Kepler",
+    "description": "Des milliers d'exoplanètes découvertes.",
     "status": "real"
   },
   {
-    "id": "2010-premiere-cellule-a-genome-synthetique",
-    "year": 2010,
-    "roomId": "science",
-    "title": "Première cellule à génome synthétique",
-    "description": "Le génome d'une bactérie est conçu en laboratoire puis « démarré » dans une cellule.",
-    "status": "real"
-  },
-  {
-    "id": "2011-watson-ibm-gagne-a-jeopardy",
-    "year": 2011,
-    "roomId": "ia",
-    "title": "Watson (IBM) gagne à Jeopardy!",
-    "description": "Une IA bat des champions humains sur du langage naturel.",
-    "status": "real"
-  },
-  {
-    "id": "2012-curiosity-se-pose-sur-mars",
+    "id": "2012-boson-de-higgs-lhc",
     "year": 2012,
-    "roomId": "espace",
-    "title": "Curiosity se pose sur Mars",
-    "description": "Un laboratoire mobile explore le cratère Gale.",
-    "status": "real"
-  },
-  {
-    "id": "2012-alexnet",
-    "year": 2012,
-    "roomId": "ia",
-    "title": "AlexNet",
-    "description": "Le deep learning prend son envol en vision par ordinateur.",
-    "status": "real"
-  },
-  {
-    "id": "2012-decouverte-du-boson-de-higgs",
-    "year": 2012,
-    "roomId": "science",
-    "title": "Découverte du boson de Higgs",
-    "description": "Confirmation au CERN d'une pièce maîtresse du modèle standard.",
+    "roomId": "cosmos",
+    "title": "Boson de Higgs (LHC)",
+    "description": "Le LHC du CERN confirme une pièce maîtresse du modèle standard.",
     "status": "real"
   },
   {
     "id": "2012-crispr-cas9",
     "year": 2012,
-    "roomId": "science",
+    "roomId": "vivant",
     "title": "CRISPR-Cas9",
-    "description": "L'édition du génome devient précise, simple et peu coûteuse.",
+    "description": "Éditer le génome ; 1res thérapies : Casgevy (2023), bébé soigné sur mesure (2025).",
     "status": "real"
   },
   {
-    "id": "2012-essor-de-la-mobilite-electrique",
+    "id": "2012-deep-learning",
     "year": 2012,
-    "roomId": "climat",
-    "title": "Essor de la mobilité électrique",
-    "description": "Tesla Model S et généralisation des voitures, bus et trains électriques.",
+    "roomId": "intelligences",
+    "title": "Deep learning",
+    "description": "AlexNet fait voir les machines ; les GAN génèrent des images (2014).",
     "status": "real"
   },
   {
-    "id": "2013-voyager-1-quitte-l-heliosphere",
-    "year": 2013,
-    "roomId": "espace",
-    "title": "Voyager 1 quitte l'héliosphère",
-    "description": "Un objet humain atteint l'espace interstellaire.",
+    "id": "2012-mobilite-electrique",
+    "year": 2012,
+    "roomId": "planete",
+    "title": "Mobilité électrique",
+    "description": "Voitures, bus et trains électriques se généralisent.",
     "status": "real"
   },
   {
-    "id": "2014-philae-se-pose-sur-une-comete",
+    "id": "2012-robots-sur-mars",
+    "year": 2012,
+    "roomId": "cosmos",
+    "title": "Robots sur Mars",
+    "description": "Curiosity explore le cratère Gale ; Ingenuity réussit le 1er vol motorisé (2021).",
+    "status": "real"
+  },
+  {
+    "id": "2014-philae-sur-une-comete",
     "year": 2014,
-    "roomId": "espace",
-    "title": "Philae se pose sur une comète",
-    "description": "Mission Rosetta (ESA) : premier atterrissage sur un noyau cométaire.",
+    "roomId": "cosmos",
+    "title": "Philae sur une comète",
+    "description": "1er atterrissage sur un noyau cométaire (mission Rosetta).",
     "status": "real"
   },
   {
-    "id": "2014-reseaux-antagonistes-generatifs-gan",
-    "year": 2014,
-    "roomId": "ia",
-    "title": "Réseaux antagonistes génératifs (GAN)",
-    "description": "Les IA apprennent à générer des images.",
-    "status": "real"
-  },
-  {
-    "id": "2014-l-inde-certifiee-libre-de-polio",
-    "year": 2014,
-    "roomId": "sante",
-    "title": "L'Inde certifiée libre de polio",
-    "description": "Réussite « invisible » : des millions d'enfants protégés.",
-    "status": "real"
-  },
-  {
-    "id": "2015-atterrissage-d-un-booster-reutilisable",
+    "id": "2015-accord-de-paris",
     "year": 2015,
-    "roomId": "espace",
-    "title": "Atterrissage d'un booster réutilisable",
-    "description": "SpaceX fait chuter le coût d'accès à l'espace.",
+    "roomId": "planete",
+    "title": "Accord de Paris",
+    "description": "1er accord climatique universel.",
+    "status": "real"
+  },
+  {
+    "id": "2015-fusees-reutilisables",
+    "year": 2015,
+    "roomId": "cosmos",
+    "title": "Fusées réutilisables",
+    "description": "Booster récupéré (2015), Crew Dragon habité (2020), Starship rattrapé (2024).",
     "status": "real"
   },
   {
     "id": "2015-new-horizons-survole-pluton",
     "year": 2015,
-    "roomId": "espace",
+    "roomId": "cosmos",
     "title": "New Horizons survole Pluton",
     "description": "Premières images détaillées de la planète naine.",
     "status": "real"
   },
   {
-    "id": "2015-accord-de-paris-sur-le-climat",
+    "id": "2015-objectifs-de-developpement-durable",
     "year": 2015,
-    "roomId": "societe",
-    "title": "Accord de Paris sur le climat",
-    "description": "Premier accord climatique universel.",
-    "status": "real"
-  },
-  {
-    "id": "2015-objectifs-de-developpement-durable-odd",
-    "year": 2015,
-    "roomId": "societe",
-    "title": "Objectifs de développement durable (ODD)",
+    "roomId": "agora",
+    "title": "Objectifs de développement durable",
     "description": "17 objectifs adoptés par l'ONU pour 2030.",
     "status": "real"
   },
   {
     "id": "2016-alphago-bat-lee-sedol",
     "year": 2016,
-    "roomId": "ia",
+    "roomId": "intelligences",
     "title": "AlphaGo bat Lee Sedol",
-    "description": "Une IA maîtrise le jeu de Go, réputé inaccessible aux machines.",
+    "description": "Une IA maîtrise le jeu de Go.",
     "status": "real"
   },
   {
-    "id": "2016-fin-de-l-epidemie-d-ebola-en-afrique-de-l-ouest",
+    "id": "2016-ondes-gravitationnelles",
     "year": 2016,
-    "roomId": "sante",
-    "title": "Fin de l'épidémie d'Ebola en Afrique de l'Ouest",
-    "description": "Mobilisation internationale, vaccin approuvé en 2019.",
+    "roomId": "cosmos",
+    "title": "Ondes gravitationnelles",
+    "description": "LIGO détecte la fusion de deux trous noirs.",
     "status": "real"
   },
   {
-    "id": "2016-ondes-gravitationnelles-annoncees",
-    "year": 2016,
-    "roomId": "science",
-    "title": "Ondes gravitationnelles annoncées",
-    "description": "Détection par LIGO d'une fusion de trous noirs (signal capté en 2015).",
-    "status": "real"
-  },
-  {
-    "id": "2017-architecture-transformer",
-    "year": 2017,
-    "roomId": "ia",
-    "title": "Architecture Transformer",
-    "description": "« Attention is all you need » : la base des LLM actuels.",
-    "status": "real"
-  },
-  {
-    "id": "2018-parker-solar-probe",
+    "id": "2018-rgpd",
     "year": 2018,
-    "roomId": "espace",
-    "title": "Parker Solar Probe",
-    "description": "Une sonde « touche » l'atmosphère du Soleil.",
+    "roomId": "agora",
+    "title": "RGPD",
+    "description": "Protection des données personnelles en Europe.",
     "status": "real"
   },
   {
-    "id": "2018-entree-en-vigueur-du-rgpd",
-    "year": 2018,
-    "roomId": "societe",
-    "title": "Entrée en vigueur du RGPD",
-    "description": "Protection des données personnelles à l'échelle européenne.",
-    "status": "real"
-  },
-  {
-    "id": "2019-chang-e-4-sur-la-face-cachee-de-la-lune",
+    "id": "2019-calcul-quantique",
     "year": 2019,
-    "roomId": "espace",
-    "title": "Chang'e 4 sur la face cachée de la Lune",
-    "description": "Premier atterrissage sur la face non visible depuis la Terre.",
+    "roomId": "intelligences",
+    "title": "Calcul quantique",
+    "description": "Suprématie annoncée (2019), puis correction d'erreurs avec Willow (2024).",
     "status": "real"
   },
   {
-    "id": "2019-suprematie-quantique-annoncee",
+    "id": "2019-image-d-un-trou-noir",
     "year": 2019,
-    "roomId": "ia",
-    "title": "Suprématie quantique annoncée",
-    "description": "Google Sycamore : un calcul hors de portée des supercalculateurs classiques.",
+    "roomId": "cosmos",
+    "title": "Image d'un trou noir",
+    "description": "L'Event Horizon Telescope photographie M87*.",
     "status": "real"
   },
   {
-    "id": "2019-vaccin-contre-ebola-approuve",
+    "id": "2019-la-lune-pour-tous",
     "year": 2019,
-    "roomId": "sante",
-    "title": "Vaccin contre Ebola approuvé",
-    "description": "Un vaccin efficace contre un virus longtemps incurable.",
+    "roomId": "cosmos",
+    "title": "La Lune pour tous",
+    "description": "Chang'e 4 sur la face cachée, Chandrayaan-3 au pôle sud (2023).",
     "status": "real"
   },
   {
-    "id": "2019-premiere-image-d-un-trou-noir",
+    "id": "2019-victoire-sur-ebola",
     "year": 2019,
-    "roomId": "science",
-    "title": "Première image d'un trou noir",
-    "description": "Event Horizon Telescope : M87*.",
+    "roomId": "vivant",
+    "title": "Victoire sur Ebola",
+    "description": "Épidémie stoppée (2016) puis vaccin approuvé (2019).",
     "status": "real"
   },
   {
-    "id": "2020-premier-vol-habite-commercial-crew-dragon",
+    "id": "2020-alphafold",
     "year": 2020,
-    "roomId": "espace",
-    "title": "Premier vol habité commercial (Crew Dragon)",
-    "description": "Le secteur privé transporte des astronautes vers l'ISS.",
+    "roomId": "intelligences",
+    "title": "AlphaFold",
+    "description": "L'IA prédit la forme des protéines ; prix Nobel de chimie 2024.",
     "status": "real"
   },
   {
-    "id": "2020-alphafold-2",
+    "id": "2020-solaire-record",
     "year": 2020,
-    "roomId": "ia",
-    "title": "AlphaFold 2",
-    "description": "L'IA prédit la structure 3D des protéines.",
-    "status": "real"
-  },
-  {
-    "id": "2020-gpt-3",
-    "year": 2020,
-    "roomId": "ia",
-    "title": "GPT-3",
-    "description": "Les grands modèles de langage deviennent spectaculaires.",
+    "roomId": "planete",
+    "title": "Solaire record",
+    "description": "L'électricité la moins chère de l'histoire (AIE).",
     "status": "real"
   },
   {
     "id": "2020-vaccins-a-arn-messager",
     "year": 2020,
-    "roomId": "sante",
+    "roomId": "vivant",
     "title": "Vaccins à ARN messager",
     "description": "Développés en moins d'un an contre la COVID-19.",
     "status": "real"
   },
   {
-    "id": "2020-solaire-electricite-la-moins-chere-de-l-histoire",
-    "year": 2020,
-    "roomId": "climat",
-    "title": "Solaire : électricité la moins chère de l'histoire",
-    "description": "Constat de l'Agence internationale de l'énergie.",
-    "status": "real"
-  },
-  {
-    "id": "2021-ingenuity-vole-sur-mars",
+    "id": "2021-telescope-james-webb",
     "year": 2021,
-    "roomId": "espace",
-    "title": "Ingenuity vole sur Mars",
-    "description": "Premier vol motorisé sur une autre planète.",
-    "status": "real"
-  },
-  {
-    "id": "2021-lancement-du-telescope-james-webb",
-    "year": 2021,
-    "roomId": "espace",
-    "title": "Lancement du télescope James Webb",
+    "roomId": "cosmos",
+    "title": "Télescope James Webb",
     "description": "Observation de l'univers primitif.",
+    "status": "real"
+  },
+  {
+    "id": "2022-fusion-gain-net-d-energie",
+    "year": 2022,
+    "roomId": "planete",
+    "title": "Fusion : gain net d'énergie",
+    "description": "Le NIF produit plus d'énergie que celle des lasers.",
+    "status": "real"
+  },
+  {
+    "id": "2022-ia-generative",
+    "year": 2022,
+    "roomId": "intelligences",
+    "title": "IA générative",
+    "description": "Du Transformer (2017) à ChatGPT : l'IA arrive chez tout le monde.",
     "status": "real"
   },
   {
     "id": "2022-mission-dart",
     "year": 2022,
-    "roomId": "espace",
+    "roomId": "cosmos",
     "title": "Mission DART",
-    "description": "Premier test de déviation d'un astéroïde.",
+    "description": "1er test de déviation d'un astéroïde.",
     "status": "real"
   },
   {
-    "id": "2022-lancement-de-chatgpt",
+    "id": "2022-proteger-30-de-la-planete",
     "year": 2022,
-    "roomId": "ia",
-    "title": "Lancement de ChatGPT",
-    "description": "L'IA générative arrive dans le grand public.",
+    "roomId": "planete",
+    "title": "Protéger 30 % de la planète",
+    "description": "Accord de Kunming-Montréal, puis traité de la haute mer (2023).",
     "status": "real"
   },
   {
-    "id": "2022-accord-de-kunming-montreal-sur-la-biodiversite",
-    "year": 2022,
-    "roomId": "societe",
-    "title": "Accord de Kunming-Montréal sur la biodiversité",
-    "description": "Objectif de protéger 30 % des terres et des mers d'ici 2030.",
-    "status": "real"
-  },
-  {
-    "id": "2022-gain-net-d-energie-en-fusion-nif",
-    "year": 2022,
-    "roomId": "climat",
-    "title": "Gain net d'énergie en fusion (NIF)",
-    "description": "Une réaction de fusion produit plus d'énergie que celle fournie par les lasers.",
-    "status": "real"
-  },
-  {
-    "id": "2023-chandrayaan-3-au-pole-sud-lunaire",
+    "id": "2023-vaccin-r21-contre-le-paludisme",
     "year": 2023,
-    "roomId": "espace",
-    "title": "Chandrayaan-3 au pôle sud lunaire",
-    "description": "L'Inde réussit un atterrissage au pôle sud de la Lune.",
+    "roomId": "vivant",
+    "title": "Vaccin R21 contre le paludisme",
+    "description": "Recommandé par l'OMS, protège surtout les enfants.",
     "status": "real"
   },
   {
-    "id": "2023-vaccin-r21-contre-le-paludisme-recommande-par-l-",
-    "year": 2023,
-    "roomId": "sante",
-    "title": "Vaccin R21 contre le paludisme recommandé par l'OMS",
-    "description": "Un outil majeur contre une maladie qui tue surtout des enfants.",
-    "status": "real"
-  },
-  {
-    "id": "2023-casgevy-premiere-therapie-crispr-approuvee",
-    "year": 2023,
-    "roomId": "sante",
-    "title": "Casgevy : première thérapie CRISPR approuvée",
-    "description": "Traitement de la drépanocytose et de la bêta-thalassémie.",
-    "status": "real"
-  },
-  {
-    "id": "2023-traite-de-la-haute-mer-bbnj",
-    "year": 2023,
-    "roomId": "societe",
-    "title": "Traité de la haute mer (BBNJ)",
-    "description": "Accord pour protéger la biodiversité des océans internationaux.",
-    "status": "real"
-  },
-  {
-    "id": "2024-premier-rattrapage-d-un-booster-starship",
-    "year": 2024,
-    "roomId": "espace",
-    "title": "Premier rattrapage d'un booster Starship",
-    "description": "Un lanceur géant récupéré par des bras mécaniques.",
-    "status": "real"
-  },
-  {
-    "id": "2024-prix-nobel-pour-l-ia",
-    "year": 2024,
-    "roomId": "ia",
-    "title": "Prix Nobel pour l'IA",
-    "description": "Physique (Hopfield, Hinton) et Chimie (AlphaFold : Hassabis, Jumper, Baker).",
-    "status": "real"
-  },
-  {
-    "id": "2024-puce-quantique-willow-google",
-    "year": 2024,
-    "roomId": "ia",
-    "title": "Puce quantique Willow (Google)",
-    "description": "Avancée majeure sur la correction d'erreurs quantiques.",
-    "status": "real"
-  },
-  {
-    "id": "2025-therapie-d-edition-genetique-sur-mesure-pour-un-",
-    "year": 2025,
-    "roomId": "sante",
-    "title": "Thérapie d'édition génétique sur mesure pour un nourrisson",
-    "description": "Premier traitement CRISPR personnalisé pour un bébé atteint d'une maladie rare.",
-    "status": "real-to-check"
-  },
-  {
-    "id": "2026-artemis-ii-equipage-autour-de-la-lune",
+    "id": "2026-artemis-ii",
     "year": 2026,
-    "roomId": "espace",
-    "title": "Artemis II : équipage autour de la Lune",
-    "description": "Premier vol habité lunaire depuis Apollo.",
-    "status": "real-to-check"
+    "roomId": "cosmos",
+    "title": "Artemis II",
+    "description": "Équipage autour de la Lune (avril 2026), 1er vol lunaire habité depuis Apollo.",
+    "status": "real"
   },
   {
-    "id": "2027-retour-d-humains-sur-la-lune-artemis-iii",
+    "id": "2027-agents-ia-personnels",
     "year": 2027,
-    "roomId": "espace",
-    "title": "Retour d'humains sur la Lune (Artemis III)",
-    "description": "Date visée, susceptible de glisser vers 2028.",
+    "roomId": "intelligences",
+    "title": "Agents IA personnels",
+    "description": "Assistants fiables qui agissent pour nous.",
     "status": "projection"
   },
   {
-    "id": "2027-agents-ia-personnels-fiables-et-multimodaux",
-    "year": 2027,
-    "roomId": "ia",
-    "title": "Agents IA personnels fiables et multimodaux",
-    "description": "Assistants capables d'agir à notre place (agenda, démarches, code).",
-    "status": "projection"
-  },
-  {
-    "id": "2028-vehicules-autonomes-de-niveau-4-dans-les-grandes",
-    "year": 2028,
-    "roomId": "ia",
-    "title": "Véhicules autonomes de niveau 4 dans les grandes villes",
-    "description": "Robotaxis et navettes sans conducteur, déjà en test.",
-    "status": "projection"
-  },
-  {
-    "id": "2029-passage-d-apophis-pres-de-la-terre",
+    "id": "2029-apophis-frole-la-terre",
     "year": 2029,
-    "roomId": "espace",
-    "title": "Passage d'Apophis près de la Terre",
-    "description": "Un astéroïde de 340 m frôle la Terre (13 avril 2029) et est étudié de près.",
+    "roomId": "cosmos",
+    "title": "Apophis frôle la Terre",
+    "description": "Un astéroïde de 340 m passe tout près et est étudié (13 avril 2029).",
     "status": "projection"
   },
   {
-    "id": "2030-station-spatiale-commerciale",
+    "id": "2030-faim-zero",
     "year": 2030,
-    "roomId": "espace",
-    "title": "Station spatiale commerciale",
-    "description": "Remplacement de l'ISS, désorbitée vers 2030.",
-    "status": "projection"
-  },
-  {
-    "id": "2030-ia-qui-accelere-la-recherche-scientifique",
-    "year": 2030,
-    "roomId": "ia",
-    "title": "IA qui accélère la recherche scientifique",
-    "description": "Découverte de médicaments et de matériaux par des IA.",
-    "status": "projection"
-  },
-  {
-    "id": "2030-vaccin-a-arnm-personnalise-contre-le-cancer",
-    "year": 2030,
-    "roomId": "sante",
-    "title": "Vaccin à ARNm personnalisé contre le cancer",
-    "description": "Déjà en essais cliniques avancés.",
-    "status": "projection"
-  },
-  {
-    "id": "2030-faim-zero-odd-2",
-    "year": 2030,
-    "roomId": "societe",
-    "title": "« Faim zéro » (ODD 2)",
+    "roomId": "agora",
+    "title": "Faim zéro",
     "description": "Agriculture de précision et cultures résilientes.",
     "status": "projection"
   },
   {
-    "id": "2031-la-sonde-juice-atteint-jupiter",
-    "year": 2031,
-    "roomId": "espace",
-    "title": "La sonde JUICE atteint Jupiter",
-    "description": "Étude des lunes glacées Ganymède, Callisto et Europe.",
+    "id": "2030-ia-chercheuse",
+    "year": 2030,
+    "roomId": "intelligences",
+    "title": "IA chercheuse",
+    "description": "Découverte de médicaments et de matériaux par des IA.",
     "status": "projection"
   },
   {
-    "id": "2032-ordinateur-quantique-tolerant-aux-erreurs",
+    "id": "2030-vaccin-arnm-contre-le-cancer",
+    "year": 2030,
+    "roomId": "vivant",
+    "title": "Vaccin ARNm contre le cancer",
+    "description": "Vaccins personnalisés, déjà en essais cliniques.",
+    "status": "projection"
+  },
+  {
+    "id": "2032-ordinateur-quantique-fiable",
     "year": 2032,
-    "roomId": "ia",
-    "title": "Ordinateur quantique tolérant aux erreurs",
+    "roomId": "intelligences",
+    "title": "Ordinateur quantique fiable",
     "description": "Utile à grande échelle (chimie, optimisation).",
     "status": "projection"
   },
   {
-    "id": "2033-tourisme-spatial-accessible",
+    "id": "2033-tourisme-orbital",
     "year": 2033,
-    "roomId": "espace",
-    "title": "Tourisme spatial accessible",
-    "description": "Vols orbitaux et hôtels spatiaux commerciaux.",
+    "roomId": "cosmos",
+    "title": "Tourisme orbital",
+    "description": "Stations spatiales commerciales et hôtels en orbite.",
     "status": "projection"
   },
   {
-    "id": "2034-dragonfly-sur-titan",
+    "id": "2034-lunes-glacees",
     "year": 2034,
-    "roomId": "espace",
-    "title": "Dragonfly sur Titan",
-    "description": "Un drone rotor explore la lune de Saturne.",
+    "roomId": "cosmos",
+    "title": "Lunes glacées",
+    "description": "JUICE étudie Jupiter (2031), Dragonfly vole sur Titan (2034).",
     "status": "projection"
   },
   {
     "id": "2035-base-lunaire-permanente",
     "year": 2035,
-    "roomId": "espace",
+    "roomId": "cosmos",
     "title": "Base lunaire permanente",
     "description": "Exploitation des ressources, banc d'essai avant Mars.",
     "status": "projection"
   },
   {
-    "id": "2035-traduction-universelle-instantanee",
+    "id": "2035-fusion-a-l-echelle-pilote",
     "year": 2035,
-    "roomId": "ia",
-    "title": "Traduction universelle instantanée",
-    "description": "Voix, texte et langue des signes dans toutes les langues.",
+    "roomId": "planete",
+    "title": "Fusion à l'échelle pilote",
+    "description": "ITER ou réacteurs privés.",
     "status": "projection"
   },
   {
     "id": "2035-medecine-genomique-pour-tous",
     "year": 2035,
-    "roomId": "sante",
+    "roomId": "vivant",
     "title": "Médecine génomique pour tous",
     "description": "Traitements adaptés au génome de chaque patient.",
     "status": "projection"
   },
   {
-    "id": "2035-fusion-nucleaire-a-l-echelle-pilote",
+    "id": "2035-traduction-universelle",
     "year": 2035,
-    "roomId": "climat",
-    "title": "Fusion nucléaire à l'échelle pilote",
-    "description": "ITER ou équivalents privés.",
+    "roomId": "intelligences",
+    "title": "Traduction universelle",
+    "description": "Voix, texte et langue des signes, instantanément.",
     "status": "projection"
   },
   {
     "id": "2036-eradication-de-la-polio",
     "year": 2036,
-    "roomId": "sante",
+    "roomId": "vivant",
     "title": "Éradication de la polio",
-    "description": "Objectif de l'initiative mondiale d'éradication.",
+    "description": "Après l'Inde (certifiée en 2014), le monde entier.",
     "status": "projection"
   },
   {
-    "id": "2038-interfaces-cerveau-machine-grand-public",
+    "id": "2038-interfaces-cerveau-machine",
     "year": 2038,
-    "roomId": "ia",
-    "title": "Interfaces cerveau-machine grand public",
-    "description": "Communiquer ou se déplacer par la pensée pour les personnes paralysées.",
+    "roomId": "vivant",
+    "title": "Interfaces cerveau-machine",
+    "description": "Les personnes paralysées communiquent par la pensée.",
     "status": "projection"
   },
   {
-    "id": "2040-premiers-humains-sur-mars",
+    "id": "2040-electricite-decarbonee",
     "year": 2040,
-    "roomId": "espace",
-    "title": "Premiers humains sur Mars",
-    "description": "Hypothèse volontairement optimiste.",
+    "roomId": "planete",
+    "title": "Électricité décarbonée",
+    "description": "Majoritairement solaire, éolien, nucléaire, stockage.",
     "status": "projection"
   },
   {
     "id": "2040-gouvernance-mondiale-de-l-ia",
     "year": 2040,
-    "roomId": "ia",
+    "roomId": "agora",
     "title": "Gouvernance mondiale de l'IA",
-    "description": "Traité international sur une IA sûre et alignée.",
+    "description": "Traité international pour une IA sûre.",
     "status": "projection"
   },
   {
     "id": "2040-organes-imprimes-en-3d",
     "year": 2040,
-    "roomId": "sante",
+    "roomId": "vivant",
     "title": "Organes imprimés en 3D",
     "description": "Fin des listes d'attente de greffe.",
     "status": "projection"
   },
   {
-    "id": "2040-electricite-mondiale-majoritairement-decarbonee",
+    "id": "2040-premiers-humains-sur-mars",
     "year": 2040,
-    "roomId": "climat",
-    "title": "Électricité mondiale majoritairement décarbonée",
-    "description": "Solaire, éolien, nucléaire, stockage.",
+    "roomId": "cosmos",
+    "title": "Premiers humains sur Mars",
+    "description": "Hypothèse volontairement optimiste.",
     "status": "projection"
   },
   {
     "id": "2042-captage-du-co2-a-grande-echelle",
     "year": 2042,
-    "roomId": "climat",
+    "roomId": "planete",
     "title": "Captage du CO₂ à grande échelle",
     "description": "La courbe des températures se stabilise.",
     "status": "projection"
   },
   {
-    "id": "2043-connectome-complet-du-cerveau-humain",
+    "id": "2043-connectome-du-cerveau-humain",
     "year": 2043,
-    "roomId": "science",
-    "title": "Connectome complet du cerveau humain",
-    "description": "Carte de tous les neurones et de leurs connexions.",
+    "roomId": "vivant",
+    "title": "Connectome du cerveau humain",
+    "description": "Carte complète des neurones et de leurs connexions.",
     "status": "projection"
   },
   {
-    "id": "2044-internet-accessible-a-100",
+    "id": "2044-internet-pour-100-de-l-humanite",
     "year": 2044,
-    "roomId": "societe",
-    "title": "Internet accessible à 100 %",
+    "roomId": "agora",
+    "title": "Internet pour 100 % de l'humanité",
     "description": "Fracture numérique comblée.",
     "status": "projection"
   },
   {
-    "id": "2045-lancement-de-sondes-vers-proxima-du-centaure",
+    "id": "2045-cap-sur-proxima-du-centaure",
     "year": 2045,
-    "roomId": "espace",
-    "title": "Lancement de sondes vers Proxima du Centaure",
-    "description": "Flotte de voiles lumineuses (type Breakthrough Starshot).",
+    "roomId": "cosmos",
+    "title": "Cap sur Proxima du Centaure",
+    "description": "Flotte de voiles lumineuses vers l'étoile la plus proche.",
     "status": "projection"
   },
   {
-    "id": "2045-esperance-de-vie-en-bonne-sante-allongee",
-    "year": 2045,
-    "roomId": "sante",
-    "title": "Espérance de vie en bonne santé allongée",
-    "description": "Prévention, thérapies géniques et médecine préventive.",
-    "status": "projection"
-  },
-  {
-    "id": "2046-restauration-des-oceans-et-de-la-biodiversite",
+    "id": "2046-oceans-restaures",
     "year": 2046,
-    "roomId": "climat",
-    "title": "Restauration des océans et de la biodiversité",
+    "roomId": "planete",
+    "title": "Océans restaurés",
     "description": "Récifs restaurés, espèces sauvées.",
     "status": "projection"
   }

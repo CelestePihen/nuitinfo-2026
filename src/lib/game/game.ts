@@ -1,15 +1,20 @@
+import type { Camera } from '../engine/camera.ts';
 import { clearCell, getCell, parseLevel } from '../engine/map.ts';
 import type { ActiveEffect, DoorEffect, GameState, LevelDef, TimedEffectType } from './types.ts';
 
 export const BREAK_WALL_COST = 5;
 export const EXIT_BONUS = 100;
+/** The visit starts in 2006; the storerooms' exit opens onto 2046. */
+export const START_YEAR = 2006;
+export const END_YEAR = 2046;
 
-export function createGame(level: LevelDef, now: number): GameState {
+/** `spawn` overrides the map start (e.g. back in the hall, in front of the storerooms). */
+export function createGame(level: LevelDef, now: number, spawn?: Camera): GameState {
   const { map, start } = parseLevel(level.rows);
   return {
     levelId: level.id,
     map,
-    camera: { x: start.x, y: start.y, angle: 0 },
+    camera: spawn ?? { x: start.x, y: start.y, angle: level.startAngle ?? 0 },
     score: 0,
     doorsOpened: [],
     wallsBroken: 0,
@@ -18,7 +23,25 @@ export function createGame(level: LevelDef, now: number): GameState {
     startedAt: now,
     endedAt: null,
     status: 'playing',
-    lastEvent: `Bienvenue dans ${level.name}. Trouvez la sortie avant que vos souvenirs ne s'effacent !`,
+    lastEvent: level.intro ?? level.name,
+  };
+}
+
+export function isTimed(level: LevelDef): boolean {
+  return Number.isFinite(level.timeLimitMs);
+}
+
+export function remainingSeconds(state: GameState, level: LevelDef, now: number): number {
+  return Math.max(0, Math.ceil((level.timeLimitMs - elapsedMs(state, now)) / 1000));
+}
+
+/** Moves the clock forward by `ms` (time spent paused does not count). */
+export function shiftTime(state: GameState, ms: number): GameState {
+  if (ms <= 0) return state;
+  return {
+    ...state,
+    startedAt: state.startedAt + ms,
+    activeEffects: state.activeEffects.map((effect) => ({ ...effect, until: effect.until + ms })),
   };
 }
 
@@ -48,13 +71,13 @@ export function describeEffect(effect: DoorEffect): string {
     case 'points':
       return effect.amount >= 0 ? `+${effect.amount} points` : `${effect.amount} points`;
     case 'invertControls':
-      return `Commandes inversées pendant ${effect.durationMs / 1000} s`;
+      return `Commandes inversées ${effect.durationMs / 1000} s`;
     case 'invertPoints':
-      return `Points inversés pendant ${effect.durationMs / 1000} s`;
+      return `Points inversés ${effect.durationMs / 1000} s`;
     case 'speed':
-      return effect.factor >= 1 ? 'Accélération temporelle !' : 'Ralentissement temporel…';
+      return effect.factor >= 1 ? 'Accélération' : 'Ralentissement';
     case 'teleport':
-      return 'Téléportation !';
+      return 'Téléportation';
   }
 }
 
@@ -119,7 +142,10 @@ export function openDoor(
   if (!door) return { ...opened, lastEvent: 'Porte ouverte.' };
   const affected = applyEffect(opened, door.effect, now);
   return checkSequences(
-    { ...affected, lastEvent: `Porte ouverte : ${describeEffect(door.effect)}` },
+    {
+      ...affected,
+      lastEvent: `Porte ${door.year}, ${door.memory}. ${describeEffect(door.effect)}`,
+    },
     level,
     now,
   );
@@ -132,7 +158,7 @@ export function breakWall(state: GameState, x: number, y: number, now: number): 
   const cleared = { ...state, map: clearCell(state.map, x, y), wallsBroken: state.wallsBroken + 1 };
   return {
     ...addPoints(cleared, -BREAK_WALL_COST, now),
-    lastEvent: 'Mur pulvérisé : raccourci ouvert.',
+    lastEvent: 'Mur pulvérisé. Raccourci ouvert.',
   };
 }
 
@@ -149,7 +175,7 @@ export function tick(state: GameState, level: LevelDef, now: number): GameState 
       ...won,
       status: 'won',
       endedAt: now,
-      lastEvent: 'Sortie trouvée : vos souvenirs sont sauvés !',
+      lastEvent: `Sortie trouvée : ${END_YEAR}. Souvenirs sauvés.`,
     };
   }
   if (now - next.startedAt >= level.timeLimitMs) {
@@ -157,7 +183,7 @@ export function tick(state: GameState, level: LevelDef, now: number): GameState 
       ...next,
       status: 'lost',
       endedAt: now,
-      lastEvent: 'Temps écoulé : vos souvenirs se sont effacés…',
+      lastEvent: 'Temps écoulé. Souvenirs effacés.',
     };
   }
   return next;
@@ -172,4 +198,11 @@ export function finalScore(state: GameState, level: LevelDef): number {
   if (state.status !== 'won' || state.endedAt === null) return state.score;
   const remaining = Math.max(0, level.timeLimitMs - (state.endedAt - state.startedAt));
   return state.score + Math.floor(remaining / 1000);
+}
+
+/** Era the player is in: the year of the last door opened, END_YEAR once out. */
+export function currentEra(state: GameState, level: LevelDef): number {
+  if (state.status === 'won') return END_YEAR;
+  const last = state.doorsOpened.at(-1) ?? '';
+  return level.doors[last]?.year ?? START_YEAR;
 }

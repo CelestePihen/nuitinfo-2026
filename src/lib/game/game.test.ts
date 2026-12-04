@@ -2,16 +2,22 @@ import { describe, expect, it } from 'vitest';
 import { getCell } from '../engine/map.ts';
 import {
   BREAK_WALL_COST,
+  END_YEAR,
   EXIT_BONUS,
+  START_YEAR,
   addPoints,
   applyEffect,
   breakWall,
   createGame,
+  currentEra,
   describeEffect,
   elapsedMs,
   finalScore,
   isEffectActive,
+  isTimed,
   openDoor,
+  remainingSeconds,
+  shiftTime,
   speedFactor,
   tick,
 } from './game.ts';
@@ -23,8 +29,13 @@ const LEVEL: LevelDef = {
   timeLimitMs: 60_000,
   rows: ['#######', '#PabB.#', '#c...E#', '#######'],
   doors: {
-    a: { id: 'a', roomId: 'espace', effect: { type: 'points', amount: 10 } },
-    b: { id: 'b', roomId: 'ia', effect: { type: 'invertPoints', durationMs: 1000 } },
+    a: { id: 'a', year: 2012, memory: 'Higgs', effect: { type: 'points', amount: 10 } },
+    b: {
+      id: 'b',
+      year: 2030,
+      memory: 'Cancer',
+      effect: { type: 'invertPoints', durationMs: 1000 },
+    },
   },
   sequences: [
     { id: 'ab', doors: ['a', 'b'], effect: { type: 'points', amount: 50 }, message: 'bravo' },
@@ -37,6 +48,34 @@ describe('createGame', () => {
     expect(game.camera).toEqual({ x: 1.5, y: 1.5, angle: 0 });
     expect(game.status).toBe('playing');
     expect(game.lastEvent).toContain('le niveau de test');
+  });
+
+  it('respecte l’orientation, le message d’accueil et un point d’apparition imposé', () => {
+    const level = { ...LEVEL, startAngle: 1, intro: 'Salut' };
+    expect(createGame(level, 0).camera.angle).toBe(1);
+    expect(createGame(level, 0).lastEvent).toBe('Salut');
+    expect(createGame(level, 0, { x: 4.5, y: 2.5, angle: 2 }).camera).toEqual({
+      x: 4.5,
+      y: 2.5,
+      angle: 2,
+    });
+  });
+});
+
+describe('chrono', () => {
+  it('distingue les niveaux chronométrés et calcule le temps restant', () => {
+    expect(isTimed(LEVEL)).toBe(true);
+    expect(isTimed({ ...LEVEL, timeLimitMs: Number.POSITIVE_INFINITY })).toBe(false);
+    expect(remainingSeconds(createGame(LEVEL, 0), LEVEL, 1500)).toBe(59);
+    expect(remainingSeconds(createGame(LEVEL, 0), LEVEL, 90_000)).toBe(0);
+  });
+
+  it('décale le chrono et les effets pendant une pause', () => {
+    const game = applyEffect(createGame(LEVEL, 0), { type: 'invertPoints', durationMs: 1000 }, 0);
+    const shifted = shiftTime(game, 500);
+    expect(shifted.startedAt).toBe(500);
+    expect(shifted.activeEffects[0]?.until).toBe(1500);
+    expect(shiftTime(game, 0)).toBe(game);
   });
 });
 
@@ -84,8 +123,11 @@ describe('effets', () => {
 describe('portes et séquences', () => {
   it('ouvre une porte, applique son effet et la séquence secrète', () => {
     let game = createGame(LEVEL, 0);
+    expect(currentEra(game, LEVEL)).toBe(START_YEAR);
     game = openDoor(game, LEVEL, 2, 1, 0);
     expect(game.score).toBe(10);
+    expect(game.lastEvent).toBe('Porte 2012, Higgs. +10 points');
+    expect(currentEra(game, LEVEL)).toBe(2012);
     expect(getCell(game.map, 2, 1).kind).toBe('empty');
     game = openDoor(game, LEVEL, 3, 1, 0);
     expect(game.doorsOpened).toEqual(['a', 'b']);
@@ -98,6 +140,7 @@ describe('portes et séquences', () => {
   it('ouvre une porte sans définition', () => {
     const game = openDoor(createGame(LEVEL, 0), LEVEL, 1, 2, 0);
     expect(game.lastEvent).toBe('Porte ouverte.');
+    expect(currentEra(game, LEVEL)).toBe(START_YEAR);
   });
 
   it('ignore ce qui n’est pas une porte et les parties terminées', () => {
@@ -129,6 +172,8 @@ describe('fin de partie', () => {
     const game = { ...createGame(LEVEL, 0), camera: { x: 5.5, y: 2.5, angle: 0 } };
     const won = tick(game, LEVEL, 10_000);
     expect(won.status).toBe('won');
+    expect(won.lastEvent).toContain('2046');
+    expect(currentEra(won, LEVEL)).toBe(END_YEAR);
     expect(won.score).toBe(EXIT_BONUS);
     expect(finalScore(won, LEVEL)).toBe(EXIT_BONUS + 50);
     expect(elapsedMs(won, 99_999)).toBe(10_000);

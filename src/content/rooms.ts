@@ -1,50 +1,51 @@
-/** Museum themed rooms (one per domain of the team spreadsheet). */
+/** Museum themed rooms (the five rooms of the team spreadsheet). */
 export interface Room {
   readonly id: RoomId;
   readonly name: string;
+  /** Name with its article, used inside sentences ("Bienvenue dans la salle du Vivant"). */
+  readonly place: string;
   readonly tagline: string;
-  /** Room accent color (contrast checked against the dark background). */
+  /** Room accent color: kiosk glow in the hall, card edge in panels (distinct from kiosks 1-3). */
   readonly color: string;
 }
 
-export type RoomId = 'ia' | 'sante' | 'science' | 'espace' | 'climat' | 'societe';
+export type RoomId = 'cosmos' | 'vivant' | 'intelligences' | 'planete' | 'agora';
 
 export const ROOMS: readonly Room[] = [
   {
-    id: 'espace',
-    name: 'Salle de l’Espace',
-    tagline: 'Des comètes à Proxima du Centaure',
+    id: 'cosmos',
+    name: 'Cosmos',
+    place: 'la salle Cosmos',
+    tagline: 'De l’infiniment petit à l’infiniment grand',
     color: '#8fa8ff',
   },
   {
-    id: 'ia',
-    name: 'Salle de l’Intelligence',
-    tagline: 'Des premiers réseaux aux agents fiables',
-    color: '#c79bff',
+    id: 'vivant',
+    name: 'Le Vivant',
+    place: 'la salle du Vivant',
+    tagline: 'Soigner et comprendre l’humain',
+    color: '#ff9f80',
   },
   {
-    id: 'sante',
-    name: 'Salle de la Santé',
-    tagline: 'Vaccins, gènes et longévité',
-    color: '#5fe0b0',
+    id: 'intelligences',
+    name: 'Intelligences',
+    place: 'la salle Intelligences',
+    tagline: 'Des machines qui calculent, voient et parlent',
+    color: '#01cdfe',
   },
   {
-    id: 'science',
-    name: 'Salle des Découvertes',
-    tagline: 'Du boson de Higgs au connectome',
-    color: '#ffd166',
-  },
-  {
-    id: 'climat',
-    name: 'Salle Énergie & Climat',
-    tagline: 'Soleil, fusion et océans restaurés',
+    id: 'planete',
+    name: 'Planète',
+    place: 'la salle Planète',
+    tagline: 'Énergie, climat et biodiversité',
     color: '#7ee081',
   },
   {
-    id: 'societe',
-    name: 'Salle des Sociétés',
-    tagline: 'Accords, droits et biens communs',
-    color: '#ff9f80',
+    id: 'agora',
+    name: 'L’Agora',
+    place: 'l’Agora',
+    tagline: 'Ce que l’Humanité décide ensemble',
+    color: '#ffd166',
   },
 ];
 

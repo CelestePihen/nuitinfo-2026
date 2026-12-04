@@ -10,8 +10,10 @@ export type DoorEffect =
 
 export interface DoorDef {
   readonly id: string;
-  /** Museum themed room behind the door (see src/content/rooms.ts). */
-  readonly roomId: string;
+  /** Era behind the door: every door of the storerooms is a year, the exit is 2046. */
+  readonly year: number;
+  /** Museum exhibit from that year, recalled when the door opens (see src/content). */
+  readonly memory: string;
   readonly effect: DoorEffect;
   /** Hidden effect: not announced before opening. */
   readonly hidden?: boolean;
@@ -25,13 +27,31 @@ export interface SecretSequence {
   readonly message: string;
 }
 
+/** Named area of a level (inclusive cell bounds), shown in the HUD and announced by the mascot. */
+export interface Zone {
+  readonly id: string;
+  readonly name: string;
+  readonly x0: number;
+  readonly y0: number;
+  readonly x1: number;
+  readonly y1: number;
+}
+
 export interface LevelDef {
   readonly id: string;
   readonly name: string;
   readonly rows: readonly string[];
   readonly doors: Readonly<Record<string, DoorDef>>;
   readonly sequences: readonly SecretSequence[];
+  /** Number.POSITIVE_INFINITY = untimed level (the museum hall). */
   readonly timeLimitMs: number;
+  /** First message of the game (defaults to the level name). */
+  readonly intro?: string;
+  /** Initial view direction, in radians (0 = east, -π/2 = north). */
+  readonly startAngle?: number;
+  /** What each kiosk (map digit) opens, e.g. { '1': 'accueil' }. */
+  readonly kiosks?: Readonly<Record<string, string>>;
+  readonly zones?: readonly Zone[];
 }
 
 export type TimedEffectType = 'invertControls' | 'invertPoints' | 'speed';
