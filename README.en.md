@@ -89,9 +89,20 @@ Server leaderboard: nickname + score + time + doors, kept for 30 days, shown at 
 
 ## CGI challenge — Grand Time Casino
 
-A room of the hall (pink kiosk, `/casino`). "Réel ou futur ?" (Real or Future?): bet (play) tokens on a museum invention. Already
-achieved, or a memory from the future? The **AI dealer** (Gemini) gives you a hint… or bluffs, your call. A winning
-streak multiplies your payout. Easter egg: the **Lost room** (404) "Souvenir effacé, faites vos
+A room of the hall (pink kiosk, `/casino`). A **wallet of play tokens** (100 to start, kept in your browser, drawn
+as piles of chips and shown in the hall HUD), bets **built by clicking chips** (1, 5, 10, 25, all-in) and **four
+tables** with one-line rules:
+
+| Table                                      | Rule                                                                              | Payout                |
+| ------------------------------------------ | --------------------------------------------------------------------------------- | --------------------- |
+| "Réel ou futur ?" (Real or future?)        | A museum work: already happened, or not yet?                                      | bet x1 to x3 (streak) |
+| "Plus tôt ou plus tard ?" (Earlier/later?) | Is the next work older or more recent than this one?                              | bet x1 to x3 (streak) |
+| Roue du temps (Wheel of time)              | Bet on a decade or on yesterday / tomorrow; the wheel stops on a work of that era | x4 decade, x2 half    |
+| Machine à souvenirs (Memory machine)       | Three reels of rooms and the 2046 star                                            | x20 / x8 / x1.5       |
+
+The **AI dealer** (Gemini, original pixel-art sprite) whispers an answer for 2 tokens… and **bluffs one time in
+three**, on its own: sense the bluff (it confesses after the round). Without AI, it still answers (local whisper).
+Broke? Mnémo lends you 50 tokens. **Easter eggs**: 2046 jackpot (Mnémo reacts), Mnémo's loan, the dealer's avatar. Easter egg: the **Lost room** (404) "Souvenir effacé, faites vos
 jeux" (memory erased, place your bets), also behind the erased door of the map.
 
 ## SI4P challenge — Pitch

@@ -26,3 +26,17 @@ it('situe le joueur et les pièces sur le plan, nord en haut', () => {
     'translate(2.5 1.5) rotate(90)',
   );
 });
+
+it('colore les salles sur le plan', () => {
+  const { map, start } = parseLevel(['#####', '#P..#', '#####']);
+  render(
+    <MiniMap
+      map={map}
+      camera={{ ...start, angle: 0 }}
+      regions={[{ x0: 2, y0: 1, x1: 3, y1: 1, color: '#8fa8ff' }]}
+    />,
+  );
+  const region = document.querySelector('.mini-map__region');
+  expect(region).toHaveAttribute('fill', '#8fa8ff');
+  expect(region).toHaveAttribute('width', '2');
+});

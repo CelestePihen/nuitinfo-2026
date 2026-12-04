@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EXHIBITIONS } from './exhibitions.ts';
+import { EXHIBITIONS, artworkOf } from './exhibitions.ts';
 import { ROOMS } from './rooms.ts';
 
 describe('collections des galeries', () => {
@@ -16,5 +16,10 @@ describe('collections des galeries', () => {
       }
     }
     expect(sources.size).toBe(count);
+  });
+
+  it('retrouve l’illustration d’une œuvre exposée', () => {
+    expect(artworkOf('2019-image-d-un-trou-noir')).toBe('/museum/objects/black-hole.svg');
+    expect(artworkOf('2018-rgpd')).toBeUndefined();
   });
 });

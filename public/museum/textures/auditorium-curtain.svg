@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="fold" x2="1">
+      <stop stop-color="#4a0d18"/><stop offset=".3" stop-color="#a3203a"/><stop offset=".55" stop-color="#c9324f"/><stop offset=".8" stop-color="#7d1428"/><stop offset="1" stop-color="#4a0d18"/>
+    </linearGradient>
+    <pattern id="folds" width="48" height="192" patternUnits="userSpaceOnUse">
+      <path fill="url(#fold)" d="M0 0h48v192H0z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#folds)" d="M0 0h192v192H0z"/>
+  <path d="M0 0h192v22H0z" fill="#7d1428"/>
+  <path d="M0 22c16 10 32 10 48 0s32 10 48 0 32 10 48 0 32 10 48 0" fill="#7d1428" stroke="#ffd166" stroke-width="3"/>
+  <g fill="#ffd166"><circle cx="24" cy="30" r="3"/><circle cx="72" cy="30" r="3"/><circle cx="120" cy="30" r="3"/><circle cx="168" cy="30" r="3"/></g>
+  <path d="M0 185h192v7H0z" fill="#2a0610"/>
+</svg>

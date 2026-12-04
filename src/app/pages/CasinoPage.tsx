@@ -1,126 +1,123 @@
-import { useState } from 'react';
-import { INVENTIONS } from '../../content/inventions.ts';
-import { getRoom } from '../../content/rooms.ts';
-import { askCroupier } from '../../lib/api.ts';
-import {
-  createCasino,
-  drawCard,
-  isBankrupt,
-  isValidBet,
-  placeBet,
-  type CasinoState,
-  type Guess,
-} from '../../lib/casino/vrai-ou-futur.ts';
+import { useCallback, useState } from 'react';
+import { ChipStack } from '../../components/casino/Chips.tsx';
+import { Croupier, type Mood } from '../../components/casino/Croupier.tsx';
+import { EarlierLaterGame } from '../../components/casino/EarlierLaterGame.tsx';
+import { RealOrFutureGame } from '../../components/casino/RealOrFutureGame.tsx';
+import { SlotGame } from '../../components/casino/SlotGame.tsx';
+import { useWallet } from '../../components/casino/useWallet.ts';
+import { WheelGame } from '../../components/casino/WheelGame.tsx';
+import { formatNet } from '../../lib/casino/bets.ts';
+import { LOAN, borrow, isBroke } from '../../lib/casino/wallet.ts';
 import { mascotBus } from '../../lib/mascot/bus.ts';
 import { createRng, randomSeed } from '../../lib/random.ts';
 
-function newTable(seed?: number): CasinoState {
-  return drawCard(createCasino(INVENTIONS, createRng(seed ?? randomSeed())));
-}
+export type GameId = 'reel' | 'ordre' | 'roue' | 'machine';
 
-/** Grand Time Casino: "Real or Future?" with an AI dealer (CGI challenge). Play tokens only. */
+/** The four tables: name and the rule in one line (simple games, explained up front). */
+export const TABLES: readonly {
+  readonly id: GameId;
+  readonly name: string;
+  readonly rule: string;
+}[] = [
+  { id: 'reel', name: 'Réel ou futur ?', rule: 'Déjà arrivé ou pas encore ? Série = gains x3.' },
+  {
+    id: 'ordre',
+    name: 'Plus tôt ou plus tard ?',
+    rule: 'L’œuvre suivante est-elle plus ancienne ?',
+  },
+  { id: 'roue', name: 'Roue du temps', rule: 'Une décennie x4, hier ou demain x2.' },
+  { id: 'machine', name: 'Machine à souvenirs', rule: 'Trois 2046 = x20. Pure chance.' },
+];
+
+/** Mnémo cheers from this many tokens won in one round. */
+const BIG_WIN = 50;
+
+const WELCOME = 'Bienvenue au Grand Casino du Temps. Choisis une table, mise tes jetons.';
+
+/** Grand Time Casino (CGI challenge): four simple games, one wallet, an AI dealer. Play tokens only. */
 export function CasinoPage({ seed }: { readonly seed?: number }) {
-  const [casino, setCasino] = useState<CasinoState>(() => newTable(seed));
-  const [bet, setBet] = useState(10);
-  const [result, setResult] = useState<string | null>(null);
-  const [croupier, setCroupier] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const card = casino.current;
-  const canBet = isValidBet(casino, bet);
+  const { wallet, credit, setWallet } = useWallet();
+  const [rng] = useState(() => createRng(seed ?? randomSeed()));
+  const [table, setTable] = useState<GameId>('reel');
+  const [bubble, setBubble] = useState<{ message: string; mood: Mood }>({
+    message: WELCOME,
+    mood: 'idle',
+  });
 
-  const play = (guess: Guess) => {
-    if (!card || !canBet) return;
-    const outcome = placeBet(casino, guess, bet);
-    const answer = card.status === 'projection' ? 'futur' : 'passé';
-    const gain = `${outcome.payout > 0 ? '+' : ''}${outcome.payout}`;
-    setResult(
-      `${outcome.won ? 'Gagné' : 'Perdu'}, ${gain} jetons. ${card.title} : ${answer} (${card.year}).`,
-    );
-    if (outcome.won) mascotBus.emit({ type: 'success', message: `${outcome.payout} jetons.` });
-    setCroupier(null);
-    setCasino(drawCard(outcome.state));
+  const say = useCallback((message: string, mood: Mood, net = 0) => {
+    setBubble({ message, mood });
+    if (net >= BIG_WIN)
+      mascotBus.emit({ type: 'success', message: `${formatNet(net)} au casino.` });
+  }, []);
+
+  const borrowFromMnemo = () => {
+    setWallet(borrow(wallet));
+    say(`Mnémo te prête ${LOAN} jetons. Joue malin cette fois.`, 'idle');
+    mascotBus.emit({
+      type: 'easterEgg',
+      message: `Je t’avance ${LOAN} jetons. Pas un mot au croupier.`,
+    });
   };
 
-  const ask = async (mode: 'hint' | 'bluff') => {
-    if (!card) return;
-    setLoading(true);
-    try {
-      setCroupier((await askCroupier(card.id, mode)).text);
-    } catch {
-      setCroupier('Croupier absent. Joue à l’instinct.');
-    } finally {
-      setLoading(false);
-    }
-  };
+  const game = { tokens: wallet.tokens, rng, credit, say };
+  const current = TABLES.find((option) => option.id === table) ?? (TABLES[0] as (typeof TABLES)[0]);
 
   return (
-    <>
-      <dl className="stats">
-        <div>
-          <dt>Jetons</dt>
-          <dd>{casino.tokens}</dd>
-        </div>
-        <div>
-          <dt>Série</dt>
-          <dd>{casino.streak}</dd>
-        </div>
-        <div>
-          <dt>Manche</dt>
-          <dd>{casino.round + 1}</dd>
-        </div>
-      </dl>
-      {card && !isBankrupt(casino) ? (
-        <article
-          className="casino-card"
-          style={{ ['--room-color' as string]: getRoom(card.roomId)?.color ?? '' }}
-        >
-          <p className="casino-card__room">{getRoom(card.roomId)?.name}</p>
-          <h3>{card.title}</h3>
-          <p>{card.description}</p>
-          <p className="casino-card__question">Réel ou futur ?</p>
-          <div className="actions">
-            <label htmlFor="mise">Mise</label>
-            <input
-              id="mise"
-              type="number"
-              min={1}
-              max={casino.tokens}
-              value={bet}
-              onChange={(event) => setBet(Number(event.target.value))}
-            />
-            <button type="button" onClick={() => play('past')} disabled={!canBet}>
-              Passé
-            </button>
-            <button type="button" onClick={() => play('future')} disabled={!canBet}>
-              Futur
-            </button>
-          </div>
-          <div className="actions">
-            <button type="button" onClick={() => void ask('hint')} disabled={loading}>
-              Indice
-            </button>
-            <button type="button" onClick={() => void ask('bluff')} disabled={loading}>
-              Bluff
-            </button>
-          </div>
-          <output aria-live="polite">{loading ? 'Le croupier réfléchit…' : croupier}</output>
-        </article>
-      ) : (
-        <div>
-          <p>Rien ne va plus. Plus de jetons.</p>
+    <div className="casino">
+      <div className="casino__head">
+        <section className="casino__purse" aria-label="Ta bourse">
+          <ChipStack tokens={wallet.tokens} />
+          <p>
+            <strong className="casino__tokens">{wallet.tokens}</strong> jetons
+            {wallet.loans > 0 && (
+              <span className="fineprint"> · prêts de Mnémo : {wallet.loans}</span>
+            )}
+          </p>
+        </section>
+
+        <Croupier message={bubble.message} mood={bubble.mood} />
+      </div>
+
+      <nav className="casino__tables" aria-label="Tables de jeu">
+        {TABLES.map((option) => (
           <button
+            key={option.id}
             type="button"
+            className="casino__table"
+            aria-pressed={table === option.id}
             onClick={() => {
-              setCasino(newTable());
-              setResult(null);
+              setTable(option.id);
+              say(option.rule, 'idle');
             }}
           >
-            Rejouer
+            {option.name}
           </button>
-        </div>
-      )}
-      <output aria-live="polite">{result}</output>
-      <p className="fineprint">Jetons fictifs, aucun argent réel.</p>
-    </>
+        ))}
+      </nav>
+      <p className="casino__rule">{current.rule}</p>
+
+      <section className="casino__felt" aria-label={current.name}>
+        {isBroke(wallet) ? (
+          <div className="casino__broke">
+            <p className="big">Rien ne va plus.</p>
+            <p>Plus un jeton en poche. Mnémo peut t’en prêter {LOAN}.</p>
+            <button type="button" className="big-button" onClick={borrowFromMnemo}>
+              Emprunter {LOAN} jetons à Mnémo
+            </button>
+          </div>
+        ) : (
+          <>
+            {table === 'reel' && <RealOrFutureGame {...game} />}
+            {table === 'ordre' && <EarlierLaterGame {...game} />}
+            {table === 'roue' && <WheelGame {...game} />}
+            {table === 'machine' && <SlotGame {...game} />}
+          </>
+        )}
+      </section>
+
+      <p className="fineprint">
+        Jetons fictifs, aucun argent réel. Ta bourse reste dans ton navigateur.
+      </p>
+    </div>
   );
 }

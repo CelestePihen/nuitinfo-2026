@@ -17,4 +17,15 @@ describe('Panel', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Fermer' }));
     expect(onClose).toHaveBeenCalled();
   });
+
+  it('prend la couleur de la salle sur son cadre', () => {
+    render(
+      <Panel title="Cosmos" onClose={vi.fn()} accent="#8fa8ff">
+        <p>œuvres</p>
+      </Panel>,
+    );
+    expect(screen.getByRole('dialog', { name: 'Cosmos' })).toHaveStyle({
+      '--panel-accent': '#8fa8ff',
+    });
+  });
 });

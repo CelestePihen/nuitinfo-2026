@@ -10,8 +10,15 @@ import {
   type InputState,
 } from '../lib/engine/input.ts';
 import type { Point } from '../lib/engine/map.ts';
+import { areaColorAt, skinSources } from '../lib/engine/decor.ts';
 import { castColumns } from '../lib/engine/raycaster.ts';
-import { renderFrame, WALL_TEXTURES, type Palette } from '../lib/engine/renderer.ts';
+import {
+  DEFAULT_FOG,
+  mixColor,
+  renderFrame,
+  WALL_TEXTURES,
+  type Palette,
+} from '../lib/engine/renderer.ts';
 import type { createVrView } from '../lib/engine/vrView.ts';
 import {
   createGame,
@@ -22,7 +29,7 @@ import {
   stepGame,
   type PlayerView,
 } from '../lib/game/game.ts';
-import { zoneAt } from '../lib/game/places.ts';
+import { sceneObjects, zoneAt } from '../lib/game/places.ts';
 import type { GameState, LevelDef, Zone } from '../lib/game/types.ts';
 import { mascotBus } from '../lib/mascot/bus.ts';
 import { MiniMap } from './MiniMap.tsx';
@@ -32,6 +39,8 @@ const HEIGHT = 360;
 const DEFAULT_WIDTH = 640;
 const FOV = Math.PI / 3;
 const HUD_REFRESH_MS = 200;
+/** Share of the remaining fog color change applied each frame (smooth room transitions). */
+const FOG_EASING = 0.08;
 type VrStatus = 'unavailable' | 'ready' | 'starting' | 'active' | 'error';
 
 export interface GameCanvasProps {
@@ -95,10 +104,17 @@ export function GameCanvas(props: GameCanvasProps) {
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return undefined;
     const objects = level.objects ?? [];
+    const scene = sceneObjects(level);
+    const decals = level.decor?.floor;
+    const wallSkins = level.decor?.walls ?? [];
+    const fogs = level.decor?.fogs ?? [];
     const images = loadSceneImages(
-      objects.map(({ src }) => src),
-      Object.values(WALL_TEXTURES),
+      scene.filter(({ text }) => !text).map(({ src }) => src),
+      [...Object.values(WALL_TEXTURES), ...skinSources(wallSkins)],
+      scene.filter(({ text }) => text),
     );
+    /** Null until the first frame: the fog starts at the spawn's tint, without a fade. */
+    let fog: string | null = null;
     let lastScene:
       | {
           camera: Camera;
@@ -106,6 +122,8 @@ export function GameCanvas(props: GameCanvasProps) {
           width: number;
           imageCount: number;
           palette: Palette | undefined;
+          fog: string;
+          highlight: Billboard | undefined;
         }
       | undefined;
     let targetObject: Billboard['action'];
@@ -174,7 +192,7 @@ export function GameCanvas(props: GameCanvasProps) {
       if (tracked && (tracked.x || tracked.y)) {
         state = {
           ...state,
-          camera: moveCamera(state.map, state.camera, tracked.x, tracked.y, objects),
+          camera: moveCamera(state.map, state.camera, tracked.x, tracked.y, scene),
         };
       }
       // A key tap shorter than a frame still counts (latched on keydown).
@@ -227,10 +245,22 @@ export function GameCanvas(props: GameCanvasProps) {
       return display;
     };
 
+    /** Eases the fog toward the tint of the area the player stands in. */
+    const updateFog = (camera: Camera) => {
+      const target = areaColorAt(fogs, camera.x, camera.y, DEFAULT_FOG);
+      const next = fog === null ? target : mixColor(fog, target, FOG_EASING);
+      fog = next === fog ? target : next;
+      return fog;
+    };
+
     const loop = (now: number) => {
       advance(now);
       const { camera, map } = state;
       const palette = latest.current.palette;
+      const tint = updateFog(camera);
+      const highlight = targetObject
+        ? objects.find(({ action }) => action === targetObject)
+        : undefined;
       if (
         !lastScene ||
         lastScene.camera.x !== camera.x ||
@@ -239,17 +269,31 @@ export function GameCanvas(props: GameCanvasProps) {
         lastScene.map !== map ||
         lastScene.width !== canvas.width ||
         lastScene.imageCount !== images.size ||
-        lastScene.palette !== palette
+        lastScene.palette !== palette ||
+        lastScene.fog !== tint ||
+        lastScene.highlight !== highlight
       ) {
         const columns = castColumns(map, camera, FOV, Math.round(canvas.width / 2));
         renderFrame(ctx, canvas.width, canvas.height, columns, {
           view: camera,
           fov: FOV,
           images,
-          objects,
+          objects: scene,
+          decals,
+          wallSkins,
+          fog: tint,
+          highlight,
           ...(palette ? { palette } : {}),
         });
-        lastScene = { camera, map, width: canvas.width, imageCount: images.size, palette };
+        lastScene = {
+          camera,
+          map,
+          width: canvas.width,
+          imageCount: images.size,
+          palette,
+          fog: tint,
+          highlight,
+        };
       }
       frame = requestAnimationFrame(loop);
     };
@@ -362,7 +406,12 @@ export function GameCanvas(props: GameCanvasProps) {
         aria-describedby="aide-commandes"
       />
       {!props.paused && (
-        <MiniMap map={hud.state.map} camera={hud.state.camera} objects={level.objects} />
+        <MiniMap
+          map={hud.state.map}
+          camera={hud.state.camera}
+          objects={level.objects}
+          regions={level.decor?.regions}
+        />
       )}
       {level.objects && <span className="game__reticle" aria-hidden="true" />}
       {isTimed(level) && (

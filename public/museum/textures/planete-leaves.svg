@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="moss" x2="0" y2="1">
+      <stop stop-color="#2f5a3a"/><stop offset="1" stop-color="#1f3d29"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#8a5a34"/><stop offset="1" stop-color="#5c3a20"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#moss)" d="M0 0h192v192H0z"/>
+  <path d="M0 128h192v64H0z" fill="url(#wood)"/>
+  <path d="M0 128h192M0 132h192" stroke="#c48a55" stroke-width="2"/>
+  <path d="M32 134v51m48-51v51m48-51v51m48-51v51" stroke="#4a2e18" stroke-width="2"/>
+  <path d="M10 0c20 30-14 50 10 80s-6 40 4 48M150 0c-18 24 18 46-6 74s10 34 0 54" fill="none" stroke="#6b8f3a" stroke-width="4"/>
+  <g fill="#7ee081" stroke="#2f6b33" stroke-width="1.5">
+    <path d="M20 22c14-6 22 2 22 2s-10 10-22-2z"/><path d="M8 52c-12-8-10-18-10-18s12 4 10 18z"/>
+    <path d="M24 86c14-4 20 4 20 4s-10 8-20-4z"/><path d="M146 18c-14-6-22 2-22 2s10 10 22-2z"/>
+    <path d="M156 60c12-8 10-18 10-18s-12 4-10 18z"/><path d="M144 100c-14-4-20 4-20 4s10 8 20-4z"/>
+  </g>
+  <g fill="#ffd166"><circle cx="96" cy="40" r="3"/><circle cx="80" cy="76" r="2"/><circle cx="112" cy="92" r="2.4"/></g>
+  <path d="M0 185h192v7H0z" fill="#3a2414"/>
+</svg>
