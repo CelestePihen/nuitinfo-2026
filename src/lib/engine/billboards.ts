@@ -72,44 +72,103 @@ const INSPECT_REACH = 1.65;
 const INSPECT_ANGLE = Math.PI / 10;
 const NEAR_PLANE = 0.1;
 
+/**
+ * Texture made of a base image with a line of text painted in a box (e.g. a door and its year).
+ * `box` is [x, y, width, height] as fractions of the base image.
+ */
+export interface LabelledTexture {
+  readonly key: string;
+  readonly base: string;
+  readonly text: string;
+  readonly box: readonly [number, number, number, number];
+}
+
+/** Runs once the page fonts are loaded, so text is not drawn with the fallback font. */
+function whenFontsReady(callback: () => void) {
+  void (document.fonts?.ready.then(callback) ?? callback());
+}
+
+/** Copies an image into canvases: one level, or halved levels down to 1 px (mipmaps). */
+function rasterize(
+  source: CanvasImageSource,
+  fullWidth: number,
+  fullHeight: number,
+  mipmaps: boolean,
+): HTMLCanvasElement[] {
+  const levels: HTMLCanvasElement[] = [];
+  let from = source;
+  let width = fullWidth;
+  let height = fullHeight;
+  while (width >= 1 && height >= 1) {
+    const tile = document.createElement('canvas');
+    tile.width = width;
+    tile.height = height;
+    const ctx = tile.getContext('2d');
+    if (!ctx) break;
+    ctx.drawImage(from, 0, 0, width, height);
+    levels.push(tile);
+    if (!mipmaps) break;
+    from = tile;
+    width = Math.floor(width / 2);
+    height = Math.floor(height / 2);
+  }
+  return levels;
+}
+
+/** Paints the label text, gold and centered, over a copy of its base image. */
+export function drawLabelled(
+  image: HTMLImageElement,
+  { text, box: [x, y, w, h] }: LabelledTexture,
+): HTMLCanvasElement | null {
+  const width = image.naturalWidth;
+  const height = image.naturalHeight;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.drawImage(image, 0, 0, width, height);
+  ctx.font = `${Math.round(h * height * 0.95)}px ${PLAQUE_FONT}`;
+  ctx.fillStyle = '#ffd166';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, (x + w / 2) * width, (y + h / 2) * height, w * width * 0.92);
+  return canvas;
+}
+
 /** Rasterize the local artwork once. Smaller wall tiles filter detail at a distance. */
 export function loadSceneImages(
   sources: readonly string[],
   wallSources: readonly string[] = [],
   plaques: readonly Billboard[] = [],
+  labels: readonly LabelledTexture[] = [],
 ): SceneImages {
   const images = new Map<string, HTMLCanvasElement[]>();
-  const drawPlaques = () => {
-    for (const { src, text } of plaques) {
-      const plaque = text ? drawPlaque(text) : null;
-      if (plaque) images.set(src, [plaque]);
-    }
-  };
-  // Wait for the pixel font, so labels are not drawn with the fallback one.
-  if (plaques.length) void (document.fonts?.ready.then(drawPlaques) ?? drawPlaques());
-  for (const src of new Set([...sources, ...wallSources])) {
+  if (plaques.length) {
+    whenFontsReady(() => {
+      for (const { src, text } of plaques) {
+        const plaque = text ? drawPlaque(text) : null;
+        if (plaque) images.set(src, [plaque]);
+      }
+    });
+  }
+  const textured = new Set([...wallSources, ...labels.map(({ base }) => base)]);
+  for (const src of new Set([...sources, ...textured])) {
     const image = new Image();
     image.addEventListener(
       'load',
       () => {
-        let source: HTMLImageElement | HTMLCanvasElement = image;
-        let width = image.naturalWidth;
-        let height = image.naturalHeight;
-        const levels: HTMLCanvasElement[] = [];
-        while (width >= 1 && height >= 1) {
-          const tile = document.createElement('canvas');
-          tile.width = width;
-          tile.height = height;
-          const ctx = tile.getContext('2d');
-          if (!ctx) break;
-          ctx.drawImage(source, 0, 0, width, height);
-          levels.push(tile);
-          if (!wallSources.includes(src)) break;
-          source = tile;
-          width = Math.floor(width / 2);
-          height = Math.floor(height / 2);
-        }
+        const { naturalWidth: width, naturalHeight: height } = image;
+        const levels = rasterize(image, width, height, textured.has(src));
         if (levels.length) images.set(src, levels);
+        const own = labels.filter(({ base }) => base === src);
+        if (!own.length) return;
+        whenFontsReady(() => {
+          for (const label of own) {
+            const canvas = drawLabelled(image, label);
+            if (canvas) images.set(label.key, rasterize(canvas, width, height, true));
+          }
+        });
       },
       { once: true },
     );

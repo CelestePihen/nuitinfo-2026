@@ -1,4 +1,4 @@
-import type { Billboard } from '../engine/billboards.ts';
+import type { Billboard, LabelledTexture } from '../engine/billboards.ts';
 import type { Camera } from '../engine/camera.ts';
 import type { ColoredArea, FloorDecal, WallSkin } from '../engine/decor.ts';
 import type { GridMap } from '../engine/map.ts';
@@ -49,6 +49,8 @@ export interface LevelDecor {
   readonly fogs?: readonly ColoredArea[];
   /** Colored areas of the mini-map (one per room). */
   readonly regions?: readonly ColoredArea[];
+  /** Textures with painted text, e.g. each door with its year (see doorTextureKey). */
+  readonly labels?: readonly LabelledTexture[];
 }
 
 export interface LevelDef {

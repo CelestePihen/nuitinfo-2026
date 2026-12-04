@@ -5,7 +5,14 @@ import {
   type HighlightContext,
   type SceneImages,
 } from './billboards.ts';
-import { faceCell, floorDecalRows, wallSkinAt, type FloorDecal, type WallSkin } from './decor.ts';
+import {
+  faceCell,
+  floorDecalRows,
+  textureU,
+  wallSkinAt,
+  type FloorDecal,
+  type WallSkin,
+} from './decor.ts';
 import type { Cell, CellKind } from './map.ts';
 import type { ColumnHit, View } from './raycaster.ts';
 
@@ -55,7 +62,13 @@ export const SUN_ANGLE = -Math.PI / 2;
 export const WALL_TEXTURES = {
   wall: '/museum/textures/stone.svg',
   breakable: '/museum/textures/fracture.svg',
+  door: '/museum/textures/door.svg',
 } as const;
+
+/** Image key of a given door's own texture (the door with its label), if the level made one. */
+export function doorTextureKey(doorId: string): string {
+  return `door:${doorId}`;
+}
 
 const SKY_BANDS = 12;
 const GRID_MAX_DISTANCE = 10;
@@ -280,6 +293,9 @@ interface WallDecor {
 /** Texture of a hit wall: the room's covering for plain walls, when one is loaded. */
 function wallTexture(hit: NonNullable<ColumnHit['hit']>, { images, view, skins }: WallDecor) {
   const { kind } = hit.cell;
+  if (kind === 'door') {
+    return images?.get(doorTextureKey(hit.cell.doorId ?? '')) ?? images?.get(WALL_TEXTURES.door);
+  }
   if (kind !== 'wall' && kind !== 'breakable') return undefined;
   if (kind === 'wall' && view && skins?.length) {
     const front = faceCell(hit, view);
@@ -330,7 +346,10 @@ function drawWalls(
       }
       const lod = Math.max(0, Math.min(levels.length - 1, Math.floor(Math.log2(footprint))));
       const texture = levels[lod] ?? base;
-      const texel = Math.floor(column.hit.wallX * texture.width);
+      const texel = Math.min(
+        texture.width - 1,
+        Math.floor(textureU(column.hit, decor.view) * texture.width),
+      );
       const visibleTop = Math.max(0, top);
       const visibleHeight = Math.min(height, lineHeight);
       const texelsPerPixel = texture.height / lineHeight;

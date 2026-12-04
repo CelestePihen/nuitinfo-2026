@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   drawBillboards,
   drawHighlight,
+  drawLabelled,
   drawPlaque,
   inspectableBillboard,
   loadSceneImages,
@@ -199,5 +200,54 @@ describe('cartels et objet visé', () => {
     drawHighlight(idle, screen, [], object, images, '#fffb96');
     drawHighlight(idle, screen, columns, { ...object, x: 0.5 }, images, '#fffb96');
     expect(idle.fillRect).not.toHaveBeenCalled();
+  });
+});
+
+describe('textures avec texte', () => {
+  const label = {
+    key: 'door:a',
+    base: '/door.svg',
+    text: '2006',
+    box: [0.25, 0, 0.5, 0.125],
+  } as const;
+
+  it('peint le texte centré dans sa boîte, par-dessus l’image de base', () => {
+    const ctx = { ...plaqueContext(), drawImage: vi.fn() };
+    const canvas = { width: 0, height: 0, getContext: () => ctx };
+    vi.stubGlobal('document', { createElement: () => canvas });
+    try {
+      const base = { naturalWidth: 192, naturalHeight: 192 } as HTMLImageElement;
+      expect(drawLabelled(base, label)).toBe(canvas);
+      expect(ctx.drawImage).toHaveBeenCalledWith(base, 0, 0, 192, 192);
+      expect(ctx.fillText).toHaveBeenCalledWith('2006', 96, 12, expect.any(Number));
+      vi.stubGlobal('document', { createElement: () => ({ getContext: () => null }) });
+      expect(drawLabelled(base, label)).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('compose chaque porte avec son année une fois l’image de base chargée', () => {
+    const drawImage = vi.fn();
+    const Image = vi.fn(
+      class extends EventTarget {
+        naturalWidth = 4;
+        naturalHeight = 4;
+        set src(_src: string) {
+          this.dispatchEvent(new Event('load'));
+        }
+      },
+    );
+    vi.stubGlobal('Image', Image);
+    vi.stubGlobal('document', {
+      createElement: () => ({ getContext: () => ({ ...plaqueContext(), drawImage }) }),
+    });
+    try {
+      const loaded = loadSceneImages([], [], [], [label]);
+      expect(loaded.get('/door.svg')?.length).toBe(3);
+      expect(loaded.get('door:a')?.length).toBe(3);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

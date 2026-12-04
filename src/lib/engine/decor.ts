@@ -97,6 +97,17 @@ export function faceCell(hit: RayHit, view: View): { x: number; y: number } {
   return { x: hit.cellX, y: hit.cellY + (view.y < hit.cellY ? -1 : 1) };
 }
 
+/**
+ * Horizontal texture coordinate of a hit, so that every face reads left to right as seen by the
+ * viewer. Raw `wallX` runs along the world axis: it is mirrored on faces seen from the east
+ * (looking west) or from the north (looking south).
+ */
+export function textureU(hit: RayHit, view?: View): number {
+  if (!view) return hit.wallX;
+  const mirrored = hit.side === 0 ? view.x > hit.cellX : view.y < hit.cellY;
+  return mirrored ? 1 - hit.wallX : hit.wallX;
+}
+
 /** Texture covering the wall face seen from floor cell (x, y): first matching skin wins. */
 export function wallSkinAt(skins: readonly WallSkin[], x: number, y: number): string | undefined {
   const skin = skins.find((s) => x >= s.x0 && x <= s.x1 && y >= s.y0 && y <= s.y1);

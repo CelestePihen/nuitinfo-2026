@@ -6,6 +6,7 @@ import {
   SUN_ANGLE,
   WALL_TEXTURES,
   directionScreenX,
+  doorTextureKey,
   fade,
   floorGrid,
   fogged,
@@ -280,4 +281,34 @@ describe('brouillard teinté et objet visé', () => {
       expect.any(Number),
     );
   });
+});
+
+it('dessine une vraie porte : la sienne, sinon la porte générique, sinon sa couleur', () => {
+  const hit = {
+    distance: 1,
+    cellX: 2,
+    cellY: 1,
+    side: 0,
+    wallX: 0.5,
+    cell: { kind: 'door', doorId: 'a' },
+  } as const;
+  const own = { width: 64, height: 64 } as HTMLCanvasElement;
+  const generic = { width: 32, height: 32 } as HTMLCanvasElement;
+  const { ctx } = fakeContext();
+  renderFrame(ctx, 10, 64, [{ hit, perpDistance: 1 }], {
+    images: new Map([
+      [doorTextureKey('a'), [own]],
+      [WALL_TEXTURES.door, [generic]],
+    ]),
+  });
+  expect(ctx.drawImage).toHaveBeenCalledWith(own, 32, 0, 1, 64, 0, 0, 10, 64);
+  renderFrame(ctx, 10, 64, [{ hit: { ...hit, cell: { kind: 'door' } }, perpDistance: 1 }], {
+    images: new Map([[WALL_TEXTURES.door, [generic]]]),
+  });
+  expect(ctx.drawImage).toHaveBeenCalledWith(generic, 16, 0, 1, 32, 0, 0, 10, 64);
+  const { ctx: plain, calls } = fakeContext();
+  renderFrame(plain, 10, 64, [{ hit, perpDistance: 1 }], { images: new Map() });
+  expect(plain.drawImage).not.toHaveBeenCalled();
+  const doorColor = fade(DEFAULT_PALETTE.cells.door, lightFactor(1, 0));
+  expect(calls.some(({ fill }) => fill === doorColor)).toBe(true);
 });
