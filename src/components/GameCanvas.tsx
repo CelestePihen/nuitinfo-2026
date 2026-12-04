@@ -19,7 +19,8 @@ import {
   WALL_TEXTURES,
   type Palette,
 } from '../lib/engine/renderer.ts';
-import type { createVrView } from '../lib/engine/vrView.ts';
+import { inspectionHint, vrHudLines } from '../lib/engine/vrHud.ts';
+import type { createVrView, VrFrame } from '../lib/engine/vrView.ts';
 import {
   createGame,
   currentEra,
@@ -50,7 +51,6 @@ export interface GameCanvasProps {
   readonly spawn?: Camera | undefined;
   /** A panel is open: the world freezes and the timer stops. */
   readonly paused?: boolean;
-  readonly vrEnabled?: boolean;
   /** Keys held on the touch pad (key codes, same as the keyboard). */
   readonly virtualKeys?: ReadonlySet<string>;
   readonly onEnd?: (state: GameState) => void;
@@ -68,7 +68,7 @@ export function canvasWidthFor(clientWidth: number, clientHeight: number): numbe
 
 /** Shares one run between the desktop canvas and the immersive WebXR view. */
 export function GameCanvas(props: GameCanvasProps) {
-  const { level, spawn, vrEnabled } = props;
+  const { level, spawn } = props;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const latest = useRef(props);
   const enterVr = useRef<(() => Promise<void>) | null>(null);
@@ -140,6 +140,8 @@ export function GameCanvas(props: GameCanvasProps) {
     let disposed = false;
     let starting = false;
     let session: XRSession | null = null;
+    /** Session already asked to end (a panel opened while in the headset). */
+    let leaving: XRSession | null = null;
     let vrView: Awaited<ReturnType<typeof createVrView>> | null = null;
     const pressed = new Set<string>();
 
@@ -173,10 +175,12 @@ export function GameCanvas(props: GameCanvasProps) {
     };
 
     /** Uses the aimed object (enter a gallery, inspect a work). False when nothing is aimed at. */
-    const activateTarget = () => {
+    const activateTarget = (lookOffset: number) => {
       if (!targetObject) return false;
       if ('destination' in targetObject) {
-        state = { ...state, camera: targetObject.destination };
+        // In the headset, the body turns so that the gaze faces the destination's direction.
+        const { destination } = targetObject;
+        state = { ...state, camera: { ...destination, angle: destination.angle - lookOffset } };
         targetObject = undefined;
         setInspection(undefined);
       } else latest.current.onInspect?.(targetObject.path);
@@ -199,7 +203,8 @@ export function GameCanvas(props: GameCanvasProps) {
       // A key tap shorter than a frame still counts (latched on keydown).
       const tapped = actionPressed || (input.action && !previousInput.action);
       actionPressed = false;
-      const action = tapped && !activateTarget();
+      const lookOffset = view?.lookOffset ?? 0;
+      const action = tapped && !activateTarget(lookOffset);
       const next = stepGame(state, level, {
         now,
         dt,
@@ -209,7 +214,9 @@ export function GameCanvas(props: GameCanvasProps) {
       });
       state = next.state;
       previousInput = input;
-      const nextTarget = inspectableBillboard(state.map, state.camera, objects);
+      // In the headset, the visitor aims with their gaze, not with their body.
+      const gaze = { ...state.camera, angle: state.camera.angle + lookOffset };
+      const nextTarget = inspectableBillboard(state.map, gaze, objects);
       if (nextTarget !== targetObject) {
         targetObject = nextTarget;
         setInspection(nextTarget);
@@ -309,16 +316,44 @@ export function GameCanvas(props: GameCanvasProps) {
       frame = requestAnimationFrame(loop);
     };
 
+    /** One headset frame: the shared run, and what the headset shows of it. */
+    const advanceVr = (
+      now: number,
+      input: InputState,
+      view: PlayerView,
+      tracked: Point,
+    ): VrFrame => {
+      // Panels are HTML pages: leave the headset so the visitor can read the one just opened.
+      if (latest.current.paused && session && leaving !== session) {
+        leaving = session;
+        void session.end().catch(() => undefined);
+      }
+      const display = advance(now, input, view, tracked);
+      const { camera } = display.state;
+      return {
+        state: display.state,
+        fog: updateFog(camera),
+        hud: vrHudLines({
+          ...display,
+          timed: isTimed(level),
+          place: zoneAt(level, camera.x, camera.y)?.name ?? level.name,
+          inspection: targetObject,
+        }),
+      };
+    };
+
     const releaseVr = () => {
       const activeSession = session;
       session = null;
+      leaving = null;
       vrView?.dispose();
       vrView = null;
       return activeSession;
     };
 
     const canEnterVr = () => !disposed && !latest.current.paused && state.status === 'playing';
-    const xr = vrEnabled ? navigator.xr : undefined;
+    // The whole museum can be visited in a headset, wherever the browser supports it.
+    const xr = navigator.xr;
     if (xr) {
       void xr.isSessionSupported('immersive-vr').then(
         (supported) => {
@@ -354,7 +389,14 @@ export function GameCanvas(props: GameCanvasProps) {
           );
           const { createVrView: connect } = await import('../lib/engine/vrView.ts');
           if (session !== requested) return;
-          const view = await connect(requested, state.map, latest.current.palette);
+          const view = await connect(requested, {
+            map: state.map,
+            palette: latest.current.palette,
+            images,
+            objects: scene,
+            decals,
+            wallSkins,
+          });
           if (session !== requested || !canEnterVr()) {
             view.dispose();
             if (session === requested) await requested.end();
@@ -366,7 +408,7 @@ export function GameCanvas(props: GameCanvasProps) {
           pressed.clear();
           previousInput = NEUTRAL_INPUT;
           last = performance.now();
-          view.start(state, advance);
+          view.start(state, advanceVr);
           setVrStatus('active');
         } catch {
           await releaseVr()
@@ -393,7 +435,10 @@ export function GameCanvas(props: GameCanvasProps) {
       canvas.removeEventListener('keyup', onKeyUp);
       canvas.removeEventListener('blur', onBlur);
     };
-  }, [level, spawn, vrEnabled]);
+  }, [level, spawn]);
+
+  const timed = isTimed(level);
+  const vrLabel = timed ? 'Jouer en VR' : 'Visiter en VR';
 
   return (
     <div className="game">
@@ -415,7 +460,7 @@ export function GameCanvas(props: GameCanvasProps) {
         />
       )}
       {level.objects && <span className="game__reticle" aria-hidden="true" />}
-      {isTimed(level) && (
+      {timed && (
         <dl className="game__stats hud-box">
           <div>
             <dt>Temps</dt>
@@ -436,32 +481,29 @@ export function GameCanvas(props: GameCanvasProps) {
         </dl>
       )}
       <output className="game__event hud-box" aria-live="polite">
-        {inspection && !props.paused
-          ? `${inspection.label} · Espace pour ${'destination' in inspection ? 'entrer' : 'examiner'}`
-          : hud.state.lastEvent}
+        {inspection && !props.paused ? inspectionHint(inspection, 'Espace') : hud.state.lastEvent}
       </output>
-      {vrEnabled &&
-        vrStatus !== 'unavailable' &&
-        !props.paused &&
-        hud.state.status === 'playing' && (
-          <div className="game__vr">
-            <button
-              type="button"
-              disabled={vrStatus === 'starting' || vrStatus === 'active'}
-              onClick={() => void enterVr.current?.()}
-              aria-describedby="aide-vr"
-            >
-              {vrStatus === 'starting' ? 'Ouverture de la VR…' : 'Jouer en VR'}
-            </button>
-            <small id="aide-vr" className="hud-box">
-              Vise du regard. Stick gauche pour te déplacer, stick droit pour tourner par crans.
-              Gâchette gauche pour ouvrir, droite pour scanner.
-            </small>
-            {vrStatus === 'error' && (
-              <output className="hud-box">La VR n’a pas pu démarrer. Tu peux réessayer.</output>
-            )}
-          </div>
-        )}
+      {vrStatus !== 'unavailable' && !props.paused && hud.state.status === 'playing' && (
+        <div className="game__vr">
+          <button
+            type="button"
+            disabled={vrStatus === 'starting' || vrStatus === 'active'}
+            onClick={() => void enterVr.current?.()}
+            aria-describedby="aide-vr"
+          >
+            {vrStatus === 'starting' ? 'Ouverture de la VR…' : vrLabel}
+          </button>
+          <small id="aide-vr" className="hud-box">
+            Vise du regard. Stick gauche pour te déplacer, stick droit pour tourner par crans.{' '}
+            {timed
+              ? 'Gâchette gauche pour ouvrir, droite pour scanner.'
+              : 'Gâchette gauche pour examiner : la fiche s’ouvre hors du casque.'}
+          </small>
+          {vrStatus === 'error' && (
+            <output className="hud-box">La VR n’a pas pu démarrer. Tu peux réessayer.</output>
+          )}
+        </div>
+      )}
     </div>
   );
 }

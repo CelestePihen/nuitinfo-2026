@@ -58,9 +58,11 @@ de 2006 à 2046 se lit d'un coup d'œil.
 | Scanner (détruit un mur fissuré, −5 pts) | F                          | RT / RB      | F       |
 | Plan / aide / fermer une fenêtre         | M / H / Échap              | —            | —       |
 
-**Mode VR** : ouvre `/dedale` dans Meta Quest Browser, sélectionne **Entrer**, puis **Jouer en VR**.
-Vise du regard, déplace-toi au stick gauche et tourne par crans au stick droit. La gâchette gauche
-ouvre les portes, la droite active le scanner.
+**Mode VR** : tout le musée se visite au casque. Ouvre le site dans Meta Quest Browser puis
+sélectionne **Visiter en VR** dans le hall, ou **Jouer en VR** une fois dans les réserves (`/dedale`,
+**Entrer**). Vise du regard, déplace-toi au stick gauche et tourne par crans au stick droit. La
+gâchette gauche examine l'œuvre visée (la fiche s'ouvre hors du casque, relance la VR en la fermant)
+ou ouvre les portes ; la droite active le scanner.
 
 **Portes-époques** (niveau « les réserves du musée ») : chaque porte est une année et rappelle une œuvre du musée ; la
 sortie est en 2046 (le HUD affiche l'époque). 2006 : +20 points · 2012 : commandes inversées (cachée) · 2019 : +15
