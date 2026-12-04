@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="plinth" x2="0" y2="1">
+      <stop stop-color="#37495e"/><stop offset="1" stop-color="#172233"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="154" rx="62" ry="6" fill="#0c121d" opacity=".75"/>
+  <path d="M24 133h112v17l-13 8H38l-14-8z" fill="url(#plinth)" stroke="#718195" stroke-width="2"/>
+  <path d="m24 133 20-13h73l19 13-14 7H39z" fill="#384b5e" stroke="#91a2ae" stroke-width="2"/>
+  <path d="M46 146h68" fill="none" stroke="#79ddeb" stroke-width="3"/>
+  <g>
+    <circle cx="80" cy="72" r="44" fill="#265d8c" stroke="#b1edec" stroke-width="3"/>
+    <path d="M53 38q23 3 31 14l-9 11-16 1-11 12-10-8q2-19 15-30zm48 3q20 13 22 35l-10-7-9 6-19-4 3-15 12-6zm-34 40 14-6 14 14-9 20-9 5-5-14-10-7z" fill="#73c9af"/>
+    <path d="M37 73h86M46 51h68M45 93h70m-35-65c-31 17-31 71 0 88m0-88c31 17 31 71 0 88" fill="none" stroke="#b1edec" stroke-width="1" opacity=".65"/>
+    <path d="M28 103q12-8 24 0t24 0 24 0 24 0l11-3" fill="none" stroke="#dbffff" stroke-width="2"/>
+  </g>
+</svg>

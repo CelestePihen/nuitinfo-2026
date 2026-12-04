@@ -20,6 +20,7 @@ Statuts : 🔲 à faire · 🔄 en cours · ✅ fait
 | Hébergement + secrets de déploiement                                                 | —                 |                       | 🔲     |
 | Pitch 170-180 s : planches SVG + caméra ✅ ; reste voix off, musique, VTT            | SI4P              |                       | 🔄     |
 | Musée modélisé d'après le tableau : 5 salles de la galerie, auditorium, salle perdue | National          |                       | ✅     |
+| Galeries en vue 3D : pièces sur socle (SVG), minicarte                               | National          |                       | ✅     |
 | Corriger « Nb d'œuvres » du tableau (77 annoncées, 72 lignes réelles)                | National          |                       | 🔲     |
 | Roue des visites et cartes TCG du Grand Casino (tableau)                             | CGI               |                       | 🔲     |
 | README : sections défis (lien du jeu, actions cachées, CESI)                         | Lasergame / CESI  |                       | ✅     |

@@ -38,3 +38,17 @@ describe('stepCamera', () => {
     expect(next.x).toBeCloseTo(1.8);
   });
 });
+
+it('bloque la traversée du socle tout en laissant contourner l’objet', () => {
+  const { map: gallery, start } = parseLevel(['#####', '#...#', '#P..#', '#...#', '#####']);
+  const camera = { ...start, angle: 0 };
+  const nav = { forward: 1, strafe: 0, turn: 0 };
+  const obstacles = [
+    { x: 2.5, y: 2.5, radius: 0.34 },
+    { x: 2.5, y: 1.5 },
+  ];
+  expect(stepCamera(gallery, camera, nav, 0.2, undefined, obstacles).x).toBe(1.5);
+  expect(stepCamera(gallery, { ...camera, y: 1.5 }, nav, 0.2, undefined, obstacles).x).toBeCloseTo(
+    2.1,
+  );
+});

@@ -1,5 +1,8 @@
-import type { Camera } from '../engine/camera.ts';
+import { DEFAULT_SPEEDS, normalizeAngle, stepCamera, type Camera } from '../engine/camera.ts';
+import { invertControls, type InputState } from '../engine/input.ts';
 import { clearCell, getCell, parseLevel } from '../engine/map.ts';
+import { facingCell } from '../engine/raycaster.ts';
+import { kioskTarget } from './places.ts';
 import type { ActiveEffect, DoorEffect, GameState, LevelDef, TimedEffectType } from './types.ts';
 
 export const BREAK_WALL_COST = 5;
@@ -7,6 +10,22 @@ export const EXIT_BONUS = 100;
 /** The visit starts in 2006; the storerooms' exit opens onto 2046. */
 export const START_YEAR = 2006;
 export const END_YEAR = 2046;
+const REACH = 1.2;
+const SCANNER_RANGE = 3;
+
+export interface PlayerView {
+  readonly lookOffset: number;
+  readonly turnStep: number;
+  readonly moveScale: number;
+}
+
+interface GameFrame {
+  readonly now: number;
+  readonly dt: number;
+  readonly input: InputState;
+  readonly previousInput: InputState;
+  readonly view?: PlayerView;
+}
 
 /** `spawn` overrides the map start (e.g. back in the hall, in front of the storerooms). */
 export function createGame(level: LevelDef, now: number, spawn?: Camera): GameState {
@@ -187,6 +206,42 @@ export function tick(state: GameState, level: LevelDef, now: number): GameState 
     };
   }
   return next;
+}
+
+/** Advances a frame. A tracked view can look independently from the player's body heading. */
+export function stepGame(state: GameState, level: LevelDef, frame: GameFrame) {
+  if (state.status !== 'playing') return { state, kiosk: null };
+  const { now, dt, previousInput, view } = frame;
+  const input = isEffectActive(state, 'invertControls', now)
+    ? invertControls(frame.input)
+    : frame.input;
+  const lookOffset = view?.lookOffset ?? 0;
+  const snap = input.turn * (view?.turnStep ?? 0);
+  const camera = stepCamera(
+    state.map,
+    { ...state.camera, angle: state.camera.angle + snap + lookOffset },
+    view ? { ...input, turn: 0 } : input,
+    dt,
+    {
+      ...DEFAULT_SPEEDS,
+      move: DEFAULT_SPEEDS.move * speedFactor(state, now) * (view?.moveScale ?? 1),
+    },
+    level.objects ?? [],
+  );
+  let next = { ...state, camera: { ...camera, angle: normalizeAngle(camera.angle - lookOffset) } };
+  let kiosk: string | null = null;
+  if (input.action && !previousInput.action) {
+    const target = facingCell(next.map, camera, REACH);
+    if (target) {
+      kiosk = kioskTarget(level, target.cell);
+      if (!kiosk) next = openDoor(next, level, target.cellX, target.cellY, now);
+    }
+  }
+  if (input.shoot && !previousInput.shoot) {
+    const target = facingCell(next.map, { ...next.camera, angle: camera.angle }, SCANNER_RANGE);
+    if (target) next = breakWall(next, target.cellX, target.cellY, now);
+  }
+  return { state: tick(next, level, now), kiosk };
 }
 
 export function elapsedMs(state: GameState, now: number): number {

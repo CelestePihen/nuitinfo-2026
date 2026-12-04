@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="plaster" x2="0.2" y2="1">
+      <stop stop-color="#9d6857"/><stop offset=".42" stop-color="#7f5148"/><stop offset="1" stop-color="#523840"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0h192v192H0z" fill="url(#plaster)"/>
+  <path d="M0 24h192M0 62h192M0 135h192M0 171h192" stroke="#d0a478" stroke-width="2" opacity=".45"/>
+  <path d="m0 64 40-1 13 18 27 3 16 18 21 14 3 20 24 9 15 27 33-1M100 0l2 38-13 21 7 19-16 6m16 18 24-14 11-33 22-8 11-25 28 1m-95 79-19 16-26 2-15 24-22 5L0 169m120-33-19 21 2 35m-47-72-7-15-24-7m96-10 18 3 12-12 41 4" fill="none" stroke="#f0ab77" stroke-width="6" opacity=".8"/>
+  <path d="m0 62 40-1 13 18 27 3 16 18 21 14 3 20 24 9 15 27 33-1M100 0l2 36-13 21 7 19-16 6m16 18 24-14 11-33 22-8 11-25 28 1m-95 79-19 16-26 2-15 24-22 5L0 167m120-33-19 21 2 37m-47-74-7-15-24-7m96-10 18 3 12-12 41 4" fill="none" stroke="#32303a" stroke-width="4"/>
+  <path d="m26 33 11-4 9 2m90-9 12-4m-20 134 9 6m-78 9 13-4M23 120l7-1m130-13 12 4" fill="none" stroke="#e8a77c" opacity=".6" stroke-width="2"/>
+</svg>

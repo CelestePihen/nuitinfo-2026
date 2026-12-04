@@ -16,14 +16,16 @@ type Priority = 0 | 1 | 2;
 
 /** One short, useful line per place: hall zones, open panels and the timed maze. */
 const PLACE_LINES: Readonly<Record<string, string>> = {
-  hall: 'Salut, moi c’est Mnémo. Va vers une borne lumineuse et appuie sur Espace.',
+  hall: 'Salut, moi c’est Mnémo. Les galeries sont à l’ouest. Approche un objet et appuie sur Espace.',
   accueil: 'Le classement est ici. Pour y figurer, passe par les réserves, au sud.',
   casino: 'Réel ou futur ? Mise tes jetons. Le croupier peut bluffer.',
   reserves: 'Borne verte : 3 minutes pour traverser les réserves.',
   dedale:
     'Chaque porte est une époque, la sortie est en 2046. ZQSD pour bouger, Espace pour les portes, F pour scanner.',
-  galerie: 'Cinq bornes, cinq salles. Approche-toi et appuie sur Espace.',
-  auditorium: 'Le pitch en BD parlante, sous-titré. Installe-toi.',
+  'passage-galeries':
+    'Approche-toi du panneau Galeries et appuie sur Espace pour entrer. Sur le pavé tactile, touche A.',
+  galerie: 'Cinq salles et un auditorium. Vise une pièce sur son socle et appuie sur Espace.',
+  auditorium: 'Le pitch en BD parlante, sous-titré. Vise l’écran et appuie sur Espace.',
   plan: 'Tout le musée est ici, sans avoir à marcher.',
   introuvable: 'Salle perdue. Souvenir effacé, faites vos jeux.',
 };

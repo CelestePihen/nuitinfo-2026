@@ -22,16 +22,16 @@ Tests, lint, build : voir [AGENTS.md](AGENTS.md#commandes-toutes-via-docker) ou 
 ## Le musée (sujet national)
 
 Tout le site est le jeu : on arrive sur le **pitch** (BD parlante, passable avec Échap, « Ne plus afficher »), puis
-directement dans le **hall** du musée en faux 3D. Chaque salle s'ouvre en approchant de sa borne lumineuse et en
-appuyant sur Espace ; son contenu s'affiche dans une fenêtre par-dessus le hall, avec sa propre adresse.
+directement dans le **hall** du musée en faux 3D. À l’ouest, un passage mène à six salles traversables. Approchez
+une pièce sur son socle, regardez-la et appuyez sur Espace pour ouvrir sa fiche.
 
-| Borne                  | Salle                                              | Adresse                   | Contenu                                                                                   |
-| ---------------------- | -------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------- |
-| Jaune (nord)           | Accueil                                            | `/accueil`, `/classement` | Le concept, le classement, revoir le pitch                                                |
-| Rose (est)             | Grand Casino du Temps                              | `/casino`                 | « Réel ou futur ? » (défi CGI)                                                            |
-| Verte (sud)            | Réserves                                           | `/dedale`, `/visite`      | Le labyrinthe chronométré (défi Lasergame)                                                |
-| 4 à 8 (ouest, galerie) | Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | Les 5 salles du tableau : 53 réussites de 2006 à 2046 + les archives de la Nuit de l'Info |
-| Argentée (sud-est)     | Auditorium                                         | `/auditorium`             | Projection du pitch (défi SI4P)                                                           |
+| Borne                   | Salle                                                         | Adresse                   | Contenu                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Jaune (nord)            | Accueil                                                       | `/accueil`, `/classement` | Le concept, le classement, revoir le pitch                                                                                 |
+| Rose (est)              | Grand Casino du Temps                                         | `/casino`                 | « Réel ou futur ? » (défi CGI)                                                                                             |
+| Verte (sud)             | Réserves                                                      | `/dedale`, `/visite`      | Le labyrinthe chronométré (défi Lasergame)                                                                                 |
+| Passage (ouest)         | Galeries : Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | Les 5 salles du tableau : des pièces sur socle à examiner, 53 réussites de 2006 à 2046 + les archives de la Nuit de l'Info |
+| Écran (galerie sud-est) | Auditorium                                                    | `/auditorium`             | Projection du pitch (défi SI4P)                                                                                            |
 
 - **Modèle du musée** (`src/content/museum.ts`) : les 10 espaces du tableau de l'équipe (Hall du Voyageur, 5 salles,
   Grand Casino du Temps, Réserves, Auditorium, Salle perdue), leur rôle, leur défi et leur adresse.
@@ -43,7 +43,7 @@ appuyant sur Espace ; son contenu s'affiche dans une fenêtre par-dessus le hall
 
 ## Défi Lasergame — « Dédale »
 
-- **Lien du jeu** : [À COMPLÉTER]/dedale (ou la porte verte « Réserves », au sud du hall)
+- **Lien du jeu** : [À COMPLÉTER]/dedale (ou la borne verte « Réserves », au sud du hall)
 - **Aide** : HUD transparent (touche H), plan (touche M), rappels de Mnémo. Sur mobile : pavé tactile à l'écran.
 
 | Action                                   | Clavier (AZERTY / QWERTY)  | Manette      | Tactile |
@@ -51,9 +51,13 @@ appuyant sur Espace ; son contenu s'affiche dans une fenêtre par-dessus le hall
 | Avancer / reculer                        | Z / S ou W / S, ↑ / ↓      | stick gauche | ▲ / ▼   |
 | Pas de côté                              | Q / D ou A / D             | stick gauche | —       |
 | Tourner                                  | ← / → (ou A / E en AZERTY) | stick droit  | ◀ / ▶   |
-| Ouvrir une porte, utiliser une borne     | Espace ou Entrée           | A            | A       |
+| Ouvrir une porte, examiner un objet      | Espace ou Entrée           | A            | A       |
 | Scanner (détruit un mur fissuré, −5 pts) | F                          | RT / RB      | F       |
 | Plan / aide / fermer une fenêtre         | M / H / Échap              | —            | —       |
+
+**Mode VR** : ouvre `/dedale` dans Meta Quest Browser, sélectionne **Entrer**, puis **Jouer en VR**.
+Vise du regard, déplace-toi au stick gauche et tourne par crans au stick droit. La gâchette gauche
+ouvre les portes, la droite active le scanner.
 
 **Portes-époques** (niveau « les réserves du musée ») : chaque porte est une année et rappelle une œuvre du musée ; la
 sortie est en 2046 (le HUD affiche l'époque). 2006 : +20 points · 2012 : commandes inversées (cachée) · 2019 : +15

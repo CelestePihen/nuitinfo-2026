@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { parseLevel } from './map.ts';
 import { castColumns } from './raycaster.ts';
 import {
   DEFAULT_PALETTE,
   SUN_ANGLE,
+  WALL_TEXTURES,
   directionScreenX,
   floorGrid,
   lightFactor,
@@ -17,6 +18,7 @@ function fakeContext() {
   const calls: { fill: string; rect: number[] }[] = [];
   const ctx: Ctx2D = {
     fillStyle: '',
+    drawImage: vi.fn(),
     fillRect(x, y, w, h) {
       calls.push({ fill: String(this.fillStyle), rect: [x, y, w, h] });
     },
@@ -130,4 +132,48 @@ describe('renderFrame', () => {
     const expected = shade(DEFAULT_PALETTE.cells.kiosk, Math.max(0.85, fog));
     expect(calls.some((call) => call.fill === expected)).toBe(true);
   });
+});
+
+it('échantillonne la tranche de la texture SVG et distingue un mur destructible', () => {
+  const stone = { width: 192, height: 192 } as HTMLCanvasElement;
+  const fracture = { width: 160, height: 160 } as HTMLCanvasElement;
+  const images = new Map([
+    [WALL_TEXTURES.wall, [stone]],
+    [WALL_TEXTURES.breakable, [fracture]],
+  ]);
+  const { ctx, calls } = fakeContext();
+  const hit = { distance: 1, cellX: 2, cellY: 1, side: 0, wallX: 0.25 } as const;
+  renderFrame(
+    ctx,
+    80,
+    60,
+    [
+      { perpDistance: 1, hit: { ...hit, cell: { kind: 'wall' } } },
+      { perpDistance: 2, hit: { ...hit, cell: { kind: 'breakable' } } },
+    ],
+    { images, palette: { ...DEFAULT_PALETTE, ceiling: '#151923' } },
+  );
+  expect(ctx.drawImage).toHaveBeenNthCalledWith(1, stone, 48, 0, 1, 192, 0, 0, 40, 60);
+  expect(ctx.drawImage).toHaveBeenNthCalledWith(2, fracture, 40, 0, 1, 160, 40, 15, 40, 30);
+  expect(calls[0]?.fill).toBe('#151923');
+  expect(calls.some(({ fill }) => fill.startsWith('rgba(0, 0, 0,'))).toBe(true);
+});
+
+it('conserve les coordonnées murales en gros plan et filtre les détails au loin', () => {
+  const tile = { width: 128, height: 128 } as HTMLCanvasElement;
+  const small = { width: 64, height: 64 } as HTMLCanvasElement;
+  const images = new Map([[WALL_TEXTURES.wall, [tile, small]]]);
+  const hit = {
+    distance: 1,
+    cellX: 2,
+    cellY: 1,
+    side: 0,
+    wallX: 0.5,
+    cell: { kind: 'wall' },
+  } as const;
+  const { ctx } = fakeContext();
+  renderFrame(ctx, 10, 64, [{ hit, perpDistance: 0.125 }], { images });
+  expect(ctx.drawImage).toHaveBeenCalledWith(tile, 64, 56, 1, 16, 0, 0, 10, 64);
+  renderFrame(ctx, 10, 64, [{ hit, perpDistance: 4 }], { images });
+  expect(ctx.drawImage).toHaveBeenCalledWith(small, 32, 0, 1, 64, 0, 24, 10, 16);
 });

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="plinth" x2="0" y2="1">
+      <stop stop-color="#37495e"/><stop offset="1" stop-color="#172233"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="154" rx="62" ry="6" fill="#0c121d" opacity=".75"/>
+  <path d="M24 133h112v17l-13 8H38l-14-8z" fill="url(#plinth)" stroke="#718195" stroke-width="2"/>
+  <path d="m24 133 20-13h73l19 13-14 7H39z" fill="#384b5e" stroke="#91a2ae" stroke-width="2"/>
+  <path d="M46 146h68" fill="none" stroke="#f895d5" stroke-width="3"/>
+  <g>
+    <path d="m25 82 20-25 73-3 18 28-14 35H39z" fill="#482c53" stroke="#ee9acc" stroke-width="3"/>
+    <ellipse cx="80" cy="79" rx="55" ry="22" fill="#693c73" stroke="#ffc2e4" stroke-width="3"/>
+    <path d="m57 72-4-30 21-4 6 30zm23-4 7-31 21 4-7 33z" fill="#f5d6e8" stroke="#5c3d6c" stroke-width="2"/>
+    <path d="m94 48 5 9-9 7-4-9zm-32 3 8 6-5 8-8-6z" fill="#ae4d7b"/>
+    <ellipse cx="113" cy="81" rx="10" ry="5" fill="#eeae79" stroke="#ffdec0" stroke-width="2"/>
+    <text x="80" y="111" fill="#ffe2f2" font-family="monospace" font-size="13" text-anchor="middle" font-weight="bold">CASINO</text>
+  </g>
+</svg>

@@ -1,51 +1,48 @@
 import { describe, expect, it } from 'vitest';
+import { EXHIBITIONS } from '../../content/exhibitions.ts';
+import { ROOMS } from '../../content/rooms.ts';
 import { findCells, getCell, isSolid, parseLevel } from '../engine/map.ts';
 import { findPath } from '../game/pathfinding.ts';
 import { zoneAt } from '../game/places.ts';
-import { ROOMS } from '../../content/rooms.ts';
-import { HALL_LEVEL, HALL_PALETTE, HALL_RETURN_SPAWN } from './hall.ts';
-import { isPanelId } from './panels.ts';
+import { HALL_LEVEL, HALL_RETURN_SPAWN } from './hall.ts';
+import { PANEL_PATHS, panelForPath } from './panels.ts';
 
 const { map, start } = parseLevel(HALL_LEVEL.rows);
-const NEIGHBORS = [
-  [1, 0],
-  [-1, 0],
-  [0, 1],
-  [0, -1],
-] as const;
 
 describe('hall du musée', () => {
   it('n’a pas de chrono', () => {
     expect(Number.isFinite(HALL_LEVEL.timeLimitMs)).toBe(false);
   });
 
-  it('rend chaque borne atteignable et reliée à un panneau', () => {
-    const kiosks = findCells(map, 'kiosk');
-    expect(kiosks).toHaveLength(9);
-    for (const kiosk of kiosks) {
-      const id = getCell(map, kiosk.x, kiosk.y).kioskId ?? '';
-      expect(isPanelId(HALL_LEVEL.kiosks?.[id] ?? '')).toBe(true);
-      const reachable = NEIGHBORS.some(
-        ([dx, dy]) => findPath(map, start, { x: kiosk.x + dx, y: kiosk.y + dy }) !== null,
-      );
-      expect(reachable, `borne ${id}`).toBe(true);
+  it('permet d’entrer dans chaque galerie et d’approcher chaque objet', () => {
+    expect(findCells(map, 'kiosk')).toHaveLength(0);
+    const objects = HALL_LEVEL.objects ?? [];
+    const works = ROOMS.reduce((total, room) => total + EXHIBITIONS[room.id].length, 0);
+    // Welcome desk, casino, storerooms, gallery directory, the works and the auditorium.
+    expect(objects.filter(({ action }) => action)).toHaveLength(4 + works + 1);
+    for (const object of objects) {
+      expect(isSolid(getCell(map, object.x, object.y))).toBe(false);
+      expect(findPath(map, start, object)).not.toBeNull();
+    }
+    for (const action of objects
+      .map((object) => object.action)
+      .filter((candidate) => candidate !== undefined && 'path' in candidate)) {
+      expect(panelForPath(action.path.split('#')[0] ?? '')).not.toBe('introuvable');
+    }
+    for (const room of ROOMS) {
+      const roomObjects = objects.filter(({ x, y }) => zoneAt(HALL_LEVEL, x, y)?.id === room.id);
+      expect(roomObjects).toHaveLength(EXHIBITIONS[room.id].length);
     }
   });
 
-  it('expose les cinq salles du tableau dans la galerie, chacune à sa couleur', () => {
-    const targets = Object.values(HALL_LEVEL.kiosks ?? {});
-    for (const room of ROOMS) expect(targets).toContain(room.id);
-    expect(targets).toContain('auditorium');
-    const kiosks = Object.entries(HALL_LEVEL.kiosks ?? {});
-    const roomColors = kiosks.flatMap(([id, target]) => {
-      const room = ROOMS.find((candidate) => candidate.id === target);
-      return room ? [[HALL_PALETTE.kiosks?.[id], room.color]] : [];
-    });
-    expect(roomColors).toHaveLength(ROOMS.length);
-    for (const [actual, expected] of roomColors) expect(actual).toBe(expected);
-    expect(kiosks.every(([id]) => HALL_PALETTE.kiosks?.[id] !== undefined)).toBe(true);
-    expect(zoneAt(HALL_LEVEL, 3.5, 4.5)?.id).toBe('galerie');
-    expect(zoneAt(HALL_LEVEL, 10.5, 7.5)?.id).toBe('auditorium');
+  it('expose les cinq salles du tableau et l’auditorium dans la galerie', () => {
+    const paths = (HALL_LEVEL.objects ?? []).flatMap(({ action }) =>
+      action && 'path' in action ? [action.path.split('#')[0]] : [],
+    );
+    for (const room of ROOMS) expect(paths).toContain(PANEL_PATHS[room.id]);
+    expect(paths).toContain(PANEL_PATHS.auditorium);
+    expect(zoneAt(HALL_LEVEL, 3.5, 4.5)?.id).toBe('passage-galeries');
+    expect(zoneAt(HALL_LEVEL, 20.5, 21.5)?.id).toBe('auditorium');
   });
 
   it('place le retour des réserves sur une case libre du hall', () => {

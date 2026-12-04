@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NEUTRAL_INPUT } from '../engine/input.ts';
 import { getCell } from '../engine/map.ts';
 import {
   BREAK_WALL_COST,
@@ -19,6 +20,7 @@ import {
   remainingSeconds,
   shiftTime,
   speedFactor,
+  stepGame,
   tick,
 } from './game.ts';
 import type { LevelDef } from './types.ts';
@@ -76,6 +78,30 @@ describe('chrono', () => {
     expect(shifted.startedAt).toBe(500);
     expect(shifted.activeEffects[0]?.until).toBe(1500);
     expect(shiftTime(game, 0)).toBe(game);
+  });
+});
+
+describe('stepGame with an independently oriented view', () => {
+  const view = { lookOffset: Math.PI / 2, turnStep: Math.PI / 6, moveScale: 0.5 };
+  const frame = { now: 50, dt: 0.05, previousInput: NEUTRAL_INPUT, view };
+
+  it('uses the head direction for moving and opening a door without storing it as body yaw', () => {
+    const state = createGame(LEVEL, 0);
+    const { state: next } = stepGame(state, LEVEL, {
+      ...frame,
+      input: { ...NEUTRAL_INPUT, forward: 1, action: true },
+    });
+    expect(next.camera).toEqual({ x: 1.5, y: 1.575, angle: 0 });
+    expect(next.doorsOpened).toEqual(['c']);
+  });
+
+  it('inverts the snap turn when the inverted-controls effect is active', () => {
+    const state = applyEffect(createGame(LEVEL, 0), { type: 'invertControls', durationMs: 100 }, 0);
+    const { state: next } = stepGame(state, LEVEL, {
+      ...frame,
+      input: { ...NEUTRAL_INPUT, turn: 1 },
+    });
+    expect(next.camera.angle).toBeCloseTo(2 * Math.PI - view.turnStep);
   });
 });
 

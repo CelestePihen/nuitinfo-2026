@@ -1,3 +1,4 @@
+import type { Billboard } from '../engine/billboards.ts';
 import type { Camera } from '../engine/camera.ts';
 import type { GridMap } from '../engine/map.ts';
 
@@ -52,6 +53,7 @@ export interface LevelDef {
   /** What each kiosk (map digit) opens, e.g. { '1': 'accueil' }. */
   readonly kiosks?: Readonly<Record<string, string>>;
   readonly zones?: readonly Zone[];
+  readonly objects?: readonly Billboard[];
 }
 
 export type TimedEffectType = 'invertControls' | 'invertPoints' | 'speed';

@@ -16,6 +16,11 @@ export function PlanPage() {
           <Link to={LOST_ROOM_ROUTE}>Une porte effacée…</Link>
         </li>
       </ul>
+      <h3>Galeries</h3>
+      <p>
+        À l’ouest du hall, approchez-vous du panneau Galeries et appuyez sur Espace pour entrer. Sur
+        le pavé tactile, touchez A.
+      </p>
       <h3>Commandes</h3>
       <ControlList />
       <p className="fineprint">
