@@ -6,7 +6,9 @@ import {
   SUN_ANGLE,
   WALL_TEXTURES,
   directionScreenX,
+  fade,
   floorGrid,
+  fogged,
   lightFactor,
   mixColor,
   renderFrame,
@@ -18,6 +20,8 @@ function fakeContext() {
   const calls: { fill: string; rect: number[] }[] = [];
   const ctx: Ctx2D = {
     fillStyle: '',
+    globalAlpha: 1,
+    globalCompositeOperation: 'source-over',
     drawImage: vi.fn(),
     fillRect(x, y, w, h) {
       calls.push({ fill: String(this.fillStyle), rect: [x, y, w, h] });
@@ -176,4 +180,104 @@ it('conserve les coordonnées murales en gros plan et filtre les détails au loi
   expect(ctx.drawImage).toHaveBeenCalledWith(tile, 64, 56, 1, 16, 0, 0, 10, 64);
   renderFrame(ctx, 10, 64, [{ hit, perpDistance: 4 }], { images });
   expect(ctx.drawImage).toHaveBeenCalledWith(small, 32, 0, 1, 64, 0, 24, 10, 16);
+});
+
+describe('décor', () => {
+  const hit = {
+    distance: 1,
+    cellX: 2,
+    cellY: 1,
+    side: 0,
+    wallX: 0.5,
+    cell: { kind: 'wall' },
+  } as const;
+  const view = { x: 1.5, y: 1.5, angle: 0 };
+  const stone = { width: 192, height: 192 } as HTMLCanvasElement;
+  const velvet = { width: 64, height: 64 } as HTMLCanvasElement;
+  const wallSkins = [{ x0: 1, y0: 1, x1: 1, y1: 1, sources: ['velvet.svg'] }];
+
+  it('habille un mur avec le revêtement de la salle d’où on le regarde', () => {
+    const images = new Map([
+      [WALL_TEXTURES.wall, [stone]],
+      ['velvet.svg', [velvet]],
+    ]);
+    const { ctx } = fakeContext();
+    renderFrame(ctx, 10, 64, [{ hit, perpDistance: 1 }], { images, view, wallSkins });
+    expect(ctx.drawImage).toHaveBeenCalledWith(velvet, 32, 0, 1, 64, 0, 0, 10, 64);
+  });
+
+  it('garde la pierre tant que le revêtement n’est pas chargé, ou pour un mur fissuré', () => {
+    const images = new Map([[WALL_TEXTURES.wall, [stone]]]);
+    const { ctx } = fakeContext();
+    renderFrame(ctx, 10, 64, [{ hit, perpDistance: 1 }], { images, view, wallSkins });
+    expect(ctx.drawImage).toHaveBeenCalledWith(stone, 96, 0, 1, 192, 0, 0, 10, 64);
+
+    const withSkin = new Map([...images, ['velvet.svg', [velvet]]]);
+    const { ctx: cracked } = fakeContext();
+    const breakable = { ...hit, cell: { kind: 'breakable' } } as const;
+    renderFrame(cracked, 10, 64, [{ hit: breakable, perpDistance: 1 }], {
+      images: withSkin,
+      view,
+      wallSkins,
+    });
+    expect(cracked.drawImage).not.toHaveBeenCalled();
+  });
+
+  it('pose les tapis sur le sol, assombris par la distance', () => {
+    const { map } = parseLevel(['#######', '#P....#', '#######']);
+    const ahead = { x: 1.5, y: 1.5, angle: 0 };
+    const columns = castColumns(map, ahead, FOV, 20);
+    const rug = { x0: 2.5, y0: 1, x1: 4.5, y1: 2, color: '#ff0000' };
+    const { ctx, calls } = fakeContext();
+    renderFrame(ctx, 80, 60, columns, { view: ahead, fov: FOV, decals: [rug] });
+    const reds = calls.filter((call) => /^#[0-9a-f]{2}0000$/.test(call.fill));
+    expect(reds.length).toBeGreaterThan(0);
+    for (const call of reds) expect(call.rect[3]).toBe(1);
+    // Farther rows are darker.
+    expect(new Set(reds.map((call) => call.fill)).size).toBeGreaterThan(1);
+  });
+});
+
+describe('brouillard teinté et objet visé', () => {
+  it('fond les couleurs vers la teinte du brouillard', () => {
+    expect(fade('#ffffff', 1, '#102030')).toBe('#ffffff');
+    expect(fade('#ffffff', 0, '#102030')).toBe('#102030');
+    expect(fade('#ff8000', 0.5)).toBe(shade('#ff8000', 0.5));
+    expect(fogged('#ffffff', 0, '#102030')).toBe('#102030');
+    expect(fogged('#ffffff', 0.5)).toBe(fogged('#ffffff', 0.5));
+  });
+
+  it('teinte murs et sol au loin, et encadre l’objet visé', () => {
+    const { map } = parseLevel(['########', '#P.....#', '########']);
+    const view = { x: 1.5, y: 1.5, angle: 0 };
+    const columns = castColumns(map, view, FOV, 16);
+    const work = { x: 3.5, y: 1.5, src: 'w.svg', height: 1 };
+    const images = new Map([
+      ['w.svg', [{ width: 16, height: 16 } as HTMLCanvasElement]],
+      [WALL_TEXTURES.wall, [{ width: 16, height: 16 } as HTMLCanvasElement]],
+    ]);
+    const { ctx, calls } = fakeContext();
+    renderFrame(ctx, 80, 60, columns, {
+      view,
+      fov: FOV,
+      images,
+      objects: [work],
+      fog: '#204060',
+      highlight: work,
+      decals: [{ x0: 3, y0: 1, x1: 4, y1: 2, color: '#ffffff' }],
+    });
+    expect(calls.some(({ fill }) => fill.startsWith('rgba(32, 64, 96,'))).toBe(true);
+    expect(calls.some(({ fill }) => fill === '#fffb96')).toBe(true);
+    expect(ctx.drawImage).toHaveBeenCalledWith(
+      images.get('w.svg')?.[0],
+      expect.any(Number),
+      0,
+      expect.any(Number),
+      16,
+      expect.any(Number),
+      expect.any(Number),
+      expect.any(Number),
+      expect.any(Number),
+    );
+  });
 });

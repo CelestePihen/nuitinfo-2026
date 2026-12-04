@@ -1,9 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   drawBillboards,
+  drawHighlight,
+  drawPlaque,
   inspectableBillboard,
   loadSceneImages,
   type Billboard,
+  type HighlightContext,
 } from './billboards.ts';
 import { parseLevel } from './map.ts';
 
@@ -110,5 +113,91 @@ describe('objets exposés', () => {
       images,
     );
     expect(drawImage.mock.calls.map((call) => call[8])).toEqual([30, 60]);
+  });
+});
+
+function plaqueContext() {
+  return {
+    fillStyle: '',
+    font: '',
+    textAlign: '',
+    textBaseline: '',
+    fillRect: vi.fn(),
+    fillText: vi.fn(),
+  };
+}
+
+/** Promise resolved on demand (stands for document.fonts.ready). */
+function deferred() {
+  let settle: (() => void) | undefined;
+  const promise = new Promise<void>((done) => {
+    settle = done;
+  });
+  return { promise, resolve: () => settle?.() };
+}
+
+describe('cartels et objet visé', () => {
+  it('dessine un cartel : l’année en doré, puis le titre', () => {
+    const ctx = plaqueContext();
+    const canvas = { width: 0, height: 0, getContext: () => ctx };
+    vi.stubGlobal('document', { createElement: () => canvas });
+    try {
+      expect(drawPlaque(['2021', 'Télescope James Webb'])).toBe(canvas);
+      expect(canvas.width / canvas.height).toBeGreaterThan(1);
+      expect(ctx.fillText.mock.calls.map((call) => call[0])).toEqual([
+        '2021',
+        'Télescope James Webb',
+      ]);
+      expect(ctx.fillText.mock.calls[1]?.[2]).toBeGreaterThan(ctx.fillText.mock.calls[0]?.[2]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('renonce au cartel sans contexte 2D et charge les cartels avec les images', async () => {
+    vi.stubGlobal('document', { createElement: () => ({ getContext: () => null }) });
+    try {
+      expect(drawPlaque(['2021'])).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    const ctx = plaqueContext();
+    const canvas = { width: 0, height: 0, getContext: () => ctx };
+    const { promise, resolve } = deferred();
+    const fonts = { ready: promise };
+    vi.stubGlobal('document', { createElement: () => canvas, fonts });
+    try {
+      const label = { x: 1, y: 1, src: 'cartel:webb', height: 0.3, text: ['2021'] };
+      const loaded = loadSceneImages([], [], [label, { ...label, src: 'cartel:vide', text: [] }]);
+      expect(loaded.has('cartel:webb')).toBe(false);
+      resolve();
+      await promise;
+      expect(loaded.get('cartel:webb')).toEqual([canvas]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('éclaire l’objet visé et l’encadre, puis rétablit le contexte', () => {
+    const ctx: HighlightContext = {
+      fillStyle: '',
+      globalAlpha: 1,
+      globalCompositeOperation: 'source-over',
+      drawImage: vi.fn(),
+      fillRect: vi.fn(),
+    };
+    const columns = Array.from({ length: 10 }, () => unobstructed);
+    const screen = { view, width: 100, height: 60, fov: FOV };
+    drawHighlight(ctx, screen, columns, object, images, '#fffb96');
+    expect(ctx.drawImage).toHaveBeenCalledTimes(1);
+    expect(ctx.fillRect).toHaveBeenCalledTimes(8);
+    expect(ctx.fillStyle).toBe('#fffb96');
+    expect(ctx.globalAlpha).toBe(1);
+    expect(ctx.globalCompositeOperation).toBe('source-over');
+
+    const idle = { ...ctx, drawImage: vi.fn(), fillRect: vi.fn() };
+    drawHighlight(idle, screen, [], object, images, '#fffb96');
+    drawHighlight(idle, screen, columns, { ...object, x: 0.5 }, images, '#fffb96');
+    expect(idle.fillRect).not.toHaveBeenCalled();
   });
 });

@@ -1,5 +1,6 @@
 import type { Billboard } from '../engine/billboards.ts';
 import type { Camera } from '../engine/camera.ts';
+import type { ColoredArea, FloorDecal, WallSkin } from '../engine/decor.ts';
 import type { GridMap } from '../engine/map.ts';
 
 export type DoorEffect =
@@ -38,6 +39,18 @@ export interface Zone {
   readonly y1: number;
 }
 
+/** Purely decorative dressing of a level: nothing here can be inspected. */
+export interface LevelDecor {
+  /** Props standing on the floor (plants, models); a radius makes them solid. */
+  readonly props?: readonly Billboard[];
+  readonly floor?: readonly FloorDecal[];
+  readonly walls?: readonly WallSkin[];
+  /** Fog tint by area (first match), where the player stands. */
+  readonly fogs?: readonly ColoredArea[];
+  /** Colored areas of the mini-map (one per room). */
+  readonly regions?: readonly ColoredArea[];
+}
+
 export interface LevelDef {
   readonly id: string;
   readonly name: string;
@@ -54,6 +67,7 @@ export interface LevelDef {
   readonly kiosks?: Readonly<Record<string, string>>;
   readonly zones?: readonly Zone[];
   readonly objects?: readonly Billboard[];
+  readonly decor?: LevelDecor;
 }
 
 export type TimedEffectType = 'invertControls' | 'invertPoints' | 'speed';

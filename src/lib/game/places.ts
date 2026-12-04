@@ -1,3 +1,4 @@
+import type { Billboard } from '../engine/billboards.ts';
 import type { Cell } from '../engine/map.ts';
 import type { LevelDef, Zone } from './types.ts';
 
@@ -15,4 +16,16 @@ export function zoneAt(level: LevelDef, x: number, y: number): Zone | null {
 export function kioskTarget(level: LevelDef, cell: Cell): string | null {
   if (cell.kind !== 'kiosk' || cell.kioskId === undefined) return null;
   return level.kiosks?.[cell.kioskId] ?? null;
+}
+
+const sceneCache = new WeakMap<LevelDef, readonly Billboard[]>();
+
+/** Everything standing in the level: inspectable objects, then decorative props (also obstacles). */
+export function sceneObjects(level: LevelDef): readonly Billboard[] {
+  let scene = sceneCache.get(level);
+  if (!scene) {
+    scene = [...(level.objects ?? []), ...(level.decor?.props ?? [])];
+    sceneCache.set(level, scene);
+  }
+  return scene;
 }

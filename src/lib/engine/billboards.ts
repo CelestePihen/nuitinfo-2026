@@ -8,6 +8,8 @@ export interface Billboard extends Point {
   readonly action?:
     | { readonly label: string; readonly path: string }
     | { readonly label: string; readonly destination: View };
+  /** Text plaque drawn at load time instead of an image file (first line highlighted). */
+  readonly text?: readonly string[];
 }
 
 export interface ImageContext {
@@ -26,6 +28,46 @@ export interface ImageContext {
 
 export type SceneImages = ReadonlyMap<string, readonly HTMLCanvasElement[]>;
 
+/** Context used to underline the aimed object (subset of CanvasRenderingContext2D). */
+export interface HighlightContext extends ImageContext {
+  fillStyle: string | CanvasGradient | CanvasPattern;
+  globalAlpha: number;
+  globalCompositeOperation: GlobalCompositeOperation;
+  fillRect(x: number, y: number, width: number, height: number): void;
+}
+
+/** Plaque: a gold-framed plate on a small stand, text centered on the plate. */
+const PLAQUE = { width: 240, height: 150, plate: 96 } as const;
+const PLAQUE_FONT = '"VT323", ui-monospace, monospace';
+
+/** Draws a museum label: first line in gold (the year), the others in cream. */
+export function drawPlaque(lines: readonly string[]): HTMLCanvasElement | null {
+  const canvas = document.createElement('canvas');
+  canvas.width = PLAQUE.width;
+  canvas.height = PLAQUE.height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.fillStyle = '#0c121d';
+  ctx.fillRect(84, PLAQUE.height - 8, 72, 8);
+  ctx.fillStyle = '#3a4356';
+  ctx.fillRect(112, PLAQUE.plate, 16, PLAQUE.height - PLAQUE.plate - 8);
+  ctx.fillStyle = '#d9a520';
+  ctx.fillRect(0, 0, PLAQUE.width, PLAQUE.plate);
+  ctx.fillStyle = '#151923';
+  ctx.fillRect(5, 5, PLAQUE.width - 10, PLAQUE.plate - 10);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  let y = 10;
+  lines.forEach((line, index) => {
+    const size = index === 0 ? 30 : 24;
+    ctx.font = `${size}px ${PLAQUE_FONT}`;
+    ctx.fillStyle = index === 0 ? '#ffd166' : '#fff8e6';
+    ctx.fillText(line, PLAQUE.width / 2, y, PLAQUE.width - 20);
+    y += size;
+  });
+  return canvas;
+}
+
 const INSPECT_REACH = 1.65;
 const INSPECT_ANGLE = Math.PI / 10;
 const NEAR_PLANE = 0.1;
@@ -34,8 +76,17 @@ const NEAR_PLANE = 0.1;
 export function loadSceneImages(
   sources: readonly string[],
   wallSources: readonly string[] = [],
+  plaques: readonly Billboard[] = [],
 ): SceneImages {
   const images = new Map<string, HTMLCanvasElement[]>();
+  const drawPlaques = () => {
+    for (const { src, text } of plaques) {
+      const plaque = text ? drawPlaque(text) : null;
+      if (plaque) images.set(src, [plaque]);
+    }
+  };
+  // Wait for the pixel font, so labels are not drawn with the fallback one.
+  if (plaques.length) void (document.fonts?.ready.then(drawPlaques) ?? drawPlaques());
   for (const src of new Set([...sources, ...wallSources])) {
     const image = new Image();
     image.addEventListener(
@@ -92,6 +143,7 @@ export function inspectableBillboard(
 }
 
 interface Projection {
+  readonly object: Billboard;
   readonly image: HTMLCanvasElement;
   readonly depth: number;
   readonly x: number;
@@ -100,41 +152,72 @@ interface Projection {
   readonly height: number;
 }
 
-function projectBillboards(
-  objects: readonly Billboard[],
-  images: SceneImages,
-  view: View,
-  width: number,
-  height: number,
-  fov: number,
-): Projection[] {
+export interface Screen {
+  readonly view: View;
+  readonly width: number;
+  readonly height: number;
+  readonly fov: number;
+}
+
+function project(object: Billboard, images: SceneImages, screen: Screen): Projection | null {
+  const { view, width, height, fov } = screen;
+  const image = images.get(object.src)?.[0];
+  if (!image) return null;
   const dirX = Math.cos(view.angle);
   const dirY = Math.sin(view.angle);
   const focalX = width / (2 * Math.tan(fov / 2));
-  return objects
-    .flatMap((object) => {
-      const image = images.get(object.src)?.[0];
-      if (!image) return [];
-      const dx = object.x - view.x;
-      const dy = object.y - view.y;
-      const depth = dx * dirX + dy * dirY;
-      if (depth <= NEAR_PLANE) return [];
-      const scale = height / depth;
-      const spriteHeight = scale * object.height;
-      const spriteWidth = spriteHeight * (image.width / image.height);
-      const center = width / 2 + ((dy * dirX - dx * dirY) * focalX) / depth;
-      return [
-        {
-          image,
-          depth,
-          x: center - spriteWidth / 2,
-          y: (height + scale) / 2 - spriteHeight,
-          width: spriteWidth,
-          height: spriteHeight,
-        },
-      ];
-    })
-    .toSorted((a, b) => b.depth - a.depth);
+  const dx = object.x - view.x;
+  const dy = object.y - view.y;
+  const depth = dx * dirX + dy * dirY;
+  if (depth <= NEAR_PLANE) return null;
+  const scale = height / depth;
+  const spriteHeight = scale * object.height;
+  const spriteWidth = spriteHeight * (image.width / image.height);
+  const center = width / 2 + ((dy * dirX - dx * dirY) * focalX) / depth;
+  return {
+    object,
+    image,
+    depth,
+    x: center - spriteWidth / 2,
+    y: (height + scale) / 2 - spriteHeight,
+    width: spriteWidth,
+    height: spriteHeight,
+  };
+}
+
+/** Draws the parts of a sprite that stand in front of the walls. */
+function drawVisibleStrips(
+  ctx: ImageContext,
+  sprite: Projection,
+  columns: readonly ColumnHit[],
+  columnWidth: number,
+) {
+  const start = Math.max(0, Math.floor(sprite.x / columnWidth));
+  const end = Math.min(columns.length, Math.ceil((sprite.x + sprite.width) / columnWidth));
+  let visibleFrom = -1;
+  for (let column = start; column <= end; column++) {
+    const wallDepth = columns[column]?.perpDistance ?? Infinity;
+    if (column < end && sprite.depth < wallDepth) {
+      if (visibleFrom < 0) visibleFrom = column;
+    } else if (visibleFrom >= 0) {
+      const left = Math.max(sprite.x, Math.floor(visibleFrom * columnWidth));
+      const right = Math.min(sprite.x + sprite.width, Math.floor(column * columnWidth));
+      const scale = sprite.image.width / sprite.width;
+      visibleFrom = -1;
+      if (right <= left) continue;
+      ctx.drawImage(
+        sprite.image,
+        (left - sprite.x) * scale,
+        0,
+        (right - left) * scale,
+        sprite.image.height,
+        left,
+        sprite.y,
+        right - left,
+        sprite.height,
+      );
+    }
+  }
 }
 
 /** Draw visible strips of each camera-facing sprite, from farthest to nearest. */
@@ -150,35 +233,48 @@ export function drawBillboards(
 ): void {
   if (!columns.length) return;
   const columnWidth = width / columns.length;
-  for (const sprite of projectBillboards(objects, images, view, width, height, fov)) {
-    const start = Math.max(0, Math.floor(sprite.x / columnWidth));
-    const end = Math.min(columns.length, Math.ceil((sprite.x + sprite.width) / columnWidth));
-    let visibleFrom = -1;
-    for (let column = start; column <= end; column++) {
-      const wallDepth = columns[column]?.perpDistance ?? Infinity;
-      if (column < end && sprite.depth < wallDepth) {
-        if (visibleFrom < 0) visibleFrom = column;
-      } else if (visibleFrom >= 0) {
-        const left = Math.max(sprite.x, Math.floor(visibleFrom * columnWidth));
-        const right = Math.min(sprite.x + sprite.width, Math.floor(column * columnWidth));
-        const scale = sprite.image.width / sprite.width;
-        if (right <= left) {
-          visibleFrom = -1;
-          continue;
-        }
-        ctx.drawImage(
-          sprite.image,
-          (left - sprite.x) * scale,
-          0,
-          (right - left) * scale,
-          sprite.image.height,
-          left,
-          sprite.y,
-          right - left,
-          sprite.height,
-        );
-        visibleFrom = -1;
-      }
+  const screen = { view, width, height, fov };
+  const sprites = objects
+    .flatMap((object) => project(object, images, screen) ?? [])
+    .toSorted((a, b) => b.depth - a.depth);
+  for (const sprite of sprites) drawVisibleStrips(ctx, sprite, columns, columnWidth);
+}
+
+/** Brightens the aimed object and frames it with four corner brackets. */
+export function drawHighlight(
+  ctx: HighlightContext,
+  screen: Screen,
+  columns: readonly ColumnHit[],
+  target: Billboard,
+  images: SceneImages,
+  color: string,
+): void {
+  const sprite = columns.length ? project(target, images, screen) : null;
+  if (!sprite) return;
+  const { globalAlpha, globalCompositeOperation } = ctx;
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = 0.28;
+  drawVisibleStrips(ctx, sprite, columns, screen.width / columns.length);
+  ctx.globalCompositeOperation = globalCompositeOperation;
+  ctx.globalAlpha = globalAlpha;
+  const pad = Math.max(2, sprite.height * 0.04);
+  const arm = Math.max(4, Math.min(sprite.width, sprite.height) * 0.2);
+  const thick = Math.max(1, Math.round(sprite.height * 0.02));
+  const left = sprite.x - pad;
+  const right = sprite.x + sprite.width + pad;
+  const top = sprite.y - pad;
+  const bottom = sprite.y + sprite.height + pad;
+  ctx.fillStyle = color;
+  for (const [x, dx] of [
+    [left, 1],
+    [right, -1],
+  ] as const) {
+    for (const [y, dy] of [
+      [top, 1],
+      [bottom, -1],
+    ] as const) {
+      ctx.fillRect(dx > 0 ? x : x - arm, dy > 0 ? y : y - thick, arm, thick);
+      ctx.fillRect(dx > 0 ? x : x - thick, dy > 0 ? y : y - arm, thick, arm);
     }
   }
 }
