@@ -7,6 +7,7 @@ describe('mentions légales', () => {
     expect(PUBLISHER.members.length).toBeGreaterThan(0);
     expect(CONTACT_URL).toMatch(/^https:\/\/github\.com\/.+\/issues$/);
     expect(HOST.website).toMatch(/^https:\/\//);
+    expect(HOST.phone).toMatch(/^\+\d[\d ]+\d$/);
     expect(JSON.stringify({ PUBLISHER, CONTACT_URL, HOST })).not.toMatch(/COMPLÉTER/);
   });
 });

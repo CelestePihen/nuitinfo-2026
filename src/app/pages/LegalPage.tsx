@@ -19,7 +19,8 @@ export function LegalPage() {
       </p>
       <h3>Hébergeur</h3>
       <p>
-        {HOST.name}, {HOST.address} (
+        {HOST.name}, {HOST.address}, téléphone{' '}
+        <a href={`tel:${HOST.phone.replaceAll(' ', '')}`}>{HOST.phone}</a> (
         <a href={HOST.website} rel="noreferrer">
           contabo.com
         </a>

@@ -4,7 +4,7 @@
 
 Data controller: team Unzip Me, publication director Céleste PIHEN (contact:
 [repository issues on GitHub](https://github.com/CelestePihen/nuitinfo-2026/issues)). Hosting: Contabo GmbH (Welfenstraße 22,
-81541 Munich), server in Germany (EU).
+81541 Munich, +49 89 3564717 70), server in Germany (EU).
 
 ## Processing register
 

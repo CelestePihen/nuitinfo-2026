@@ -4,7 +4,7 @@
 
 Responsable de traitement : équipe Unzip Me, responsable de la publication Céleste PIHEN (contact :
 [issues du dépôt GitHub](https://github.com/CelestePihen/nuitinfo-2026/issues)). Hébergement : Contabo GmbH (Welfenstraße 22,
-81541 Munich), serveur en Allemagne (UE).
+81541 Munich, +49 89 3564717 70), serveur en Allemagne (UE).
 
 ## Registre des traitements
 
