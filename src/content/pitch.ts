@@ -1,52 +1,231 @@
 import type { PitchScript } from '../lib/pitch/pitch.ts';
 
 /**
- * PLACEHOLDER pitch, waiting for the team's talking comic.
- * To deliver the real one: drop the SVG panels, the voice-over and its WebVTT captions in
- * public/pitch/, update the cues (start time, text = voice-over line), set `audio` and
- * `draft: false`.
- * Outline from the defis skill (references/pitch.md), 175 s.
+ * The pitch (SI4P): a talking comic in two pages, 175 s.
+ * The pages are public/pitch/planche-N.svg; each panel below matches the `case-N` frame of its
+ * file (checked by pitch.test.ts). The camera shows the whole page, then glides from panel to panel.
+ * Still a draft: no voice-over yet, the captions play on their own clock. To deliver it, record the
+ * voice-over (music mixed under it) and its WebVTT captions in public/pitch/, set the `start` of
+ * each line to the recording, then set `audio` and `draft: false`.
  */
 export const PITCH: PitchScript = {
   duration: 175,
   audio: null,
   draft: true,
+  pages: [
+    {
+      src: '/pitch/planche-1.svg',
+      width: 1600,
+      height: 1000,
+      alt: 'Planche 1, le souvenir : de 2006 à 2046, en six cases.',
+      panels: [
+        {
+          x: 40,
+          y: 40,
+          width: 472,
+          height: 448,
+          alt: '2006 : une chambre grise, un écran cathodique qui charge, un téléphone à clapet et une pile de CD.',
+        },
+        {
+          x: 536,
+          y: 40,
+          width: 400,
+          height: 448,
+          alt: '2026 : la nuit, trois étudiants codent sur leurs portables autour d’une pizza.',
+        },
+        {
+          x: 960,
+          y: 40,
+          width: 600,
+          height: 448,
+          alt: 'Un portail temporel s’ouvre sous les étoiles. Le Voyageur, casque blanc et écharpe rose, en sort. Panneau 2046.',
+        },
+        {
+          x: 40,
+          y: 512,
+          width: 600,
+          height: 448,
+          alt: 'La ville de 2046 au coucher du soleil : tours végétalisées, éoliennes, train à lévitation.',
+        },
+        {
+          x: 664,
+          y: 512,
+          width: 400,
+          height: 448,
+          alt: 'Gros plan sur le Voyageur : ses souvenirs, un téléphone, une feuille, une planète, partent en pixels.',
+        },
+        {
+          x: 1088,
+          y: 512,
+          width: 472,
+          height: 448,
+          alt: 'Le Voyageur projette un musée en hologramme. Mnémo, petite soucoupe en pixels, apparaît.',
+        },
+      ],
+    },
+    {
+      src: '/pitch/planche-2.svg',
+      width: 1600,
+      height: 1000,
+      alt: 'Planche 2, le musée, en cinq cases.',
+      panels: [
+        {
+          x: 40,
+          y: 40,
+          width: 488,
+          height: 448,
+          alt: 'Le hall du musée en faux 3D : sol quadrillé néon, bornes jaune, rose et verte. Mnémo flotte.',
+        },
+        {
+          x: 552,
+          y: 40,
+          width: 488,
+          height: 448,
+          alt: 'La galerie : cinq portes colorées, une planète, une feuille, une puce, un globe et une bulle.',
+        },
+        {
+          x: 1064,
+          y: 40,
+          width: 496,
+          height: 448,
+          alt: 'Le casino : une table violette, des jetons, deux cartes et des points d’interrogation. Mnémo est croupier.',
+        },
+        {
+          x: 40,
+          y: 512,
+          width: 488,
+          height: 448,
+          alt: 'Le Dédale vu de dessus : murs néon verts, chrono 1:30, portes colorées. Mnémo survole.',
+        },
+        {
+          x: 552,
+          y: 512,
+          width: 1008,
+          height: 448,
+          alt: 'Grande case : le musée au coucher du soleil, portes ouvertes. Des visiteurs, dont une personne en fauteuil, entrent. Bandeau 2006 → 2046.',
+        },
+      ],
+    },
+  ],
   cues: [
+    { start: 0, page: 0, panel: null, text: 'Il y a vingt ans, personne n’avait de smartphone.' },
     {
-      start: 0,
-      panel: '/pitch/case-1.svg',
-      alt: 'Case 1 : un voyageur sort d’une cabine temporelle.',
-      text: 'Il y a vingt ans, personne n’avait de smartphone. Moi, je reviens de 2046.',
+      start: 5,
+      page: 0,
+      panel: 0,
+      text: 'En 2006, on gravait des CD, on attendait que la page charge, et le téléphone servait surtout… à téléphoner.',
+    },
+    { start: 13, page: 0, panel: 0, text: 'Personne n’imaginait la suite.' },
+    {
+      start: 17,
+      page: 0,
+      panel: 1,
+      text: 'Vingt ans plus tard, cette nuit, des étudiants codent jusqu’à l’aube pour la Nuit de l’Info.',
     },
     {
-      start: 15,
-      panel: '/pitch/case-2.svg',
-      alt: 'Case 2 : la ville de 2046 au coucher du soleil.',
-      text: 'Là-bas, j’ai vu tout ce que l’humanité a réussi entre 2006 et 2046.',
+      start: 26,
+      page: 0,
+      panel: 1,
+      text: 'Moi, je les regarde. Parce que je viens de bien plus loin.',
+    },
+    { start: 32, page: 0, panel: 2, text: 'Je viens de 2046. On m’appelle le Voyageur.' },
+    {
+      start: 39,
+      page: 0,
+      panel: 2,
+      text: 'J’ai vu quarante ans de réussites humaines, de 2006 à 2046.',
     },
     {
-      start: 45,
-      panel: '/pitch/case-3.svg',
-      alt: 'Case 3 : des souvenirs qui se pixelisent.',
-      text: 'Mais mes souvenirs du futur s’effacent. Il faut les sauver, vite.',
+      start: 46,
+      page: 0,
+      panel: 3,
+      text: 'Des villes qui respirent, une énergie propre, des maladies vaincues, des savoirs partagés avec toutes et tous.',
     },
     {
-      start: 65,
-      panel: '/pitch/case-4.svg',
-      alt: 'Case 4 : le hall du musée, ses bornes et ses salles.',
-      text: 'Alors j’ai bâti un musée. Ouvert à toutes et tous : clavier, manette, écran tactile, lecteur d’écran.',
+      start: 55,
+      page: 0,
+      panel: 3,
+      text: 'Ce futur-là, ce sont vos idées d’aujourd’hui qui l’ont construit.',
+    },
+    {
+      start: 62,
+      page: 0,
+      panel: 4,
+      text: 'Mais j’ai un problème : mes souvenirs du futur s’effacent.',
+    },
+    {
+      start: 69,
+      page: 0,
+      panel: 4,
+      text: 'Pixel après pixel, les dates se mélangent, les inventions disparaissent.',
+    },
+    {
+      start: 76,
+      page: 0,
+      panel: 5,
+      text: 'Alors j’ai eu une idée : tout ranger dans un musée, avant de tout oublier.',
+    },
+    {
+      start: 84,
+      page: 1,
+      panel: null,
+      text: 'Bienvenue au Musée des réussites de l’Humanité, de 2006 à 2046.',
+    },
+    {
+      start: 90,
+      page: 1,
+      panel: 0,
+      text: 'Tu entres dans le hall en faux 3D : au clavier, à la manette ou du bout du doigt.',
+    },
+    {
+      start: 99,
+      page: 1,
+      panel: 0,
+      text: 'Chaque borne lumineuse ouvre une salle. Et le plan du musée t’emmène partout, même avec un lecteur d’écran.',
     },
     {
       start: 110,
-      panel: '/pitch/case-5.svg',
-      alt: 'Case 5 : le casino, les réserves et Mnémo.',
-      text: 'Parie au Grand Casino du Temps, file dans les réserves avant la fin du chrono. Mnémo te guide.',
+      page: 1,
+      panel: 1,
+      text: 'La galerie ouvre cinq salles : Cosmos, le Vivant, Intelligences, Planète et l’Agora.',
     },
     {
-      start: 150,
-      panel: '/pitch/case-6.svg',
-      alt: 'Case 6 : la porte du musée s’ouvre.',
-      text: 'Le futur, on le construit maintenant. Entre.',
+      start: 117,
+      page: 1,
+      panel: 1,
+      text: 'Chaque invention y raconte d’où elle vient… et où elle nous mène.',
     },
+    {
+      start: 123,
+      page: 1,
+      panel: 2,
+      text: 'Au Grand Casino du Temps, une seule question : réel ou futur ? Tu mises des jetons, jamais d’argent.',
+    },
+    { start: 131, page: 1, panel: 2, text: 'Le croupier IA te donne un indice… ou bluffe.' },
+    {
+      start: 136,
+      page: 1,
+      panel: 3,
+      text: 'Dans les réserves, le Dédale : un labyrinthe chronométré, des portes piégées, des souvenirs cachés.',
+    },
+    {
+      start: 145,
+      page: 1,
+      panel: 3,
+      text: 'Et partout, Mnémo, notre mascotte, te guide… et te taquine un peu.',
+    },
+    {
+      start: 152,
+      page: 1,
+      panel: 4,
+      text: 'Ce musée garde la mémoire de ce que l’humanité a su réussir. Ensemble.',
+    },
+    {
+      start: 161,
+      page: 1,
+      panel: 4,
+      text: 'Les quarante prochaines années commencent cette nuit.',
+    },
+    { start: 168, page: 1, panel: 4, text: 'Le futur, on le construit maintenant. Entre.' },
   ],
 };
