@@ -24,15 +24,18 @@ Tests, lint, build: see [AGENTS.en.md](AGENTS.en.md#commands-all-through-docker)
 
 The whole website is the game: you land on the **pitch** (a talking comic, skippable with Escape, "Ne plus afficher"
 to hide it next time), then straight into the pseudo-3D museum **hall**. A west passage leads to six walk-through
-galleries. Walk up to an exhibit, face it, and press Space to open its description.
+galleries. Walk up to an exhibit, face it, and press Space to open its description. Each room shows **five exhibits
+from different eras**, in a U facing the door and in chronological order from left to right (e.g. Cosmos: robots on
+Mars 2012 → black hole 2019 → James Webb 2021 → lunar base 2035 → towards Proxima 2045): the evolution from 2006 to
+2046 reads at a glance.
 
-| Kiosk                       | Room                                                          | URL                       | Content                                                                                                                       |
-| --------------------------- | ------------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Yellow (north)              | Welcome                                                       | `/accueil`, `/classement` | The concept, the leaderboard, replay the pitch                                                                                |
-| Pink (east)                 | Grand Time Casino                                             | `/casino`                 | "Réel ou futur ?" (CGI challenge)                                                                                             |
-| Green (south)               | Storerooms                                                    | `/dedale`, `/visite`      | The timed maze (Lasergame challenge)                                                                                          |
-| Passage (west)              | Galleries: Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | The 5 rooms of the spreadsheet: pedestal exhibits to examine, 53 achievements from 2006 to 2046 + the Nuit de l'Info archives |
-| Screen (south-east gallery) | Auditorium                                                    | `/auditorium`             | Pitch screening (SI4P challenge)                                                                                              |
+| Kiosk                       | Room                                                          | URL                       | Content                                                                                                                                         |
+| --------------------------- | ------------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Yellow (north)              | Welcome                                                       | `/accueil`, `/classement` | The concept, the leaderboard, replay the pitch                                                                                                  |
+| Pink (east)                 | Grand Time Casino                                             | `/casino`                 | "Réel ou futur ?" (CGI challenge)                                                                                                               |
+| Green (south)               | Storerooms                                                    | `/dedale`, `/visite`      | The timed maze (Lasergame challenge)                                                                                                            |
+| Passage (west)              | Galleries: Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | The 5 rooms of the spreadsheet: 5 pedestal exhibits per room, oldest to newest, 53 achievements from 2006 to 2046 + the Nuit de l'Info archives |
+| Screen (south-east gallery) | Auditorium                                                    | `/auditorium`             | Pitch screening (SI4P challenge)                                                                                                                |
 
 - **Museum model** (`src/content/museum.ts`): the 10 spaces of the team spreadsheet (Traveller's Hall, 5 rooms,
   Grand Time Casino, Storerooms, Auditorium, Lost room), their role, challenge and URL.
