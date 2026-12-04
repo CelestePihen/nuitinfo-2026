@@ -20,6 +20,7 @@ Status: 🔲 to do · 🔄 in progress · ✅ done
 | Hosting + deployment secrets                                                     | —                 |            | 🔲     |
 | 170-180 s pitch: SVG panels, voice-over, VTT captions (replace the draft)        | SI4P              |            | 🔄     |
 | Museum modelled from the spreadsheet: 5 gallery rooms, auditorium, lost room     | National          |            | ✅     |
+| 3D galleries: pedestal exhibits (SVG), minimap                                   | National          |            | ✅     |
 | Fix the spreadsheet "Nb d'œuvres" (77 announced, 72 actual rows)                 | National          |            | 🔲     |
 | Tour wheel and TCG cards of the Grand Time Casino (spreadsheet)                  | CGI               |            | 🔲     |
 | README: challenge sections (game link, hidden actions, CESI)                     | Lasergame / CESI  |            | ✅     |

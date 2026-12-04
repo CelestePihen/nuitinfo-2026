@@ -23,16 +23,16 @@ Tests, lint, build: see [AGENTS.en.md](AGENTS.en.md#commands-all-through-docker)
 ## The museum (national subject)
 
 The whole website is the game: you land on the **pitch** (a talking comic, skippable with Escape, "Ne plus afficher"
-to hide it next time), then straight into the pseudo-3D museum **hall**. Each room opens when you walk up to its
-glowing kiosk and press Space; its content shows in a window over the hall, with its own URL.
+to hide it next time), then straight into the pseudo-3D museum **hall**. A west passage leads to six walk-through
+galleries. Walk up to an exhibit, face it, and press Space to open its description.
 
-| Kiosk                  | Room                                               | URL                       | Content                                                                                         |
-| ---------------------- | -------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------- |
-| Yellow (north)         | Welcome                                            | `/accueil`, `/classement` | The concept, the leaderboard, replay the pitch                                                  |
-| Pink (east)            | Grand Time Casino                                  | `/casino`                 | "Réel ou futur ?" (CGI challenge)                                                               |
-| Green (south)          | Storerooms                                         | `/dedale`, `/visite`      | The timed maze (Lasergame challenge)                                                            |
-| 4 to 8 (west, gallery) | Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | The 5 rooms of the spreadsheet: 53 achievements from 2006 to 2046 + the Nuit de l'Info archives |
-| Silver (south-east)    | Auditorium                                         | `/auditorium`             | Pitch screening (SI4P challenge)                                                                |
+| Kiosk                       | Room                                                          | URL                       | Content                                                                                                                       |
+| --------------------------- | ------------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Yellow (north)              | Welcome                                                       | `/accueil`, `/classement` | The concept, the leaderboard, replay the pitch                                                                                |
+| Pink (east)                 | Grand Time Casino                                             | `/casino`                 | "Réel ou futur ?" (CGI challenge)                                                                                             |
+| Green (south)               | Storerooms                                                    | `/dedale`, `/visite`      | The timed maze (Lasergame challenge)                                                                                          |
+| Passage (west)              | Galleries: Cosmos, Le Vivant, Intelligences, Planète, L'Agora | `/salles/cosmos`…         | The 5 rooms of the spreadsheet: pedestal exhibits to examine, 53 achievements from 2006 to 2046 + the Nuit de l'Info archives |
+| Screen (south-east gallery) | Auditorium                                                    | `/auditorium`             | Pitch screening (SI4P challenge)                                                                                              |
 
 - **Museum model** (`src/content/museum.ts`): the 10 spaces of the team spreadsheet (Traveller's Hall, 5 rooms,
   Grand Time Casino, Storerooms, Auditorium, Lost room), their role, challenge and URL.
@@ -44,7 +44,7 @@ glowing kiosk and press Space; its content shows in a window over the hall, with
 
 ## Lasergame challenge — "Dédale"
 
-- **Game link**: [TO COMPLETE]/dedale (or the green "Réserves" door, south of the hall)
+- **Game link**: [TO COMPLETE]/dedale (or the green "Réserves" kiosk, south of the hall)
 - **Help**: transparent HUD (H key), map (M key), Mnémo's reminders. On mobile: on-screen touch pad.
 
 | Action                                    | Keyboard (AZERTY / QWERTY) | Gamepad     | Touch |
@@ -52,7 +52,7 @@ glowing kiosk and press Space; its content shows in a window over the hall, with
 | Move forward / back                       | Z / S or W / S, ↑ / ↓      | left stick  | ▲ / ▼ |
 | Strafe                                    | Q / D or A / D             | left stick  | —     |
 | Turn                                      | ← / → (or A / E on AZERTY) | right stick | ◀ / ▶ |
-| Open a door, use a kiosk                  | Space or Enter             | A           | A     |
+| Open a door, examine an object            | Space or Enter             | A           | A     |
 | Scanner (destroys a cracked wall, −5 pts) | F                          | RT / RB     | F     |
 | Map / help / close a window               | M / H / Escape             | —           | —     |
 

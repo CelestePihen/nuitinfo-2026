@@ -24,6 +24,7 @@ import { browserStorage } from '../lib/storage.ts';
 import { AuditoriumPage } from './pages/AuditoriumPage.tsx';
 import { CasinoPage } from './pages/CasinoPage.tsx';
 import { DedalePage, type DedalePageProps, type DedalePhase } from './pages/DedalePage.tsx';
+import { ExhibitionPage } from './pages/ExhibitionPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { LegalPage } from './pages/LegalPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
@@ -61,11 +62,19 @@ interface PanelContentProps {
   readonly panel: PanelId;
   readonly dedale: DedalePageProps;
   readonly onReplayPitch: () => void;
+  readonly selection: string;
 }
 
 /** One page per panel (one route = one file in app/pages). */
-function PanelContent({ panel, dedale, onReplayPitch }: PanelContentProps) {
-  if (isRoomPanel(panel)) return <RoomPage roomId={panel} />;
+function PanelContent({ panel, dedale, onReplayPitch, selection }: PanelContentProps) {
+  // A work aimed at in the hall opens its room on that work (/salles/<room>#<invention>).
+  if (isRoomPanel(panel)) {
+    return selection ? (
+      <ExhibitionPage roomId={panel} selection={selection} />
+    ) : (
+      <RoomPage roomId={panel} />
+    );
+  }
   switch (panel) {
     case 'accueil':
       return <HomePage onReplayPitch={onReplayPitch} />;
@@ -201,6 +210,7 @@ export function App() {
               virtualKeys={virtualKeys}
               onEnd={onEnd}
               onKiosk={onKiosk}
+              onInspect={(path) => void navigate(path)}
               onZone={onZone}
             />
             <Hud
@@ -212,8 +222,13 @@ export function App() {
             />
             {panel === null && <TouchPad keys={virtualKeys} maze={maze} />}
             {panel && (
-              <Panel key={panel} title={PANEL_TITLES[panel]} onClose={close}>
-                <PanelContent panel={panel} dedale={dedale} onReplayPitch={replayPitch} />
+              <Panel key={`${panel}${location.hash}`} title={PANEL_TITLES[panel]} onClose={close}>
+                <PanelContent
+                  panel={panel}
+                  dedale={dedale}
+                  onReplayPitch={replayPitch}
+                  selection={location.hash.slice(1)}
+                />
               </Panel>
             )}
             <Mascot />

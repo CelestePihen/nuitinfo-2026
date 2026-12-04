@@ -226,6 +226,7 @@ export function stepGame(state: GameState, level: LevelDef, frame: GameFrame) {
       ...DEFAULT_SPEEDS,
       move: DEFAULT_SPEEDS.move * speedFactor(state, now) * (view?.moveScale ?? 1),
     },
+    level.objects ?? [],
   );
   let next = { ...state, camera: { ...camera, angle: normalizeAngle(camera.angle - lookOffset) } };
   let kiosk: string | null = null;

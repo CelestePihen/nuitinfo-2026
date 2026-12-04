@@ -98,6 +98,19 @@ describe('App', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  it('donne accès aux mêmes pièces depuis le plan et depuis le hall', async () => {
+    skipPitch();
+    const user = userEvent.setup();
+    renderAt(<App />, '/plan');
+    await user.click(screen.getByRole('link', { name: /Cosmos/ }));
+    expect(screen.getByRole('heading', { name: 'Télescope James Webb' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: "Image d'un trou noir" })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    act(() => canvas.onInspect?.('/salles/cosmos#2021-telescope-james-webb'));
+    expect(screen.getByRole('heading', { name: 'Télescope James Webb' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: "Image d'un trou noir" })).not.toBeInTheDocument();
+  });
+
   it('fait jouer une partie dans les réserves puis ramène au hall', async () => {
     skipPitch();
     const user = userEvent.setup();

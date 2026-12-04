@@ -11,6 +11,7 @@ describe('Mnémo réagit au contexte', () => {
     expect(reactTo({ type: 'place', place: 'dedale' }, normal)).toContain('ZQSD');
     expect(reactTo({ type: 'place', place: 'hall' }, normal)).toContain('Espace');
     expect(reactTo({ type: 'place', place: 'casino' }, normal)).toContain('bluffer');
+    expect(reactTo({ type: 'place', place: 'galerie' }, normal)).toContain('socle');
     expect(reactTo({ type: 'place', place: 'nulle-part' }, normal)).toBeNull();
     expect(reactTo({ type: 'place', place: 'toString' }, normal)).toBeNull();
     expect(reactTo({ type: 'place', place: 'dedale' }, normal)).toContain('2046');

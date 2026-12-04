@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { inspectableBillboard, loadSceneImages, type Billboard } from '../lib/engine/billboards.ts';
 import { moveCamera, type Camera } from '../lib/engine/camera.ts';
 import {
   GAME_KEYS,
@@ -10,7 +11,7 @@ import {
 } from '../lib/engine/input.ts';
 import type { Point } from '../lib/engine/map.ts';
 import { castColumns } from '../lib/engine/raycaster.ts';
-import { renderFrame, type Palette } from '../lib/engine/renderer.ts';
+import { renderFrame, WALL_TEXTURES, type Palette } from '../lib/engine/renderer.ts';
 import type { createVrView } from '../lib/engine/vrView.ts';
 import {
   createGame,
@@ -24,6 +25,7 @@ import {
 import { zoneAt } from '../lib/game/places.ts';
 import type { GameState, LevelDef, Zone } from '../lib/game/types.ts';
 import { mascotBus } from '../lib/mascot/bus.ts';
+import { MiniMap } from './MiniMap.tsx';
 
 /** Low internal resolution, scaled up with crisp pixels: the old-school look. */
 const HEIGHT = 360;
@@ -44,6 +46,7 @@ export interface GameCanvasProps {
   readonly virtualKeys?: ReadonlySet<string>;
   readonly onEnd?: (state: GameState) => void;
   readonly onKiosk?: (target: string) => void;
+  readonly onInspect?: (path: string) => void;
   readonly onZone?: (zone: Zone) => void;
 }
 
@@ -62,6 +65,7 @@ export function GameCanvas(props: GameCanvasProps) {
   const enterVr = useRef<(() => Promise<void>) | null>(null);
   const [vrStatus, setVrStatus] = useState<VrStatus>('unavailable');
   const [width, setWidth] = useState(DEFAULT_WIDTH);
+  const [inspection, setInspection] = useState<Billboard['action']>();
   const [hud, setHud] = useState(() => {
     const state = createGame(level, 0, spawn);
     return { state, remaining: remainingSeconds(state, level, 0) };
@@ -90,6 +94,21 @@ export function GameCanvas(props: GameCanvasProps) {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return undefined;
+    const objects = level.objects ?? [];
+    const images = loadSceneImages(
+      objects.map(({ src }) => src),
+      Object.values(WALL_TEXTURES),
+    );
+    let lastScene:
+      | {
+          camera: Camera;
+          map: GameState['map'];
+          width: number;
+          imageCount: number;
+          palette: Palette | undefined;
+        }
+      | undefined;
+    let targetObject: Billboard['action'];
     let state = createGame(level, performance.now(), spawn);
     let last = performance.now();
     let pausedAt: number | null = null;
@@ -105,13 +124,18 @@ export function GameCanvas(props: GameCanvasProps) {
     let vrView: Awaited<ReturnType<typeof createVrView>> | null = null;
     const pressed = new Set<string>();
 
+    let actionPressed = false;
     const onKeyDown = (event: KeyboardEvent) => {
       if (!GAME_KEYS.has(event.code)) return;
       event.preventDefault();
       pressed.add(event.code);
+      if (!event.repeat && (event.code === 'Space' || event.code === 'Enter')) actionPressed = true;
     };
     const onKeyUp = (event: KeyboardEvent) => pressed.delete(event.code);
-    const onBlur = () => pressed.clear();
+    const onBlur = () => {
+      pressed.clear();
+      actionPressed = false;
+    };
     canvas.addEventListener('keydown', onKeyDown);
     canvas.addEventListener('keyup', onKeyUp);
     canvas.addEventListener('blur', onBlur);
@@ -129,6 +153,17 @@ export function GameCanvas(props: GameCanvasProps) {
       return mergeInputs(readKeyboard(keys), readGamepad(pad));
     };
 
+    /** Uses the aimed object (enter a gallery, inspect a work). False when nothing is aimed at. */
+    const activateTarget = () => {
+      if (!targetObject) return false;
+      if ('destination' in targetObject) {
+        state = { ...state, camera: targetObject.destination };
+        targetObject = undefined;
+        setInspection(undefined);
+      } else latest.current.onInspect?.(targetObject.path);
+      return true;
+    };
+
     const step = (
       now: number,
       dt: number,
@@ -137,11 +172,29 @@ export function GameCanvas(props: GameCanvasProps) {
       tracked?: Point,
     ) => {
       if (tracked && (tracked.x || tracked.y)) {
-        state = { ...state, camera: moveCamera(state.map, state.camera, tracked.x, tracked.y) };
+        state = {
+          ...state,
+          camera: moveCamera(state.map, state.camera, tracked.x, tracked.y, objects),
+        };
       }
-      const next = stepGame(state, level, { now, dt, input, previousInput, ...(view && { view }) });
+      // A key tap shorter than a frame still counts (latched on keydown).
+      const tapped = actionPressed || (input.action && !previousInput.action);
+      actionPressed = false;
+      const action = tapped && !activateTarget();
+      const next = stepGame(state, level, {
+        now,
+        dt,
+        input: { ...input, action },
+        previousInput: { ...previousInput, action: false },
+        ...(view && { view }),
+      });
       state = next.state;
       previousInput = input;
+      const nextTarget = inspectableBillboard(state.map, state.camera, objects);
+      if (nextTarget !== targetObject) {
+        targetObject = nextTarget;
+        setInspection(nextTarget);
+      }
       if (next.kiosk) latest.current.onKiosk?.(next.kiosk);
       if (state.status !== 'playing') {
         latest.current.onEnd?.(state);
@@ -176,12 +229,28 @@ export function GameCanvas(props: GameCanvasProps) {
 
     const loop = (now: number) => {
       advance(now);
-      const columns = castColumns(state.map, state.camera, FOV, Math.round(canvas.width / 2));
-      renderFrame(ctx, canvas.width, canvas.height, columns, {
-        view: state.camera,
-        fov: FOV,
-        ...(latest.current.palette ? { palette: latest.current.palette } : {}),
-      });
+      const { camera, map } = state;
+      const palette = latest.current.palette;
+      if (
+        !lastScene ||
+        lastScene.camera.x !== camera.x ||
+        lastScene.camera.y !== camera.y ||
+        lastScene.camera.angle !== camera.angle ||
+        lastScene.map !== map ||
+        lastScene.width !== canvas.width ||
+        lastScene.imageCount !== images.size ||
+        lastScene.palette !== palette
+      ) {
+        const columns = castColumns(map, camera, FOV, Math.round(canvas.width / 2));
+        renderFrame(ctx, canvas.width, canvas.height, columns, {
+          view: camera,
+          fov: FOV,
+          images,
+          objects,
+          ...(palette ? { palette } : {}),
+        });
+        lastScene = { camera, map, width: canvas.width, imageCount: images.size, palette };
+      }
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);
@@ -292,6 +361,10 @@ export function GameCanvas(props: GameCanvasProps) {
         aria-label={`${level.name} en vue subjective. Clique ou tabule ici, puis joue au clavier.`}
         aria-describedby="aide-commandes"
       />
+      {!props.paused && (
+        <MiniMap map={hud.state.map} camera={hud.state.camera} objects={level.objects} />
+      )}
+      {level.objects && <span className="game__reticle" aria-hidden="true" />}
       {isTimed(level) && (
         <dl className="game__stats hud-box">
           <div>
@@ -313,7 +386,9 @@ export function GameCanvas(props: GameCanvasProps) {
         </dl>
       )}
       <output className="game__event hud-box" aria-live="polite">
-        {hud.state.lastEvent}
+        {inspection && !props.paused
+          ? `${inspection.label} · Espace pour ${'destination' in inspection ? 'entrer' : 'examiner'}`
+          : hud.state.lastEvent}
       </output>
       {vrEnabled &&
         vrStatus !== 'unavailable' &&

@@ -17,22 +17,22 @@ Humanity's achievements (2006 → 2046)** to pass on what you saw: a museum **op
 
 ## Experience (MVP)
 
-The whole website is the game: an intro pitch, then a pseudo-3D hall where each kiosk opens a room in a window (one
-URL per window).
+The whole website is the game: an intro pitch, then a pseudo-3D museum. The hall leads to six walk-through galleries.
+Each exhibit has a description available from the museum and its map.
 
-| Area                   | Route                                   | What you do there                                                                  | Challenge   |
-| ---------------------- | --------------------------------------- | ---------------------------------------------------------------------------------- | ----------- |
-| Pitch                  | `/` (first visit)                       | 170-180 s talking comic, captioned, skippable, "Ne plus afficher"                  | SI4P        |
-| Hall                   | `/`                                     | Walk around, go up to a glowing kiosk, press Space                                 | National    |
-| Welcome desk           | `/accueil`, `/classement`               | Understand the concept, see the leaderboard (30 days), replay the pitch            | National    |
-| Storerooms (Dédale)    | `/dedale`, `/visite`                    | Timed maze: doors with effects, hidden sequences, nickname                         | Lasergame   |
-| Grand Time Casino      | `/casino`                               | "Réel ou futur ?" (Real or Future?): bet tokens, an AI dealer that helps or bluffs | CGI         |
-| Gallery (5 rooms)      | `/salles/cosmos`…                       | Kiosks 4 to 8: the room's achievements, year after year, and the Nuit archives     | National    |
-| Auditorium             | `/auditorium`                           | Kiosk 9: pitch screening                                                           | SI4P        |
-| Lost room (404)        | any unknown URL                         | "Memory erased, place your bets" (erased door on the map: `/salle-perdue`)         | CGI (bonus) |
-| Museum map             | `/plan` (M key)                         | Every room as HTML, no walking: the accessible alternative to the canvas           | National    |
-| Mnémo (everywhere)     | —                                       | Guide mascot, adjustable, remembered                                               | CESI        |
-| Legal notice / privacy | `/mentions-legales`, `/confidentialite` | French LCEN / GDPR obligations                                                     | GDPR        |
+| Area                   | Route                                   | What you do there                                                                                   | Challenge   |
+| ---------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------- |
+| Pitch                  | `/` (first visit)                       | 170-180 s talking comic, captioned, skippable, "Ne plus afficher"                                   | SI4P        |
+| Hall                   | `/`                                     | Walk around, go up to a glowing kiosk, press Space                                                  | National    |
+| Welcome desk           | `/accueil`, `/classement`               | Understand the concept, see the leaderboard (30 days), replay the pitch                             | National    |
+| Storerooms (Dédale)    | `/dedale`, `/visite`                    | Timed maze: doors with effects, hidden sequences, nickname                                          | Lasergame   |
+| Grand Time Casino      | `/casino`                               | "Réel ou futur ?" (Real or Future?): bet tokens, an AI dealer that helps or bluffs                  | CGI         |
+| Galleries (5 rooms)    | `/salles/cosmos`…                       | Examine the pedestal exhibits, then the room's achievements, year after year, and the Nuit archives | National    |
+| Auditorium             | `/auditorium`                           | Screen of the 6th gallery: pitch screening                                                          | SI4P        |
+| Lost room (404)        | any unknown URL                         | "Memory erased, place your bets" (erased door on the map: `/salle-perdue`)                          | CGI (bonus) |
+| Museum map             | `/plan` (M key)                         | Every room as HTML, no walking: the accessible alternative to the canvas                            | National    |
+| Mnémo (everywhere)     | —                                       | Guide mascot, adjustable, remembered                                                                | CESI        |
+| Legal notice / privacy | `/mentions-legales`, `/confidentialite` | French LCEN / GDPR obligations                                                                      | GDPR        |
 
 ## Themed rooms
 
