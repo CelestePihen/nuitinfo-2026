@@ -35,6 +35,7 @@ describe('salles de la galerie', () => {
     expect(panelForPath('/salles/cosmos')).toBe('cosmos');
     expect(panelForPath('/salles/agora/')).toBe('agora');
     expect(panelForPath('/auditorium')).toBe('auditorium');
+    expect(panelForPath('/pitch')).toBe('pitch');
     expect(isRoomPanel('vivant')).toBe(true);
     expect(isRoomPanel('casino')).toBe(false);
   });
