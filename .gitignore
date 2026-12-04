@@ -180,3 +180,5 @@ test-results/
 # Local Claude Code settings
 .claude/settings.local.json
 lighthouse/
+# Production deployment state and backups on the VPS (tools/deploy-vps.sh)
+storage/
