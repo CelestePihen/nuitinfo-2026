@@ -42,7 +42,7 @@ src/
     casino/     "Réel ou futur ?" (CGI challenge)
     mascot/     Mnémo brain, preferences and event bus (CESI challenge)
     museum/     hall (map, kiosks, zones) and URL-driven windows
-    pitch/      pitch script (SI4P challenge), length, "Ne plus afficher" preference
+    pitch/      pitch (SI4P challenge): pages, length, comic camera, "Ne plus afficher" preference
     leaderboard/ score validation (shared by client and server)
   content/      museum data, kept apart from code: model of the 10 spaces (museum.ts), rooms,
                 inventions.json, editions.json (Nuit de l'Info subjects), tours, pitch

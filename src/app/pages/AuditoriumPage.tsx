@@ -10,6 +10,17 @@ export function AuditoriumPage({ onReplayPitch }: { readonly onReplayPitch: () =
           Lancer la projection
         </button>
       </p>
+      <p>
+        Musique : « Nocturne », de{' '}
+        <a href="https://purrplecat.com" rel="noreferrer">
+          Purrple Cat
+        </a>
+        , sous licence{' '}
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="noreferrer">
+          CC BY 4.0
+        </a>
+        .
+      </p>
     </>
   );
 }

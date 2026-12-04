@@ -29,7 +29,8 @@ Responsable de traitement : équipe Unzip Me (contact : [À COMPLÉTER]). Héber
 - [ ] Hébergement dans l'UE (à confirmer avec l'hébergeur choisi).
 - [ ] Vérifier les conditions de l'API Gemini utilisées (offre payante ou gratuite : usage des données par Google)
       et le mentionner dans la politique de confidentialité si besoin.
-- [x] Pitch : cases SVG, voix off et sous-titres auto-hébergés dans `public/pitch/` (pas d'iframe tierce).
+- [x] Pitch : planches SVG (autonomes, sans ressource externe), voix off et sous-titres auto-hébergés dans
+      `public/pitch/` (pas d'iframe tierce).
 
 ## Avant d'ajouter quoi que ce soit
 

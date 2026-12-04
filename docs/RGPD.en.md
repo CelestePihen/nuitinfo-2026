@@ -29,7 +29,8 @@ Data controller: team Unzip Me (contact: [TO COMPLETE]). Hosting: [TO COMPLETE, 
 - [ ] EU hosting (to confirm with the chosen host).
 - [ ] Check the Gemini API terms in use (paid or free tier: how Google uses the data) and mention it in the privacy
       policy if needed.
-- [x] Pitch: SVG panels, voice-over and captions self-hosted in `public/pitch/` (no third-party iframe).
+- [x] Pitch: SVG pages (self-contained, no external resource), voice-over and captions self-hosted in
+      `public/pitch/` (no third-party iframe).
 
 ## Before adding anything
 

@@ -54,6 +54,7 @@ All 5 challenges revolve around the same website: no module "bolted on the side"
 - Between **170 and 180 seconds** exactly, on the national theme. Punchy opening.
 - Free format (video, song, sketch, talking comic, audio poem) — **no slideshow**.
 - Deliverable: "pitch" folder on the Nuit de l'Info website + link on Discord, "Défi-PITCH" channel.
-- Our format: **talking comic** (SVG panels + voice-over + WebVTT captions), played as the site intro, skippable,
-  "Ne plus afficher". Draft version in place: `src/content/pitch.ts` and `public/pitch/`.
+- Our format: **talking comic** in two SVG pages (6 panels, then 5 with a large one), voice-over + WebVTT captions,
+  a camera gliding from panel to panel; played full screen as the site intro, skippable, "Ne plus afficher". Pages:
+  `public/pitch/`; script and timing: `src/content/pitch.ts`; sound: `voix.mp3` (2:56, voice + music) and `voix.vtt`.
 - See the `defis` skill (references/pitch.en.md).

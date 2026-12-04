@@ -42,7 +42,7 @@ src/
     casino/     « Réel ou futur ? » (défi CGI)
     mascot/     cerveau, préférences et bus de Mnémo (défi CESI)
     museum/     hall (carte, bornes, zones) et fenêtres pilotées par l'URL
-    pitch/      script du pitch (défi SI4P), durée, préférence « Ne plus afficher »
+    pitch/      pitch (défi SI4P) : planches, durée, caméra de BD, préférence « Ne plus afficher »
     leaderboard/ validation des scores (partagée client/serveur)
   content/      données du musée, séparées du code : modèle des 10 espaces (museum.ts), salles,
                 inventions.json, editions.json (sujets de la Nuit de l'Info), visites, pitch

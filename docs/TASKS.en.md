@@ -19,7 +19,7 @@ Status: 🔲 to do · 🔄 in progress · ✅ done
 | Remaining casino easter eggs (chip sounds, random mode)                                 | CGI               |            | 🔲     |
 | Complete the legal notice (host, contact)                                               | GDPR              |            | 🔲     |
 | Hosting + deployment secrets                                                            | —                 |            | 🔲     |
-| 170-180 s pitch: SVG panels, voice-over, VTT captions (replace the draft)               | SI4P              |            | 🔄     |
+| 170-180 s pitch: SVG pages, camera, voice-over + music, VTT captions                    | SI4P              |            | ✅     |
 | Museum modelled from the spreadsheet: 5 gallery rooms, auditorium, lost room            | National          |            | ✅     |
 | 3D galleries: 5 pedestal exhibits per room (SVG, 2006 → 2046), minimap                  | National          |            | ✅     |
 | Fix the spreadsheet "Nb d'œuvres" (77 announced, 72 actual rows)                        | National          |            | 🔲     |

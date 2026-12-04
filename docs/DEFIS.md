@@ -53,6 +53,7 @@ Les 5 défis tournent autour du même site : aucun module « posé à côté ».
 - Entre **170 et 180 secondes** exactement, sur le thème national. Ouverture choc.
 - Format libre (vidéo, chanson, sketch, BD parlante, poème audio) — **pas de diaporama**.
 - Livrable : dossier « pitch » sur le site de la Nuit + lien sur Discord, salon « Défi-PITCH ».
-- Notre format : **BD parlante** (cases SVG + voix off + sous-titres WebVTT), jouée en intro du site, passable,
-  « Ne plus afficher ». Version provisoire en place : `src/content/pitch.ts` et `public/pitch/`.
+- Notre format : **BD parlante** en deux planches SVG (6 cases, puis 5 dont une grande), voix off + sous-titres
+  WebVTT, caméra qui glisse de case en case ; jouée en plein écran en intro du site, passable, « Ne plus afficher ».
+  Planches : `public/pitch/` ; script et minutage : `src/content/pitch.ts` ; son : `voix.mp3` (2:56, voix + musique) et `voix.vtt`.
 - Voir le skill `defis` (references/pitch.md).

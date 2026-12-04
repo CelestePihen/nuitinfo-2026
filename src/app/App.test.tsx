@@ -161,6 +161,10 @@ describe('App', () => {
 
     await user.keyboard('m');
     await user.click(screen.getByRole('link', { name: 'L’Auditorium' }));
+    expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute(
+      'href',
+      'https://creativecommons.org/licenses/by/4.0/deed.fr',
+    );
     await user.click(screen.getByRole('button', { name: 'Lancer la projection' }));
     expect(screen.getByRole('button', { name: 'Lancer le pitch' })).toBeInTheDocument();
   });
