@@ -7,10 +7,21 @@ export interface HudProps {
   readonly showHelp: boolean;
   readonly onToggleHelp: () => void;
   readonly onOpenPlan: () => void;
+  /** Play tokens of the casino wallet, always in sight. */
+  readonly tokens: number;
+  readonly onOpenCasino: () => void;
 }
 
 /** Translucent overlay: controls (top left), where you are and the map (top right). */
-export function Hud({ place, maze, showHelp, onToggleHelp, onOpenPlan }: HudProps) {
+export function Hud({
+  place,
+  maze,
+  showHelp,
+  onToggleHelp,
+  onOpenPlan,
+  tokens,
+  onOpenCasino,
+}: HudProps) {
   return (
     <>
       <section className="hud hud--help hud-box" aria-label="Commandes">
@@ -26,6 +37,15 @@ export function Hud({ place, maze, showHelp, onToggleHelp, onOpenPlan }: HudProp
       </section>
       <nav className="hud hud--place hud-box" aria-label="Position">
         <p className="hud__place">{place}</p>
+        <button
+          type="button"
+          className="hud__purse"
+          onClick={onOpenCasino}
+          aria-label={`${tokens} jetons, ouvrir le casino`}
+        >
+          <span className="chip chip--mini" aria-hidden="true" />
+          {tokens}
+        </button>
         <button type="button" onClick={onOpenPlan}>
           Plan <kbd>M</kbd>
         </button>

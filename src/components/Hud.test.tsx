@@ -9,6 +9,7 @@ describe('Hud', () => {
   it('affiche le lieu, les commandes utiles et ouvre le plan', async () => {
     const onToggleHelp = vi.fn();
     const onOpenPlan = vi.fn();
+    const onOpenCasino = vi.fn();
     render(
       <Hud
         place="Hall"
@@ -16,6 +17,8 @@ describe('Hud', () => {
         showHelp
         onToggleHelp={onToggleHelp}
         onOpenPlan={onOpenPlan}
+        tokens={120}
+        onOpenCasino={onOpenCasino}
       />,
     );
     expect(screen.getByText('Hall')).toBeInTheDocument();
@@ -27,11 +30,21 @@ describe('Hud', () => {
     await userEvent.click(screen.getByRole('button', { name: /Plan/ }));
     expect(onToggleHelp).toHaveBeenCalled();
     expect(onOpenPlan).toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: '120 jetons, ouvrir le casino' }));
+    expect(onOpenCasino).toHaveBeenCalled();
   });
 
   it('masque l’aide à la demande', () => {
     render(
-      <Hud place="Réserves" maze showHelp={false} onToggleHelp={vi.fn()} onOpenPlan={vi.fn()} />,
+      <Hud
+        place="Réserves"
+        maze
+        showHelp={false}
+        onToggleHelp={vi.fn()}
+        onOpenPlan={vi.fn()}
+        tokens={0}
+        onOpenCasino={vi.fn()}
+      />,
     );
     expect(screen.queryByText('Se déplacer')).not.toBeInTheDocument();
   });

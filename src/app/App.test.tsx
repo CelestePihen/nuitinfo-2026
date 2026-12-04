@@ -74,10 +74,17 @@ describe('App', () => {
 
     act(() => canvas.onKiosk?.('casino'));
     expect(screen.getByRole('dialog', { name: 'Grand Casino du Temps' })).toBeInTheDocument();
-    await user.type(screen.getByLabelText('Mise'), 'mh');
+    expect(screen.getByRole('dialog', { name: 'Grand Casino du Temps' })).toHaveStyle({
+      '--panel-accent': '#fffb96',
+    });
+    await user.click(screen.getByLabelText(/Bavardage/));
+    await user.keyboard('mh');
     expect(screen.getByRole('dialog', { name: 'Grand Casino du Temps' })).toBeInTheDocument();
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /jetons, ouvrir le casino$/ }));
+    expect(screen.getByRole('dialog', { name: 'Grand Casino du Temps' })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
 
     act(() => canvas.onKiosk?.('inconnu'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

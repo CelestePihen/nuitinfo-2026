@@ -15,9 +15,10 @@ export function PrivacyPage() {
           vrai nom.
         </li>
         <li>
-          <strong>Réglages</strong> : les réglages de Mnémo et ton choix « Ne plus afficher » le
-          pitch sont enregistrés uniquement dans ton navigateur (localStorage), jamais envoyés au
-          serveur. Tu peux les effacer depuis les réglages de ton navigateur.
+          <strong>Réglages et jetons</strong> : les réglages de Mnémo, ton choix « Ne plus afficher
+          » le pitch et ta bourse de jetons fictifs du casino sont enregistrés uniquement dans ton
+          navigateur (localStorage), jamais envoyés au serveur. Tu peux les effacer depuis les
+          réglages de ton navigateur.
         </li>
         <li>
           <strong>Sécurité</strong> : ton adresse IP est utilisée en mémoire pendant quelques

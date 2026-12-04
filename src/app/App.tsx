@@ -6,8 +6,9 @@ import { Mascot } from '../components/Mascot.tsx';
 import { Panel } from '../components/Panel.tsx';
 import { PitchIntro } from '../components/PitchIntro.tsx';
 import { TouchPad } from '../components/TouchPad.tsx';
+import { useWallet } from '../components/casino/useWallet.ts';
 import { PITCH } from '../content/pitch.ts';
-import { ROOMS } from '../content/rooms.ts';
+import { ROOMS, getRoom } from '../content/rooms.ts';
 import { RESERVES_LEVEL } from '../lib/game/levels.ts';
 import type { GameState, Zone } from '../lib/game/types.ts';
 import { mascotBus } from '../lib/mascot/bus.ts';
@@ -43,6 +44,12 @@ const PANEL_TITLES = {
   introuvable: 'Salle perdue',
   ...Object.fromEntries(ROOMS.map((room) => [room.id, room.name])),
 } as Readonly<Record<PanelId, string>>;
+
+/** Window frame color: the room's color in the galleries, gold at the casino. */
+function panelAccent(panel: PanelId): string | undefined {
+  if (panel === 'casino') return '#fffb96';
+  return isRoomPanel(panel) ? getRoom(panel)?.color : undefined;
+}
 
 /** Typing in a field must not trigger the museum shortcuts. */
 function isTyping(target: EventTarget | null): boolean {
@@ -110,6 +117,7 @@ export function App() {
   const [place, setPlace] = useState(HALL_LEVEL.name);
   const [showHelp, setShowHelp] = useState(true);
   const [virtualKeys] = useState(() => new Set<string>());
+  const { wallet } = useWallet();
   const maze = mode === 'maze';
   // Any panel link (footer, deep link) ends the intro.
   const showIntro = intro && panel === null;
@@ -219,10 +227,17 @@ export function App() {
               showHelp={showHelp}
               onToggleHelp={() => setShowHelp((shown) => !shown)}
               onOpenPlan={() => void navigate(PANEL_PATHS.plan)}
+              tokens={wallet.tokens}
+              onOpenCasino={() => void navigate(PANEL_PATHS.casino)}
             />
             {panel === null && <TouchPad keys={virtualKeys} maze={maze} />}
             {panel && (
-              <Panel key={`${panel}${location.hash}`} title={PANEL_TITLES[panel]} onClose={close}>
+              <Panel
+                key={`${panel}${location.hash}`}
+                title={PANEL_TITLES[panel]}
+                onClose={close}
+                accent={panelAccent(panel)}
+              >
                 <PanelContent
                   panel={panel}
                   dedale={dedale}
