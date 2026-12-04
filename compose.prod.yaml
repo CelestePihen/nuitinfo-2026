@@ -1,6 +1,6 @@
 # Production stack on the VPS, driven by tools/deploy-vps.sh (see docs/DEPLOIEMENT.md).
 # The image is built from the tested commit by the deploy script, never from the VPS checkout.
-name: nuitinfo-2026
+name: nuitinfo-2026-prod
 services:
   app:
     image: nuitinfo-2026-app:latest
@@ -17,7 +17,7 @@ services:
       PORT: '3000'
       DATA_DIR: /data
     ports:
-      - '${PUBLIC_PORT:-8080}:3000'
+      - '${PUBLIC_PORT:-51011}:3000'
     volumes:
       - prod_data:/data
     read_only: true
