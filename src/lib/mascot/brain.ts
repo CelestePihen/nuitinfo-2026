@@ -1,61 +1,59 @@
+import { getRoom } from '../../content/rooms.ts';
 import type { MascotPreferences } from './preferences.ts';
 
 /** Contexts Mnémo reacts to (the CESI challenge requires at least 3). */
 export type MascotEvent =
-  | { readonly type: 'page'; readonly page: string }
+  | { readonly type: 'place'; readonly place: string }
   | { readonly type: 'error'; readonly message: string }
   | { readonly type: 'success'; readonly message: string }
   | { readonly type: 'idle'; readonly seconds: number }
-  | { readonly type: 'easterEgg'; readonly message: string };
+  | { readonly type: 'easterEgg'; readonly message: string }
+  /** The visitor asks to meet Mnémo (welcome desk): turns the guide back on. */
+  | { readonly type: 'summon' };
 
 /** 2 = essential (always said), 1 = useful, 0 = chit-chat. */
 type Priority = 0 | 1 | 2;
 
-const PAGE_LINES: Readonly<Record<string, string>> = {
-  '/': 'Bienvenue au musée ! Je suis Mnémo, votre guide venu de 2046. Choisissez une salle ou lancez la visite.',
-  '/visite':
-    'Visite immersive : flèches ou ZQSD pour bouger, Espace pour ouvrir une porte, F pour le scanner.',
-  '/salles': 'Visite accessible : toutes les salles, au clavier et au lecteur d’écran.',
-  '/casino': 'Vrai ou Futur ? Misez vos jetons : cette invention a-t-elle déjà eu lieu ?',
-  '/classement': 'Le classement des meilleurs explorateurs du temps.',
-  '/visites': 'Visites guidées : choisissez un parcours, je vous accompagne œuvre après œuvre.',
-  '/expo-ephemere':
-    'L’exposition éphémère change chaque jour : trois réussites passées, trois souvenirs du futur.',
+/** One short, useful line per place: hall zones, open panels and the timed maze. */
+const PLACE_LINES: Readonly<Record<string, string>> = {
+  hall: 'Salut, moi c’est Mnémo. Va vers une borne lumineuse et appuie sur Espace.',
+  accueil: 'Le classement est ici. Pour y figurer, passe par les réserves, au sud.',
+  casino: 'Réel ou futur ? Mise tes jetons. Le croupier peut bluffer.',
+  reserves: 'Borne verte : 3 minutes pour traverser les réserves.',
+  dedale:
+    'Chaque porte est une époque, la sortie est en 2046. ZQSD pour bouger, Espace pour les portes, F pour scanner.',
+  galerie: 'Cinq bornes, cinq salles. Approche-toi et appuie sur Espace.',
+  auditorium: 'Le pitch en BD parlante, sous-titré. Installe-toi.',
+  plan: 'Tout le musée est ici, sans avoir à marcher.',
+  introuvable: 'Salle perdue. Souvenir effacé, faites vos jeux.',
 };
 
-/** Lines for dynamic pages, matched by path prefix. */
-const PAGE_PREFIX_LINES: readonly (readonly [string, string])[] = [
-  [
-    '/visites/',
-    'Avancez avec « Suivant » et « Précédent » : chaque étape a sa propre adresse, reprenez quand vous voulez.',
-  ],
-  [
-    '/salles/',
-    'Exposition permanente : lancez la visite guidée de la salle si vous voulez mes commentaires.',
-  ],
-];
+export const SUMMON_LINE =
+  'Me revoilà ! Je suis Mnémo, guide venu de 2046. Mes souvenirs s’effacent : aide-moi à les exposer. Règle mon bavardage ici, ou coupe-moi.';
 
-function pageLine(page: string): string | undefined {
-  return PAGE_LINES[page] ?? PAGE_PREFIX_LINES.find(([prefix]) => page.startsWith(prefix))?.[1];
+/** Fixed places first, then the themed rooms of the gallery. */
+function placeLine(place: string): string | undefined {
+  if (Object.hasOwn(PLACE_LINES, place)) return PLACE_LINES[place];
+  const room = getRoom(place);
+  return room ? `${room.name} : ${room.tagline.toLowerCase()}. Année après année.` : undefined;
 }
 
 function lineFor(event: MascotEvent): { text: string; priority: Priority } | null {
   switch (event.type) {
-    case 'page': {
-      const text = pageLine(event.page);
+    case 'place': {
+      const text = placeLine(event.place);
       return text ? { text, priority: 1 } : null;
     }
     case 'error':
       return { text: `Oups : ${event.message}`, priority: 2 };
     case 'success':
-      return { text: `Bravo : ${event.message}`, priority: 1 };
+      return { text: `Bien joué : ${event.message}`, priority: 1 };
     case 'idle':
-      return {
-        text: 'Vous êtes toujours là ? Astuce : la visite accessible liste toutes les salles, sans chrono.',
-        priority: 0,
-      };
+      return { text: 'Toujours là ? Appuie sur M pour ouvrir le plan du musée.', priority: 0 };
     case 'easterEgg':
       return { text: event.message, priority: 2 };
+    case 'summon':
+      return { text: SUMMON_LINE, priority: 2 };
   }
 }
 
@@ -70,7 +68,6 @@ export function reactTo(event: MascotEvent, preferences: MascotPreferences): str
   if (!preferences.enabled) return null;
   const line = lineFor(event);
   if (!line || line.priority < priorityThreshold(preferences)) return null;
-  if (preferences.clippyMode)
-    return `${line.text} Voulez-vous de l’aide ? Vraiment ? Vous êtes sûr·e ?`;
+  if (preferences.clippyMode) return `${line.text} Besoin d’aide ? Sûr ? Vraiment ?`;
   return line.text;
 }
