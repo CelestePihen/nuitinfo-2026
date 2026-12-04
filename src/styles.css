@@ -188,6 +188,7 @@ output {
 }
 
 .stage {
+  --minimap-size: clamp(6.5rem, min(38vw, 30dvh), 14rem);
   position: relative;
   min-height: 0;
   overflow: hidden;
@@ -224,6 +225,48 @@ output {
 .game {
   position: absolute;
   inset: 0;
+}
+
+.mini-map {
+  position: absolute;
+  z-index: 6;
+  top: var(--gap);
+  right: var(--gap);
+  width: var(--minimap-size);
+  height: var(--minimap-size);
+  box-sizing: border-box;
+  background: #141322;
+  border: 2px solid rgb(1 205 254 / 55%);
+  pointer-events: none;
+}
+
+.stage:has(.mini-map) .hud--place {
+  top: calc(var(--minimap-size) + 1.5 * var(--gap));
+}
+
+@media (min-width: 48rem) {
+  .stage:has(.mini-map) .mascot {
+    top: calc(var(--minimap-size) + 4.5rem);
+  }
+}
+
+@media (pointer: coarse) {
+  .stage:has(.mini-map) .game__event {
+    top: calc(var(--minimap-size) + 4.5rem);
+  }
+}
+
+.game__reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #121520;
+  pointer-events: none;
 }
 
 .game__canvas {
@@ -805,4 +848,30 @@ output {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.exhibits {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.exhibit {
+  display: grid;
+  grid-template-columns: minmax(4rem, 8rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.exhibit img {
+  width: 100%;
+  height: auto;
+  background: #111827;
+  border: 1px solid #526478;
+}
+
+.exhibit h3,
+.exhibit p {
+  margin-block: 0 0.4rem;
 }

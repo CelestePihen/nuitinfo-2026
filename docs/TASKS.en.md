@@ -19,5 +19,5 @@ Status: 🔲 to do · 🔄 in progress · ✅ done
 | Complete the legal notice (host, contact)                                 | GDPR              |            | 🔲     |
 | Hosting + deployment secrets                                              | —                 |            | 🔲     |
 | 170-180 s pitch: SVG panels, voice-over, VTT captions (replace the draft) | SI4P              |            | 🔄     |
-| Themed rooms of the gallery (under construction)                          | National          |            | 🔲     |
+| Themed gallery rooms and pedestal exhibits                                | National          |            | ✅     |
 | README: challenge sections (game link, hidden actions, CESI)              | Lasergame / CESI  |            | ✅     |

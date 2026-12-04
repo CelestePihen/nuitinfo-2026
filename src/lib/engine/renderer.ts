@@ -1,8 +1,14 @@
+import {
+  drawBillboards,
+  type Billboard,
+  type ImageContext,
+  type SceneImages,
+} from './billboards.ts';
 import type { Cell, CellKind } from './map.ts';
 import type { ColumnHit, View } from './raycaster.ts';
 
 /** Subset of CanvasRenderingContext2D in use: makes testing possible without a real canvas. */
-export interface Ctx2D {
+export interface Ctx2D extends ImageContext {
   fillStyle: string | CanvasGradient | CanvasPattern;
   fillRect(x: number, y: number, width: number, height: number): void;
 }
@@ -13,6 +19,7 @@ export interface Palette {
   readonly skyHorizon: string;
   readonly sunTop: string;
   readonly sunBottom: string;
+  readonly ceiling?: string;
   readonly floor: string;
   readonly grid: string;
   readonly edge: string;
@@ -31,8 +38,8 @@ export const DEFAULT_PALETTE: Palette = {
   edge: '#01cdfe',
   cells: {
     empty: '#000000',
-    wall: '#2a1458',
-    breakable: '#b8572f',
+    wall: '#364354',
+    breakable: '#9b563f',
     door: '#0fa37a',
     exit: '#fffb96',
     kiosk: '#b967ff',
@@ -41,6 +48,11 @@ export const DEFAULT_PALETTE: Palette = {
 
 /** World direction of the sun (north: the hall's welcome desk). */
 export const SUN_ANGLE = -Math.PI / 2;
+export const WALL_TEXTURES = {
+  wall: '/museum/textures/stone.svg',
+  breakable: '/museum/textures/fracture.svg',
+} as const;
+
 const SKY_BANDS = 12;
 const GRID_MAX_DISTANCE = 10;
 /** Grid lines per cell (2 = a line every half cell). */
@@ -212,6 +224,7 @@ function drawWalls(
   height: number,
   columns: readonly ColumnHit[],
   palette: Palette,
+  images?: SceneImages,
 ) {
   if (columns.length === 0) return;
   const half = height / 2;
@@ -219,19 +232,56 @@ function drawWalls(
   columns.forEach((column, i) => {
     if (!column.hit) return;
     const distance = column.perpDistance;
-    const lineHeight = Math.min(height * 4, height / Math.max(distance, 0.0001));
+    const lineHeight = height / Math.max(distance, 0.0001);
     const top = half - lineHeight / 2;
     const x = Math.floor(i * columnWidth);
-    const w = Math.ceil(columnWidth);
+    const w = Math.floor((i + 1) * columnWidth) - x;
     const fog = lightFactor(distance, column.hit.side);
     const light = column.hit.cell.kind === 'kiosk' ? Math.max(KIOSK_MIN_LIGHT, fog) : fog;
     // Cell corners glow: at least one column wide, whatever the distance.
     const edgeSize = Math.max(0.02, 0.004 * distance);
     const onEdge = column.hit.wallX < edgeSize || column.hit.wallX > 1 - edgeSize;
     const edge = shade(palette.edge, light);
-    ctx.fillStyle = onEdge ? edge : shade(cellColor(palette, column.hit.cell), light);
-    ctx.fillRect(x, top, w, lineHeight);
-    if (onEdge) return;
+    const { kind } = column.hit.cell;
+    const levels =
+      kind === 'wall' || kind === 'breakable' ? images?.get(WALL_TEXTURES[kind]) : undefined;
+    const base = levels?.[0];
+    if (levels && base) {
+      // Use the footprint on this wall face to choose a prefiltered tile at grazing angles.
+      const adjacent = columns[i + 1]?.hit;
+      let footprint = base.height / lineHeight;
+      if (
+        adjacent &&
+        adjacent.side === column.hit.side &&
+        adjacent.cellX === column.hit.cellX &&
+        adjacent.cellY === column.hit.cellY
+      ) {
+        footprint = Math.max(footprint, Math.abs(adjacent.wallX - column.hit.wallX) * base.width);
+      }
+      const lod = Math.max(0, Math.min(levels.length - 1, Math.floor(Math.log2(footprint))));
+      const texture = levels[lod] ?? base;
+      const texel = Math.floor(column.hit.wallX * texture.width);
+      const visibleTop = Math.max(0, top);
+      const visibleHeight = Math.min(height, lineHeight);
+      const texelsPerPixel = texture.height / lineHeight;
+      ctx.drawImage(
+        texture,
+        texel,
+        (visibleTop - top) * texelsPerPixel,
+        1,
+        visibleHeight * texelsPerPixel,
+        x,
+        visibleTop,
+        w,
+        visibleHeight,
+      );
+      ctx.fillStyle = `rgba(0, 0, 0, ${1 - light})`;
+      ctx.fillRect(x, visibleTop, w, visibleHeight);
+    } else {
+      ctx.fillStyle = onEdge ? edge : shade(cellColor(palette, column.hit.cell), light);
+      ctx.fillRect(x, top, w, lineHeight);
+      if (onEdge) return;
+    }
     const rim = Math.max(1, Math.round(lineHeight * 0.02));
     ctx.fillStyle = edge;
     ctx.fillRect(x, top, w, rim);
@@ -244,6 +294,8 @@ export interface FrameOptions {
   /** Camera: needed for the sun and the floor grid (both follow the player). */
   readonly view?: View;
   readonly fov?: number;
+  readonly images?: SceneImages;
+  readonly objects?: readonly Billboard[] | undefined;
 }
 
 export function renderFrame(
@@ -251,12 +303,17 @@ export function renderFrame(
   width: number,
   height: number,
   columns: readonly ColumnHit[],
-  { palette = DEFAULT_PALETTE, view, fov = Math.PI / 3 }: FrameOptions = {},
+  { palette = DEFAULT_PALETTE, view, fov = Math.PI / 3, images, objects }: FrameOptions = {},
 ): void {
   const half = height / 2;
-  drawSky(ctx, width, half, palette);
-  const sunX = view ? directionScreenX(view.angle, SUN_ANGLE, fov, width) : null;
-  if (sunX !== null) drawSun(ctx, sunX, half, height, palette);
+  if (palette.ceiling) {
+    ctx.fillStyle = palette.ceiling;
+    ctx.fillRect(0, 0, width, half);
+  } else {
+    drawSky(ctx, width, half, palette);
+    const sunX = view ? directionScreenX(view.angle, SUN_ANGLE, fov, width) : null;
+    if (sunX !== null) drawSun(ctx, sunX, half, height, palette);
+  }
   ctx.fillStyle = palette.floor;
   ctx.fillRect(0, half, width, half);
   if (view) {
@@ -265,5 +322,7 @@ export function renderFrame(
       for (const rect of row.rects) ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
     }
   }
-  drawWalls(ctx, width, height, columns, palette);
+  drawWalls(ctx, width, height, columns, palette, images);
+  if (view && objects && images)
+    drawBillboards(ctx, width, height, columns, view, fov, objects, images);
 }

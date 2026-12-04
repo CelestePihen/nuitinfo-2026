@@ -23,15 +23,15 @@ Tests, lint, build: see [AGENTS.en.md](AGENTS.en.md#commands-all-through-docker)
 ## The museum (national subject)
 
 The whole website is the game: you land on the **pitch** (a talking comic, skippable with Escape, "Ne plus afficher"
-to hide it next time), then straight into the pseudo-3D museum **hall**. Each room opens when you walk up to its
-glowing kiosk and press Space; its content shows in a window over the hall, with its own URL.
+to hide it next time), then straight into the pseudo-3D museum **hall**. A west passage leads to six walk-through
+galleries. Walk up to an exhibit, face it, and press Space to open its description.
 
 | Kiosk          | Room        | URL                       | Content                                        |
 | -------------- | ----------- | ------------------------- | ---------------------------------------------- |
 | Yellow (north) | Welcome     | `/accueil`, `/classement` | The concept, the leaderboard, replay the pitch |
 | Pink (east)    | Time Casino | `/casino`                 | "Past or Future?" (CGI challenge)              |
 | Green (south)  | Storerooms  | `/dedale`, `/visite`      | The timed maze (Lasergame challenge)           |
-| — (west)       | Gallery     | —                         | Under construction: the themed rooms           |
+| Passage (west) | Galleries   | `/salles/:roomId`         | Two illustrated exhibits per room              |
 
 - **Museum map** (`/plan`, M key): every room as HTML, no walking needed. It is the accessible alternative to the
   canvas (keyboard, screen reader).
@@ -39,7 +39,7 @@ glowing kiosk and press Space; its content shows in a window over the hall, with
 
 ## Lasergame challenge — "Dédale"
 
-- **Game link**: [TO COMPLETE]/dedale (or the green "Réserves" door, south of the hall)
+- **Game link**: [TO COMPLETE]/dedale (or the green "Réserves" kiosk, south of the hall)
 - **Help**: transparent HUD (H key), map (M key), Mnémo's reminders. On mobile: on-screen touch pad.
 
 | Action                                    | Keyboard (AZERTY / QWERTY) | Gamepad     | Touch |
@@ -47,7 +47,7 @@ glowing kiosk and press Space; its content shows in a window over the hall, with
 | Move forward / back                       | Z / S or W / S, ↑ / ↓      | left stick  | ▲ / ▼ |
 | Strafe                                    | Q / D or A / D             | left stick  | —     |
 | Turn                                      | ← / → (or A / E on AZERTY) | right stick | ◀ / ▶ |
-| Open a door, use a kiosk                  | Space or Enter             | A           | A     |
+| Open a door, examine an object            | Space or Enter             | A           | A     |
 | Scanner (destroys a cracked wall, −5 pts) | F                          | RT / RB     | F     |
 | Map / help / close a window               | M / H / Escape             | —           | —     |
 

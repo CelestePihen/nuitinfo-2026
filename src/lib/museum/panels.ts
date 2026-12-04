@@ -1,9 +1,18 @@
+import type { RoomId } from '../../content/rooms.ts';
+
 /**
  * The whole site is the museum: every URL opens a panel over the 3D hall.
  * The URL is the single source of truth (deep links, back button, shareable).
  */
 export type PanelId =
-  'accueil' | 'casino' | 'dedale' | 'plan' | 'mentions' | 'confidentialite' | 'introuvable';
+  | RoomId
+  | 'accueil'
+  | 'casino'
+  | 'dedale'
+  | 'plan'
+  | 'mentions'
+  | 'confidentialite'
+  | 'introuvable';
 
 export const PANEL_PATHS: Readonly<Record<Exclude<PanelId, 'introuvable'>, string>> = {
   accueil: '/accueil',
@@ -12,6 +21,12 @@ export const PANEL_PATHS: Readonly<Record<Exclude<PanelId, 'introuvable'>, strin
   plan: '/plan',
   mentions: '/mentions-legales',
   confidentialite: '/confidentialite',
+  espace: '/salles/espace',
+  ia: '/salles/ia',
+  sante: '/salles/sante',
+  science: '/salles/science',
+  climat: '/salles/climat',
+  societe: '/salles/societe',
 };
 
 /** Older or friendlier URLs that open an existing panel. */

@@ -17,8 +17,8 @@ Humanity's achievements (2006 → 2046)** to pass on what you saw: a museum **op
 
 ## Experience (MVP)
 
-The whole website is the game: an intro pitch, then a pseudo-3D hall where each kiosk opens a room in a window (one
-URL per window).
+The whole website is the game: an intro pitch, then a pseudo-3D museum. The hall leads to six walk-through galleries.
+Each exhibit has a description available from the museum and its map.
 
 | Area                   | Route                                   | What you do there                                                        | Challenge |
 | ---------------------- | --------------------------------------- | ------------------------------------------------------------------------ | --------- |
@@ -27,7 +27,7 @@ URL per window).
 | Welcome desk           | `/accueil`, `/classement`               | Understand the concept, see the leaderboard (30 days), replay the pitch  | National  |
 | Storerooms (Dédale)    | `/dedale`, `/visite`                    | Timed maze: doors with effects, hidden sequences, nickname               | Lasergame |
 | Time Casino            | `/casino`                               | "Past or Future?": bet tokens, an AI dealer that helps or bluffs         | CGI       |
-| Gallery                | —                                       | Under construction: the themed rooms will come back here                 | National  |
+| Galleries              | `/salles/:roomId`                       | Explore six rooms and examine two exhibits per room                      | National  |
 | Museum map             | `/plan` (M key)                         | Every room as HTML, no walking: the accessible alternative to the canvas | National  |
 | Mnémo (everywhere)     | —                                       | Guide mascot, adjustable, remembered                                     | CESI      |
 | Legal notice / privacy | `/mentions-legales`, `/confidentialite` | French LCEN / GDPR obligations                                           | GDPR      |

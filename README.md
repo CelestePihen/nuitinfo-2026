@@ -22,15 +22,15 @@ Tests, lint, build : voir [AGENTS.md](AGENTS.md#commandes-toutes-via-docker) ou 
 ## Le musée (sujet national)
 
 Tout le site est le jeu : on arrive sur le **pitch** (BD parlante, passable avec Échap, « Ne plus afficher »), puis
-directement dans le **hall** du musée en faux 3D. Chaque salle s'ouvre en approchant de sa borne lumineuse et en
-appuyant sur Espace ; son contenu s'affiche dans une fenêtre par-dessus le hall, avec sa propre adresse.
+directement dans le **hall** du musée en faux 3D. À l’ouest, un passage mène à six salles traversables. Approchez
+une pièce sur son socle, regardez-la et appuyez sur Espace pour ouvrir sa fiche.
 
-| Borne        | Salle           | Adresse                   | Contenu                                    |
-| ------------ | --------------- | ------------------------- | ------------------------------------------ |
-| Jaune (nord) | Accueil         | `/accueil`, `/classement` | Le concept, le classement, revoir le pitch |
-| Rose (est)   | Casino du Temps | `/casino`                 | « Vrai ou Futur ? » (défi CGI)             |
-| Verte (sud)  | Réserves        | `/dedale`, `/visite`      | Le labyrinthe chronométré (défi Lasergame) |
-| — (ouest)    | Galerie         | —                         | En travaux : les salles thématiques        |
+| Borne           | Salle           | Adresse                   | Contenu                                    |
+| --------------- | --------------- | ------------------------- | ------------------------------------------ |
+| Jaune (nord)    | Accueil         | `/accueil`, `/classement` | Le concept, le classement, revoir le pitch |
+| Rose (est)      | Casino du Temps | `/casino`                 | « Vrai ou Futur ? » (défi CGI)             |
+| Verte (sud)     | Réserves        | `/dedale`, `/visite`      | Le labyrinthe chronométré (défi Lasergame) |
+| Passage (ouest) | Galeries        | `/salles/:roomId`         | Deux pièces illustrées par salle           |
 
 - **Plan du musée** (`/plan`, touche M) : toutes les salles en HTML, sans marcher. C'est l'alternative accessible au
   canvas (clavier, lecteur d'écran).
@@ -38,7 +38,7 @@ appuyant sur Espace ; son contenu s'affiche dans une fenêtre par-dessus le hall
 
 ## Défi Lasergame — « Dédale »
 
-- **Lien du jeu** : [À COMPLÉTER]/dedale (ou la porte verte « Réserves », au sud du hall)
+- **Lien du jeu** : [À COMPLÉTER]/dedale (ou la borne verte « Réserves », au sud du hall)
 - **Aide** : HUD transparent (touche H), plan (touche M), rappels de Mnémo. Sur mobile : pavé tactile à l'écran.
 
 | Action                                   | Clavier (AZERTY / QWERTY)  | Manette      | Tactile |
@@ -46,7 +46,7 @@ appuyant sur Espace ; son contenu s'affiche dans une fenêtre par-dessus le hall
 | Avancer / reculer                        | Z / S ou W / S, ↑ / ↓      | stick gauche | ▲ / ▼   |
 | Pas de côté                              | Q / D ou A / D             | stick gauche | —       |
 | Tourner                                  | ← / → (ou A / E en AZERTY) | stick droit  | ◀ / ▶   |
-| Ouvrir une porte, utiliser une borne     | Espace ou Entrée           | A            | A       |
+| Ouvrir une porte, examiner un objet      | Espace ou Entrée           | A            | A       |
 | Scanner (détruit un mur fissuré, −5 pts) | F                          | RT / RB      | F       |
 | Plan / aide / fermer une fenêtre         | M / H / Échap              | —            | —       |
 

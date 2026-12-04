@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { ControlList } from '../../components/Controls.tsx';
+import { ROOMS } from '../../content/rooms.ts';
 import { PANEL_PATHS } from '../../lib/museum/panels.ts';
 
 const PLACES = [
@@ -18,9 +19,18 @@ export function PlanPage() {
             <Link to={place.to}>{place.name}</Link> <span>{place.detail}</span>
           </li>
         ))}
-        <li>
-          Galerie <span>en travaux</span>
-        </li>
+      </ul>
+      <h3>Galeries</h3>
+      <p>
+        À l’ouest du hall, approchez-vous du panneau Galeries et appuyez sur Espace pour entrer. Sur
+        le pavé tactile, touchez A.
+      </p>
+      <ul className="plan">
+        {ROOMS.map((room) => (
+          <li key={room.id}>
+            <Link to={PANEL_PATHS[room.id]}>{room.name}</Link> <span>{room.tagline}</span>
+          </li>
+        ))}
       </ul>
       <h3>Commandes</h3>
       <ControlList />

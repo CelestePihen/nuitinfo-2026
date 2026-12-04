@@ -19,5 +19,5 @@ Statuts : 🔲 à faire · 🔄 en cours · ✅ fait
 | Compléter mentions légales (hébergeur, contact)                                  | RGPD              |                       | 🔲     |
 | Hébergement + secrets de déploiement                                             | —                 |                       | 🔲     |
 | Pitch 170-180 s : cases SVG, voix off, sous-titres VTT (remplacer le provisoire) | SI4P              |                       | 🔄     |
-| Salles thématiques de la galerie (en travaux)                                    | National          |                       | 🔲     |
+| Salles thématiques de la galerie et pièces sur socle                             | National          |                       | ✅     |
 | README : sections défis (lien du jeu, actions cachées, CESI)                     | Lasergame / CESI  |                       | ✅     |

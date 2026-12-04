@@ -38,6 +38,7 @@ describe('App', () => {
     ['/mentions-legales', 'Mentions légales'],
     ['/confidentialite', 'Confidentialité'],
     ['/salles', 'Rien ne va plus'],
+    ['/salles/espace', 'Salle de l’Espace'],
   ])('adresse %s', (path, title) => {
     it('ouvre le bon panneau par-dessus le hall en pause', () => {
       renderAt(<App />, path);
@@ -91,6 +92,25 @@ describe('App', () => {
     expect(screen.getByRole('dialog', { name: 'Plan du musée' })).toBeInTheDocument();
     await user.keyboard('{Escape}{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('donne accès aux mêmes pièces depuis le plan et depuis le hall', async () => {
+    skipPitch();
+    const user = userEvent.setup();
+    renderAt(<App />, '/plan');
+    await user.click(screen.getByRole('link', { name: 'Salle de l’Espace' }));
+    expect(
+      screen.getByRole('heading', { name: 'Lancement du télescope James Webb' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Curiosity se pose sur Mars' })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    act(() => canvas.onInspect?.('/salles/espace#2021-lancement-du-telescope-james-webb'));
+    expect(
+      screen.getByRole('heading', { name: 'Lancement du télescope James Webb' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: 'Curiosity se pose sur Mars' }),
+    ).not.toBeInTheDocument();
   });
 
   it('fait jouer une partie dans les réserves puis ramène au hall', async () => {

@@ -7,6 +7,7 @@ import { Panel } from '../components/Panel.tsx';
 import { PitchIntro } from '../components/PitchIntro.tsx';
 import { TouchPad } from '../components/TouchPad.tsx';
 import { PITCH } from '../content/pitch.ts';
+import { getRoom, type RoomId } from '../content/rooms.ts';
 import { RESERVES_LEVEL } from '../lib/game/levels.ts';
 import type { GameState, Zone } from '../lib/game/types.ts';
 import { mascotBus } from '../lib/mascot/bus.ts';
@@ -16,13 +17,14 @@ import { loadSkipPitch } from '../lib/pitch/pitch.ts';
 import { browserStorage } from '../lib/storage.ts';
 import { CasinoPage } from './pages/CasinoPage.tsx';
 import { DedalePage, type DedalePageProps, type DedalePhase } from './pages/DedalePage.tsx';
+import { ExhibitionPage } from './pages/ExhibitionPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { LegalPage } from './pages/LegalPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import { PlanPage } from './pages/PlanPage.tsx';
 import { PrivacyPage } from './pages/PrivacyPage.tsx';
 
-const PANEL_TITLES: Readonly<Record<PanelId, string>> = {
+const PANEL_TITLES: Readonly<Record<Exclude<PanelId, RoomId>, string>> = {
   accueil: 'Accueil',
   casino: 'Casino du Temps',
   dedale: 'Réserves',
@@ -50,10 +52,11 @@ interface PanelContentProps {
   readonly panel: PanelId;
   readonly dedale: DedalePageProps;
   readonly onReplayPitch: () => void;
+  readonly selection: string;
 }
 
 /** One page per panel (one route = one file in app/pages). */
-function PanelContent({ panel, dedale, onReplayPitch }: PanelContentProps) {
+function PanelContent({ panel, dedale, onReplayPitch, selection }: PanelContentProps) {
   switch (panel) {
     case 'accueil':
       return <HomePage onReplayPitch={onReplayPitch} />;
@@ -69,6 +72,8 @@ function PanelContent({ panel, dedale, onReplayPitch }: PanelContentProps) {
       return <PrivacyPage />;
     case 'introuvable':
       return <NotFoundPage />;
+    default:
+      return <ExhibitionPage roomId={panel} selection={selection} />;
   }
 }
 
@@ -186,6 +191,7 @@ export function App() {
               virtualKeys={virtualKeys}
               onEnd={onEnd}
               onKiosk={onKiosk}
+              onInspect={(path) => void navigate(path)}
               onZone={onZone}
             />
             <Hud
@@ -197,8 +203,21 @@ export function App() {
             />
             {panel === null && <TouchPad keys={virtualKeys} maze={maze} />}
             {panel && (
-              <Panel key={panel} title={PANEL_TITLES[panel]} onClose={close}>
-                <PanelContent panel={panel} dedale={dedale} onReplayPitch={replayPitch} />
+              <Panel
+                key={`${panel}${location.hash}`}
+                title={
+                  Object.hasOwn(PANEL_TITLES, panel)
+                    ? PANEL_TITLES[panel as keyof typeof PANEL_TITLES]
+                    : (getRoom(panel)?.name ?? HALL_LEVEL.name)
+                }
+                onClose={close}
+              >
+                <PanelContent
+                  panel={panel}
+                  dedale={dedale}
+                  onReplayPitch={replayPitch}
+                  selection={location.hash.slice(1)}
+                />
               </Panel>
             )}
             <Mascot />

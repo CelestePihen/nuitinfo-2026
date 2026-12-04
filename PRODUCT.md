@@ -16,8 +16,8 @@ de l'Humanité (2006 → 2046)** pour transmettre ce que vous avez vu : un musé
 
 ## Expérience (MVP)
 
-Tout le site est le jeu : un pitch d'intro, puis un hall en faux 3D où chaque borne ouvre une salle dans une fenêtre
-(une adresse par fenêtre).
+Tout le site est le jeu : un pitch d'intro, puis un musée en faux 3D. Le hall dessert six salles traversables.
+Chaque pièce exposée possède une fiche accessible depuis le musée et son plan.
 
 | Espace                     | Route                                   | Ce qu'on y fait                                                            | Défi      |
 | -------------------------- | --------------------------------------- | -------------------------------------------------------------------------- | --------- |
@@ -26,7 +26,7 @@ Tout le site est le jeu : un pitch d'intro, puis un hall en faux 3D où chaque b
 | Accueil                    | `/accueil`, `/classement`               | Comprendre le concept, voir le classement (30 jours), revoir le pitch      | National  |
 | Réserves (Dédale)          | `/dedale`, `/visite`                    | Labyrinthe chronométré : portes à effets, séquences cachées, pseudo        | Lasergame |
 | Casino du Temps            | `/casino`                               | « Vrai ou Futur ? » : miser des jetons, croupier IA qui aide ou bluffe     | CGI       |
-| Galerie                    | —                                       | En travaux : les salles thématiques reviendront ici                        | National  |
+| Galeries                   | `/salles/:roomId`                       | Parcourir six salles et examiner deux pièces par salle                     | National  |
 | Plan du musée              | `/plan` (touche M)                      | Toutes les salles en HTML, sans marcher : alternative accessible au canvas | National  |
 | Mnémo (partout)            | —                                       | Mascotte guide, réglable, mémorisée                                        | CESI      |
 | Mentions / confidentialité | `/mentions-legales`, `/confidentialite` | Obligations LCEN / RGPD                                                    | RGPD      |
