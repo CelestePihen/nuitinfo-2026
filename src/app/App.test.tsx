@@ -150,6 +150,33 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Lancer le pitch' })).toBeInTheDocument();
   });
 
+  it('affiche des mentions légales complètes, crédits des musiques compris', () => {
+    skipPitch();
+    renderAt(<App />, '/mentions-legales');
+    expect(screen.getByText(/Contabo GmbH/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'issues du dépôt GitHub' })).toBeInTheDocument();
+    expect(screen.getByText(/Underwater Cavern/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/COMPLÉTER/);
+  });
+
+  it('joue la musique hors du pitch, et mémorise le choix de la couper', async () => {
+    const user = userEvent.setup();
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play');
+    renderAt(<App />, '/');
+    expect(screen.getByRole('button', { name: 'Lancer le pitch' })).toBeInTheDocument();
+    expect(play).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: /Passer/ }));
+    expect(play).toHaveBeenCalled();
+    expect(screen.getByText(/♪ .+, Purrple Cat/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Couper la musique' }));
+    await user.click(screen.getByRole('button', { name: 'Couper les bruitages' }));
+    expect(JSON.parse(localStorage.getItem('musee2046.sound.v1') ?? '{}')).toEqual({
+      music: false,
+      effects: false,
+    });
+    play.mockRestore();
+  });
+
   it('salue Mnémo depuis l’accueil et lance la projection à l’auditorium', async () => {
     skipPitch();
     const user = userEvent.setup();
